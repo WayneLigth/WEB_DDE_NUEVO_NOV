@@ -1,0 +1,386 @@
+﻿<div class="carousel-container carousel-main-container" style="margin: 0 !important; padding: 0 !important; line-height: 0;">
+    <div id="mainCarouselModerno">
+        <div class="carousel-inner">
+            <!-- Slides se llenarán con JS -->
+        </div>
+    </div>
+</div>
+
+<style>
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Contenedor específico para carrusel principal */
+.carousel-main-container {
+    margin: 0 !important; /* Eliminar todos los margins */
+    padding: 0 !important; /* Eliminar todos los paddings */
+    line-height: 0 !important; /* Eliminar altura de línea */
+    display: block !important;
+    border: none !important;
+    outline: none !important;
+}
+
+.carousel-main-container .carousel-container {
+    margin: 0 !important; /* Sobrescribir carousel.css */
+    padding: 0 !important; /* Sobrescribir carousel.css */
+    line-height: 0 !important;
+}
+
+/* Carrusel Principal Moderno - Versión Responsiva */
+#mainCarouselModerno {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #f0f0f0;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block;
+    line-height: 0;
+    font-size: 0; /* Eliminar tamaño de fuente que puede crear espacios */
+}
+
+#mainCarouselModerno .carousel-inner {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+#mainCarouselModerno .carousel-slide {
+    min-width: 100%;
+    aspect-ratio: 1920/1032;
+}
+
+#mainCarouselModerno .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Responsive */
+@media (min-width: 1200px) {
+    #mainCarouselModerno {
+        height: 1032px;
+    }
+}
+
+@media (max-width: 1199px) and (min-width: 768px) {
+    #mainCarouselModerno {
+        height: 70vh;
+    }
+}
+
+@media (max-width: 767px) {
+    #mainCarouselModerno {
+        height: auto;
+        max-height: 430px;
+    }
+    
+    #mainCarouselModerno .carousel-slide {
+        aspect-ratio: 800/430;
+    }
+}
+</style>
+
+<script>
+// Variable global para controlar la inicialización del carrusel
+window.mainCarouselInstance = null;
+
+document.addEventListener('componentLoaded', function(e) {
+    if (e.detail.element.id === 'main-carousel-component') {
+        initMainCarousel();
+    }
+});
+
+function initMainCarousel() {
+    // Prevenir múltiples inicializaciones
+    if (window.mainCarouselInstance) {
+        console.log('🔄 Carrusel ya inicializado, limpiando instancia previa...');
+        window.mainCarouselInstance.destroy();
+    }
+
+    const carousel = document.getElementById('mainCarouselModerno');
+    if (!carousel) {
+        console.error('❌ Elemento del carrusel no encontrado');
+        return;
+    }
+
+    const inner = carousel.querySelector('.carousel-inner');
+    if (!inner) {
+        console.error('❌ Contenedor interno del carrusel no encontrado');
+        return;
+    }
+
+    let currentIndex = 0;
+    let interval = null;
+    let isTransitioning = false;
+    let isDestroyed = false;
+    const slideDuration = 4000; // 4 segundos
+
+    // Configuración de imágenes del carrusel principal
+    const images = [
+        './src/assets/images/carousel/slide1.png',
+        './src/assets/images/carousel/slide2.jpg',
+        './src/assets/images/carousel/slide3.jpg',
+        './src/assets/images/carousel/slide4.jpg',
+        './src/assets/images/carousel/slide5.jpg'
+    ];
+
+    // Inicializar carrusel
+    function initCarousel() {
+        console.log('🎠 Inicializando carrusel principal...');
+        
+        // Limpiar contenedor y eventos previos
+        inner.innerHTML = '';
+        clearAllIntervals();
+        
+        let loadedImages = 0;
+        const totalImages = images.length;
+
+        // Crear slides con mejor manejo de errores
+        images.forEach((imgSrc, index) => {
+            console.log(`📸 Creando slide ${index + 1}: ${imgSrc}`);
+            
+            const slide = document.createElement('div');
+            slide.className = 'carousel-slide';
+            
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            img.alt = `Slide Carrusel Principal ${index + 1}`;
+            img.loading = 'eager'; // Cambiar de lazy a eager para el carrusel principal
+            
+            // Mejorado manejo de errores y carga
+            img.onerror = function() {
+                console.error(`❌ Error cargando imagen: ${imgSrc}`);
+                // Intentar con ruta alternativa
+                const alternativePath = imgSrc.replace('./src/', '../');
+                console.log(`🔄 Intentando ruta alternativa: ${alternativePath}`);
+                this.src = alternativePath;
+                
+                // Si tampoco funciona la ruta alternativa
+                this.onerror = function() {
+                    console.error(`❌ Error con ruta alternativa: ${alternativePath}`);
+                    loadedImages++;
+                    checkIfAllLoaded();
+                };
+            };
+            
+            img.onload = function() {
+                console.log(`✅ Imagen cargada exitosamente: ${imgSrc}`);
+                loadedImages++;
+                checkIfAllLoaded();
+            };
+            
+            slide.appendChild(img);
+            inner.appendChild(slide);
+        });
+
+        // Función para verificar si todas las imágenes se cargaron
+        function checkIfAllLoaded() {
+            if (loadedImages >= totalImages && !isDestroyed) {
+                console.log(`🎯 Todas las imágenes cargadas (${loadedImages}/${totalImages})`);
+                setupCarouselLoop();
+            }
+        }
+        
+        // Timeout de seguridad si las imágenes tardan mucho
+        setTimeout(() => {
+            if (loadedImages < totalImages && !isDestroyed) {
+                console.warn(`⚠️ Timeout: Solo ${loadedImages}/${totalImages} imágenes cargadas`);
+                setupCarouselLoop();
+            }
+        }, 5000);
+    }
+
+    // Configurar el loop del carrusel una vez que las imágenes estén listas
+    function setupCarouselLoop() {
+        // Verificar si se crearon slides
+        if (inner.children.length === 0) {
+            console.error('❌ No se pudieron crear slides para el carrusel');
+            return;
+        }
+
+        // Clonar para efecto infinito
+        const firstClone = inner.firstElementChild.cloneNode(true);
+        const lastClone = inner.lastElementChild.cloneNode(true);
+        inner.insertBefore(lastClone, inner.firstElementChild);
+        inner.appendChild(firstClone);
+
+        currentIndex = 1;
+        updateCarousel();
+        startAutoplay();
+        
+        console.log(`🎠 Carrusel inicializado con ${images.length} imágenes`);
+    }
+
+    // Actualizar posición
+    function updateCarousel() {
+        if (isDestroyed) return;
+        inner.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    // Siguiente slide
+    function nextSlide() {
+        if (isDestroyed || isTransitioning) return;
+        
+        isTransitioning = true;
+        currentIndex++;
+        inner.style.transition = 'transform 0.5s ease';
+        updateCarousel();
+    }
+
+    // Limpiar todos los intervalos
+    function clearAllIntervals() {
+        if (interval) {
+            clearInterval(interval);
+            interval = null;
+        }
+    }
+
+    // Autoplay
+    function startAutoplay() {
+        if (isDestroyed) return;
+        
+        clearAllIntervals(); // Limpiar intervalo previo
+        interval = setInterval(() => {
+            if (!isDestroyed) {
+                nextSlide();
+            }
+        }, slideDuration);
+    }
+
+    // Manejar fin de transición
+    function handleTransitionEnd() {
+        if (isDestroyed) return;
+        
+        isTransitioning = false;
+        
+        if (currentIndex === 0) {
+            inner.style.transition = 'none';
+            currentIndex = images.length;
+            updateCarousel();
+        } else if (currentIndex === images.length + 1) {
+            inner.style.transition = 'none';
+            currentIndex = 1;
+            updateCarousel();
+        }
+    }
+
+    // Event listeners con cleanup
+    function setupEventListeners() {
+        // Remover listeners previos si existen
+        inner.removeEventListener('transitionend', handleTransitionEnd);
+        carousel.removeEventListener('mouseenter', pauseCarousel);
+        carousel.removeEventListener('mouseleave', resumeCarousel);
+        
+        // Agregar nuevos listeners
+        inner.addEventListener('transitionend', handleTransitionEnd);
+        carousel.addEventListener('mouseenter', pauseCarousel);
+        carousel.addEventListener('mouseleave', resumeCarousel);
+    }
+
+    // Pausar carrusel
+    function pauseCarousel() {
+        clearAllIntervals();
+    }
+
+    // Reanudar carrusel
+    function resumeCarousel() {
+        if (!isDestroyed) {
+            startAutoplay();
+        }
+    }
+
+    // Función para destruir la instancia del carrusel
+    function destroy() {
+        console.log('🗑️ Destruyendo instancia del carrusel...');
+        isDestroyed = true;
+        clearAllIntervals();
+        
+        // Remover event listeners
+        inner.removeEventListener('transitionend', handleTransitionEnd);
+        carousel.removeEventListener('mouseenter', pauseCarousel);
+        carousel.removeEventListener('mouseleave', resumeCarousel);
+        
+        window.mainCarouselInstance = null;
+    }
+
+    // Crear la instancia del carrusel
+    const carouselInstance = {
+        destroy,
+        startAutoplay,
+        pauseCarousel,
+        resumeCarousel,
+        nextSlide
+    };
+
+    // Configurar eventos
+    setupEventListeners();
+
+    // Iniciar
+    initCarousel();
+    
+    // Sistema de monitoreo y auto-recuperación
+    let lastSlideChange = Date.now();
+    let monitorInterval = null;
+
+    function startMonitoring() {
+        if (monitorInterval) clearInterval(monitorInterval);
+        
+        monitorInterval = setInterval(() => {
+            if (isDestroyed) {
+                clearInterval(monitorInterval);
+                return;
+            }
+            
+            const now = Date.now();
+            const timeSinceLastChange = now - lastSlideChange;
+            
+            // Si han pasado más de 8 segundos sin cambio de slide (el doble del intervalo normal)
+            if (timeSinceLastChange > (slideDuration * 2)) {
+                console.warn('⚠️ Carrusel parece estar colgado, reiniciando...');
+                
+                // Reiniciar el autoplay
+                clearAllIntervals();
+                isTransitioning = false;
+                startAutoplay();
+                lastSlideChange = now;
+            }
+        }, 2000); // Verificar cada 2 segundos
+    }
+
+    // Actualizar registro de último cambio
+    function updateLastSlideChange() {
+        lastSlideChange = Date.now();
+    }
+
+    // Modificar nextSlide para actualizar el registro
+    const originalNextSlide = nextSlide;
+    nextSlide = function() {
+        originalNextSlide();
+        updateLastSlideChange();
+    };
+
+    // Iniciar monitoreo
+    startMonitoring();
+
+    // Actualizar función destroy para incluir cleanup del monitoreo
+    const originalDestroy = destroy;
+    destroy = function() {
+        if (monitorInterval) {
+            clearInterval(monitorInterval);
+            monitorInterval = null;
+        }
+        originalDestroy();
+    };
+
+    // Guardar referencia global
+    window.mainCarouselInstance = carouselInstance;
+    
+    console.log('🎠 Main Carousel moderno responsivo inicializado con auto-recuperación');
+    return carouselInstance;
+}
+</script>

@@ -1,0 +1,201 @@
+<section class="hero" data-animate>
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">{{institutionName}}</h1>
+            <p class="hero-subtitle">{{tagline}}</p>
+            <div class="hero-actions">
+                <a href="#about-component" class="btn btn-accent btn-lg">
+                    <i class="fas fa-university"></i>
+                    Conoce Más
+                </a>
+                <a href="#services-component" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-graduation-cap"></i>
+                    Nuestros Programas
+                </a>
+                <a href="#contact-component" class="btn btn-primary btn-lg">
+                    <i class="fas fa-envelope"></i>
+                    Contactar
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Script específico del componente Hero
+document.addEventListener('componentLoaded', function(e) {
+    if (e.detail.element.id === 'hero-component') {
+        initHeroComponent();
+    }
+});
+
+function initHeroComponent() {
+    // Obtener datos de configuración
+    const config = DataManager.getConfig();
+    const institution = config.institution || {};
+    
+    // Actualizar contenido con datos reales
+    const heroElement = document.querySelector('#hero-component');
+    let heroHTML = heroElement.innerHTML;
+    
+    // Reemplazar placeholders con datos reales
+    heroHTML = heroHTML.replace('{{institutionName}}', institution.name || 'Instituto de Educación Superior');
+    heroHTML = heroHTML.replace('{{tagline}}', institution.tagline || 'Excelencia en Educación');
+    
+    heroElement.innerHTML = heroHTML;
+    
+    // Añadir efectos de paralaje y animaciones
+    addHeroEffects();
+    
+    console.log('🏛️ Hero component inicializado');
+}
+
+function addHeroEffects() {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    
+    // Efecto de paralaje suave
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const parallaxSpeed = 0.5;
+        
+        // Aplicar transformación de paralaje
+        hero.style.transform = `translateY(${scrolled * parallaxSpeed}px)`;
+    });
+    
+    // Animación de entrada para los elementos del hero
+    const heroContent = hero.querySelector('.hero-content');
+    if (heroContent) {
+        // Añadir clases de animación con retraso
+        const heroTitle = heroContent.querySelector('.hero-title');
+        const heroSubtitle = heroContent.querySelector('.hero-subtitle');
+        const heroActions = heroContent.querySelector('.hero-actions');
+        
+        if (heroTitle) {
+            heroTitle.style.opacity = '0';
+            heroTitle.style.transform = 'translateY(30px)';
+            heroTitle.style.transition = 'all 0.8s ease-out';
+        }
+        
+        if (heroSubtitle) {
+            heroSubtitle.style.opacity = '0';
+            heroSubtitle.style.transform = 'translateY(30px)';
+            heroSubtitle.style.transition = 'all 0.8s ease-out 0.2s';
+        }
+        
+        if (heroActions) {
+            heroActions.style.opacity = '0';
+            heroActions.style.transform = 'translateY(30px)';
+            heroActions.style.transition = 'all 0.8s ease-out 0.4s';
+        }
+        
+        // Trigger de animaciones
+        setTimeout(() => {
+            if (heroTitle) {
+                heroTitle.style.opacity = '1';
+                heroTitle.style.transform = 'translateY(0)';
+            }
+            if (heroSubtitle) {
+                heroSubtitle.style.opacity = '1';
+                heroSubtitle.style.transform = 'translateY(0)';
+            }
+            if (heroActions) {
+                heroActions.style.opacity = '1';
+                heroActions.style.transform = 'translateY(0)';
+            }
+        }, 300);
+    }
+    
+    // Efecto de hover en los botones
+    const buttons = hero.querySelectorAll('.btn');
+    buttons.forEach(button => {
+        button.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px) scale(1.02)';
+        });
+        
+        button.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+    
+    // Efecto de partículas de fondo (opcional)
+    createHeroParticles();
+}
+
+function createHeroParticles() {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    
+    // Crear contenedor de partículas
+    const particlesContainer = document.createElement('div');
+    particlesContainer.className = 'hero-particles';
+    particlesContainer.style.cssText = `
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+    `;
+    
+    hero.appendChild(particlesContainer);
+    
+    // Crear partículas
+    for (let i = 0; i < 50; i++) {
+        createParticle(particlesContainer);
+    }
+}
+
+function createParticle(container) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    
+    // Propiedades aleatorias
+    const size = Math.random() * 4 + 1;
+    const left = Math.random() * 100;
+    const animationDuration = Math.random() * 20 + 10;
+    const opacity = Math.random() * 0.5 + 0.1;
+    
+    particle.style.cssText = `
+        position: absolute;
+        width: ${size}px;
+        height: ${size}px;
+        background: rgba(255, 255, 255, ${opacity});
+        border-radius: 50%;
+        left: ${left}%;
+        bottom: -10px;
+        animation: floatUp ${animationDuration}s linear infinite;
+    `;
+    
+    container.appendChild(particle);
+    
+    // Remover partícula después de la animación
+    setTimeout(() => {
+        if (particle.parentNode) {
+            particle.parentNode.removeChild(particle);
+        }
+    }, animationDuration * 1000);
+    
+    // Crear nueva partícula
+    setTimeout(() => {
+        createParticle(container);
+    }, Math.random() * 2000);
+}
+
+// Añadir CSS para animación de partículas
+const particleStyle = document.createElement('style');
+particleStyle.textContent = `
+    @keyframes floatUp {
+        from {
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(particleStyle);
+</script>

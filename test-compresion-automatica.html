@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✅ Test - Compresión Automática de Imágenes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            background: #f8f9fa;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        input[type="file"]:hover {
+            border-color: #764ba2;
+            background: #f8f9fa;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: transform 0.2s;
+            display: inline-block;
+            margin: 5px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .info {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #2196F3;
+            margin: 15px 0;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #c3e6cb;
+            margin: 15px 0;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #f5c6cb;
+            margin: 15px 0;
+        }
+
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ffeaa7;
+            margin: 15px 0;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .image-card {
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 8px;
+        }
+
+        .image-card .name {
+            font-size: 0.85rem;
+            color: #666;
+            word-break: break-all;
+            margin-bottom: 5px;
+        }
+
+        .image-card .size {
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .comparison-card {
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+        }
+
+        .comparison-card h4 {
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        .stat strong {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Test de Compresión Automática</h1>
+        <p class="subtitle">Las imágenes se optimizan AUTOMÁTICAMENTE para caber en 8MB</p>
+
+        <div class="info">
+            <h4>ℹ️ Límites del sistema:</h4>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li><strong>post_max_size:</strong> 8 MB (límite de PHP)</li>
+                <li><strong>Noticias/Eventos:</strong> Máximo 10 imágenes</li>
+                <li><strong>Circulares/Comunicados/Convocatorias/Instructivos:</strong> Máximo 1 PDF</li>
+                <li><strong>Compresión automática:</strong> Cada imagen se optimiza a ~1.2MB</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>📤 Paso 1: Selecciona tipo de contenido e imágenes</h3>
+            
+            <label><strong>Tipo de contenido:</strong></label>
+            <select id="tipoContenido">
+                <option value="noticias">Noticias (10 imágenes máx)</option>
+                <option value="eventos">Eventos (10 imágenes máx)</option>
+                <option value="circulares">Circulares (1 PDF máx)</option>
+                <option value="comunicados">Comunicados (1 PDF máx)</option>
+                <option value="convocatorias">Convocatorias (1 PDF máx)</option>
+                <option value="instructivos">Instructivos (1 PDF máx)</option>
+            </select>
+            
+            <label><strong>Selecciona archivos:</strong></label>
+            <input type="file" id="archivos" accept="image/*" multiple onchange="mostrarArchivos()">
+            
+            <div id="preview"></div>
+        </div>
+
+        <div class="section">
+            <h3>🗜️ Paso 2: Comprimir imágenes automáticamente</h3>
+            <p style="margin-bottom: 15px;">Haz clic para optimizar las imágenes seleccionadas</p>
+            
+            <button onclick="testComprimir()" id="btnComprimir">🗜️ Comprimir Automáticamente</button>
+            
+            <div id="resultadoCompresion"></div>
+        </div>
+
+        <div class="section">
+            <h3>📤 Paso 3: Subir al servidor (opcional)</h3>
+            <p style="margin-bottom: 15px;">Después de comprimir, puedes probar la subida real</p>
+            
+            <button onclick="testSubir()" id="btnSubir" disabled>📤 Subir al Servidor</button>
+            
+            <div id="resultadoSubida"></div>
+        </div>
+    </div>
+
+    <!-- Cargar el compresor -->
+    <script src="src/utils/imageCompressor.js"></script>
+
+    <script>
+        let archivosOriginales = [];
+        let archivosComprimidos = [];
+
+        function mostrarArchivos() {
+            const input = document.getElementById('archivos');
+            const preview = document.getElementById('preview');
+            const tipo = document.getElementById('tipoContenido').value;
+            
+            archivosOriginales = Array.from(input.files);
+            archivosComprimidos = [];
+            
+            if (archivosOriginales.length === 0) {
+                preview.innerHTML = '';
+                return;
+            }
+
+            // Validar archivos
+            const validation = ImageCompressor.validateFiles(archivosOriginales, tipo);
+            
+            if (!validation.valid) {
+                preview.innerHTML = `<div class="error">${validation.error}</div>`;
+                document.getElementById('btnComprimir').disabled = true;
+                return;
+            }
+
+            // Mostrar preview
+            const totalMB = ImageCompressor.getTotalSizeMB(archivosOriginales);
+            
+            let html = `<div class="${totalMB > 8 ? 'warning' : 'success'}">`;
+            html += `<strong>✅ ${archivosOriginales.length} archivo(s) seleccionado(s)</strong><br>`;
+            html += `Tamaño total: ${totalMB} MB ${totalMB > 8 ? '(⚠️ Excede 8MB - se comprimirá automáticamente)' : ''}`;
+            html += `</div>`;
+
+            html += '<div class="image-grid">';
+            archivosOriginales.forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const card = document.createElement('div');
+                    card.className = 'image-card';
+                    card.innerHTML = `
+                        <img src="${e.target.result}" alt="${file.name}">
+                        <div class="name">#${idx + 1}: ${file.name}</div>
+                        <div class="size">${(file.size / 1024).toFixed(2)} KB</div>
+                    `;
+                    document.querySelector('.image-grid').appendChild(card);
+                };
+                reader.readAsDataURL(file);
+            });
+            html += '</div>';
+
+            preview.innerHTML = html;
+            document.getElementById('btnComprimir').disabled = false;
+        }
+
+        async function testComprimir() {
+            if (archivosOriginales.length === 0) {
+                alert('Primero selecciona archivos');
+                return;
+            }
+
+            const btn = document.getElementById('btnComprimir');
+            const div = document.getElementById('resultadoCompresion');
+            
+            btn.disabled = true;
+            btn.textContent = '⏳ Comprimiendo...';
+            
+            try {
+                const inicio = Date.now();
+                
+                // Comprimir con callback de progreso
+                archivosComprimidos = await ImageCompressor.compressMultiple(
+                    archivosOriginales,
+                    (current, total, fileName) => {
+                        btn.textContent = `🗜️ Optimizando ${current}/${total}...`;
+                        div.innerHTML = `<div class="info">Procesando: ${fileName}</div>`;
+                    }
+                );
+                
+                const tiempo = ((Date.now() - inicio) / 1000).toFixed(2);
+                
+                // Calcular estadísticas
+                const originalMB = ImageCompressor.getTotalSizeMB(archivosOriginales);
+                const comprimidoMB = ImageCompressor.getTotalSizeMB(archivosComprimidos);
+                const ahorroPercent = ((1 - comprimidoMB / originalMB) * 100).toFixed(1);
+                
+                let html = '<div class="success"><h4>✅ Compresión completada en ' + tiempo + ' segundos</h4></div>';
+                
+                html += '<div class="comparison">';
+                html += '<div class="comparison-card">';
+                html += '<h4>📦 Original</h4>';
+                html += `<div class="stat"><span>Archivos:</span><strong>${archivosOriginales.length}</strong></div>`;
+                html += `<div class="stat"><span>Tamaño total:</span><strong>${originalMB} MB</strong></div>`;
+                html += `<div class="stat"><span>Estado:</span><strong style="color: ${originalMB > 8 ? 'red' : 'green'}">${originalMB > 8 ? '❌ Excede 8MB' : '✅ Dentro del límite'}</strong></div>`;
+                html += '</div>';
+                
+                html += '<div class="comparison-card">';
+                html += '<h4>🗜️ Comprimido</h4>';
+                html += `<div class="stat"><span>Archivos:</span><strong>${archivosComprimidos.length}</strong></div>`;
+                html += `<div class="stat"><span>Tamaño total:</span><strong>${comprimidoMB} MB</strong></div>`;
+                html += `<div class="stat"><span>Ahorro:</span><strong style="color: green">${ahorroPercent}%</strong></div>`;
+                html += `<div class="stat"><span>Estado:</span><strong style="color: green">✅ Listo para subir</strong></div>`;
+                html += '</div>';
+                html += '</div>';
+                
+                if (comprimidoMB <= 8) {
+                    html += '<div class="success"><strong>🎉 Perfecto!</strong> Las imágenes están optimizadas y listas para subir al servidor.</div>';
+                } else {
+                    html += '<div class="warning"><strong>⚠️ Advertencia:</strong> Aún excede 8MB. Considera subir menos imágenes o imágenes más pequeñas.</div>';
+                }
+                
+                div.innerHTML = html;
+                
+                document.getElementById('btnSubir').disabled = false;
+                btn.textContent = '✅ Compresión Completada';
+                
+            } catch (error) {
+                console.error('Error:', error);
+                div.innerHTML = `<div class="error"><strong>❌ Error:</strong> ${error.message}</div>`;
+                btn.disabled = false;
+                btn.textContent = '🗜️ Comprimir Automáticamente';
+            }
+        }
+
+        async function testSubir() {
+            if (archivosComprimidos.length === 0) {
+                alert('Primero comprime las imágenes');
+                return;
+            }
+
+            const btn = document.getElementById('btnSubir');
+            const div = document.getElementById('resultadoSubida');
+            
+            btn.disabled = true;
+            btn.textContent = '⏳ Subiendo...';
+            
+            const formData = new FormData();
+            formData.append('titulo', 'Test de Subida con Compresión');
+            formData.append('contenido', 'Test automático para verificar la subida de múltiples imágenes comprimidas');
+            formData.append('tipo', 'noticias');
+            formData.append('user_role', 'direccion_departamental');
+            formData.append('user_id', '2');
+            
+            archivosComprimidos.forEach((file) => {
+                formData.append('archivos[]', file);
+            });
+            
+            try {
+                const response = await fetch('/web_dde/backend-php/contenidos.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                console.log('Respuesta:', result);
+                
+                if (result.success) {
+                    div.innerHTML = `
+                        <div class="success">
+                            <h4>✅ ¡Subida exitosa!</h4>
+                            <p><strong>ID del contenido:</strong> ${result.id}</p>
+                            <p><strong>Título:</strong> ${result.titulo}</p>
+                            <p>Verifica en el dashboard que todas las imágenes se hayan guardado correctamente.</p>
+                        </div>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <div class="error">
+                            <h4>❌ Error en la subida</h4>
+                            <p>${result.message || 'Error desconocido'}</p>
+                        </div>
+                    `;
+                }
+                
+            } catch (error) {
+                div.innerHTML = `
+                    <div class="error">
+                        <h4>❌ Error de conexión</h4>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '📤 Subir al Servidor';
+            }
+        }
+    </script>
+</body>
+</html>

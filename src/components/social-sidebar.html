@@ -1,0 +1,200 @@
+<!-- Redes Sociales Flotantes -->
+<div class="social-sidebar">
+    <div class="social-sidebar-content">
+        <a href="#" class="social-sidebar-link facebook" aria-label="Facebook" data-platform="facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="#" class="social-sidebar-link twitter" aria-label="Twitter" data-platform="twitter">
+            <i class="fab fa-twitter"></i>
+        </a>
+        <a href="#" class="social-sidebar-link instagram" aria-label="Instagram" data-platform="instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="#" class="social-sidebar-link youtube" aria-label="YouTube" data-platform="youtube">
+            <i class="fab fa-youtube"></i>
+        </a>
+    </div>
+    
+    <!-- Sección de consultas separada -->
+    <div class="consultation-section-external">
+        <a href="#" class="consultation-btn-external" aria-label="Consulta tu trámite" id="consultationBtn">
+            <i class="fas fa-file-alt"></i>
+            <span>Consulta tu trámite</span>
+        </a>
+    </div>
+</div>
+
+<script>
+// Script específico del componente Social Sidebar
+document.addEventListener('componentLoaded', function(e) {
+    if (e.detail.element.id === 'social-sidebar-component') {
+        initSocialSidebar();
+    }
+});
+
+function initSocialSidebar() {
+    const socialLinks = document.querySelectorAll('.social-sidebar-link');
+    
+    // Manejar clics en redes sociales
+    socialLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const platform = this.getAttribute('data-platform');
+            const config = DataManager.getConfig();
+            const socialUrls = config.social || {};
+            
+            // URLs de redes sociales de la configuración
+            const urls = {
+                facebook: socialUrls.facebook || 'https://facebook.com/educacion.cochabamba',
+                twitter: socialUrls.twitter || 'https://twitter.com/educacion_cbba',
+                instagram: socialUrls.instagram || 'https://instagram.com/educacion.cochabamba',
+                youtube: socialUrls.youtube || 'https://youtube.com/c/educacion-cochabamba'
+            };
+            
+            // Abrir en nueva ventana
+            if (urls[platform]) {
+                window.open(urls[platform], '_blank', 'noopener,noreferrer');
+            }
+            
+            // Animación de clic
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        });
+        
+        // Efecto hover
+        link.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(-3px)';
+        });
+        
+        link.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(0)';
+        });
+    });
+    
+    // Manejar clic en botón de consultas
+    const consultationBtn = document.getElementById('consultationBtn');
+    if (consultationBtn) {
+        consultationBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Crear modal de consultas o redirigir a página de contacto
+            showConsultationModal();
+            
+            // Animación de clic
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        });
+        
+        // Efecto hover para botón de consultas
+        consultationBtn.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(-5px)';
+        });
+        
+        consultationBtn.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(0)';
+        });
+    }
+    
+    console.log('📱 Social Sidebar component inicializado');
+}
+
+// Función para mostrar modal de consultas
+function showConsultationModal() {
+    // Crear modal dinámicamente
+    const modal = document.createElement('div');
+    modal.className = 'consultation-modal';
+    modal.innerHTML = `
+        <div class="consultation-modal-content">
+            <div class="consultation-modal-header">
+                <h3>Realizar Consulta</h3>
+                <button class="close-modal" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="consultation-modal-body">
+                <p>¿En qué podemos ayudarte? Selecciona una opción:</p>
+                <div class="consultation-options">
+                    <button class="consultation-option" data-type="general">
+                        <i class="fas fa-info-circle"></i>
+                        Información General
+                    </button>
+                    <button class="consultation-option" data-type="tramites">
+                        <i class="fas fa-file-alt"></i>
+                        Trámites
+                    </button>
+                    <button class="consultation-option" data-type="educacion">
+                        <i class="fas fa-graduation-cap"></i>
+                        Programas Educativos
+                    </button>
+                    <button class="consultation-option" data-type="contacto">
+                        <i class="fas fa-phone"></i>
+                        Contacto Directo
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    // Agregar event listeners al modal
+    const closeBtn = modal.querySelector('.close-modal');
+    const options = modal.querySelectorAll('.consultation-option');
+    
+    closeBtn.addEventListener('click', () => {
+        document.body.removeChild(modal);
+    });
+    
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            document.body.removeChild(modal);
+        }
+    });
+    
+    options.forEach(option => {
+        option.addEventListener('click', () => {
+            const type = option.getAttribute('data-type');
+            handleConsultationType(type);
+            document.body.removeChild(modal);
+        });
+    });
+    
+    // Animación de entrada
+    setTimeout(() => {
+        modal.classList.add('show');
+    }, 10);
+}
+
+// Manejar diferentes tipos de consulta
+function handleConsultationType(type) {
+    switch (type) {
+        case 'general':
+            console.log('Consulta general seleccionada');
+            // Aquí puedes redirigir a una sección específica o mostrar información
+            break;
+        case 'tramites':
+            console.log('Consulta sobre trámites seleccionada');
+            // Redirigir a página de trámites
+            break;
+        case 'educacion':
+            console.log('Consulta sobre programas educativos seleccionada');
+            // Scroll a sección de programas
+            const educationSection = document.getElementById('subdireccion-regular-component');
+            if (educationSection) {
+                educationSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            break;
+        case 'contacto':
+            console.log('Contacto directo seleccionado');
+            // Scroll a footer con información de contacto
+            const footer = document.getElementById('footer-component');
+            if (footer) {
+                footer.scrollIntoView({ behavior: 'smooth' });
+            }
+            break;
+    }
+}
+</script>

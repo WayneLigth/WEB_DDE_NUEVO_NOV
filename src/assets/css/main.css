@@ -1,0 +1,1425 @@
+/* ==========================================
+   ESTILOS PRINCIPALES - INSTITUCIÓN
+   ========================================== */
+
+/* Reset y Variables CSS */
+:root {
+    /* Colores principales */
+    --primary-color: #2563eb;
+    --secondary-color: #7c3aed;
+    --accent-color: #059669;
+    --text-color: #1f2937;
+    --text-light: #6b7280;
+    --bg-color: #ffffff;
+    --bg-light: #f9fafb;
+    --bg-dark: #111827;
+    --border-color: #e5e7eb;
+    
+    /* Gradientes */
+    --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    --gradient-accent: linear-gradient(135deg, var(--accent-color), #10b981);
+    
+    /* Tipografía */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    
+    /* Espaciado */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    
+    /* Bordes */
+    --border-radius-sm: 0.25rem;
+    --border-radius: 0.5rem;
+    --border-radius-lg: 0.75rem;
+    --border-radius-xl: 1rem;
+    
+    /* Sombras */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    /* Transiciones */
+    --transition-fast: 150ms ease-in-out;
+    --transition: 300ms ease-in-out;
+    --transition-slow: 500ms ease-in-out;
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    padding-top: 0; /* Sin padding para que el carrusel inicie desde arriba */
+    margin: 0; /* Eliminar margin del body */
+}
+
+/* Eliminar márgenes del navegador en elementos principales */
+html, body, main, section, div {
+    margin: 0 !important;
+}
+
+/* Asegurar que los contenedores no tengan padding lateral */
+.container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Tipografía */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: var(--space-4);
+    color: var(--text-color);
+}
+
+h1 { font-size: var(--font-size-4xl); }
+h2 { font-size: var(--font-size-3xl); }
+h3 { font-size: var(--font-size-2xl); }
+h4 { font-size: var(--font-size-xl); }
+h5 { font-size: var(--font-size-lg); }
+h6 { font-size: var(--font-size-base); }
+
+p {
+    margin-bottom: var(--space-4);
+    color: var(--text-light);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--secondary-color);
+}
+
+/* Layout principal */
+.main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0;
+    min-height: auto !important; /* Eliminar altura mínima */
+}
+
+/* Eliminar espaciado de todos los elementos dentro de main-content */
+.main-content > * {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Forzar altura específica para secciones de carrusel */
+#main-carousel-component {
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+}
+
+#secondary-carousel-component {
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+}
+
+/* Espaciado específico para carruseles */
+#main-carousel-component {
+    margin: 0 !important; /* Sin ningún margen */
+    padding: 0 !important; /* Sin ningún padding */
+    line-height: 0 !important; /* Eliminar altura de línea */
+    display: block;
+    font-size: 0; /* Eliminar espacios de fuente */
+}
+
+#secondary-carousel-component {
+    margin: 0 !important; /* Sin ningún margen */
+    padding: 0 !important; /* Sin ningún padding */
+    line-height: 0 !important; /* Eliminar altura de línea */
+    display: block;
+    font-size: 0; /* Eliminar espacios de fuente */
+    position: relative;
+    top: -100px; /* Valor extremo para eliminar espacio persistente */
+    z-index: 10; /* Asegurar que esté por encima */
+}
+
+/* Sobrescribir estilos del carousel.css que agregan espacio innecesario */
+.carousel-secondary {
+    margin: 0 !important; /* Eliminar completamente el margin de carousel.css */
+}
+
+.carousel-container {
+    margin: 0 !important; /* Eliminar margin del contenedor */
+    padding: 0 !important; /* Eliminar padding del contenedor */
+    line-height: 0 !important; /* Eliminar altura de línea */
+    font-size: 0 !important; /* Eliminar espacios de fuente */
+}
+
+/* Eliminar espaciado de secciones principales */
+section {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0;
+    font-size: 0;
+}
+
+/* Específico para las secciones de carrusel */
+section#main-carousel-component,
+section#secondary-carousel-component {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+    border: none;
+    outline: none;
+    font-size: 0;
+}
+
+/* Responsive para espaciado de carruseles */
+@media (max-width: 768px) {
+    #main-carousel-component,
+    #secondary-carousel-component {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    #secondary-carousel-component {
+        top: -60px; /* Valor extremo en móviles también */
+        z-index: 10;
+    }
+}
+
+/* Container genérico */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+}
+
+.container-sm {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+}
+
+.container-lg {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+}
+
+/* Grid system */
+.grid {
+    display: grid;
+    gap: var(--space-6);
+}
+
+.grid-cols-1 { grid-template-columns: 1fr; }
+.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* Flexbox utilities */
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.gap-2 { gap: var(--space-2); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+
+/* Botones */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+    background-color: white;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-accent {
+    background: var(--gradient-accent);
+    color: white;
+}
+
+.btn-accent:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-lg {
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--font-size-base);
+}
+
+.btn-sm {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--font-size-xs);
+}
+
+/* Cards */
+.card {
+    background-color: white;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: all var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-xl);
+}
+
+.card-header {
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-body {
+    padding: var(--space-6);
+}
+
+.card-footer {
+    padding: var(--space-6);
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-light);
+}
+
+/* Formularios */
+.form-group {
+    margin-bottom: var(--space-4);
+}
+
+.form-label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: var(--space-2);
+    color: var(--text-color);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: var(--space-3);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-sm);
+    transition: border-color var(--transition-fast);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(4px);
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: var(--space-4);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Mensajes de la aplicación */
+.app-message {
+    position: fixed;
+    top: var(--space-4);
+    right: var(--space-4);
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--border-radius);
+    color: white;
+    font-weight: 500;
+    z-index: 1000;
+    animation: slideInRight 0.3s ease-out;
+}
+
+.app-message--success {
+    background-color: var(--accent-color);
+}
+
+.app-message--error {
+    background-color: #dc2626;
+}
+
+.app-message--info {
+    background-color: var(--primary-color);
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Error de componentes */
+.component-error-container {
+    padding: var(--space-8);
+}
+
+.component-error {
+    background-color: #fef2f2;
+    border: 2px solid #fca5a5;
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-6);
+    text-align: center;
+}
+
+.component-error .error-icon {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--space-4);
+}
+
+.component-error h3 {
+    color: #dc2626;
+    margin-bottom: var(--space-4);
+}
+
+.component-error .error-suggestion {
+    background-color: white;
+    padding: var(--space-3);
+    border-radius: var(--border-radius);
+    margin-top: var(--space-4);
+    font-size: var(--font-size-sm);
+}
+
+/* Animaciones */
+[data-animate] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all var(--transition-slow);
+}
+
+[data-animate].animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Utilidades de espaciado */
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-8 { margin-top: var(--space-8); }
+.mb-1 { margin-bottom: var(--space-1); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-8 { margin-bottom: var(--space-8); }
+
+.pt-8 { padding-top: var(--space-8); }
+.pt-12 { padding-top: var(--space-12); }
+.pt-16 { padding-top: var(--space-16); }
+.pb-8 { padding-bottom: var(--space-8); }
+.pb-12 { padding-bottom: var(--space-12); }
+.pb-16 { padding-bottom: var(--space-16); }
+
+/* Utilidades de texto */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-sm { font-size: var(--font-size-sm); }
+.text-lg { font-size: var(--font-size-lg); }
+.text-xl { font-size: var(--font-size-xl); }
+
+.font-light { font-weight: 300; }
+.font-medium { font-weight: 500; }
+.font-bold { font-weight: 700; }
+
+.text-primary { color: var(--primary-color); }
+.text-secondary { color: var(--secondary-color); }
+.text-accent { color: var(--accent-color); }
+.text-muted { color: var(--text-light); }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container,
+    .container-sm,
+    .container-lg {
+        padding: 0 var(--space-3);
+    }
+    
+    .grid-cols-2,
+    .grid-cols-3,
+    .grid-cols-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    h1 { font-size: var(--font-size-3xl); }
+    h2 { font-size: var(--font-size-2xl); }
+    h3 { font-size: var(--font-size-xl); }
+}
+
+@media (max-width: 640px) {
+    :root {
+        --space-4: 0.75rem;
+        --space-6: 1rem;
+        --space-8: 1.5rem;
+        --space-12: 2rem;
+        --space-16: 2.5rem;
+    }
+    
+    .btn {
+        padding: var(--space-2) var(--space-4);
+        font-size: var(--font-size-xs);
+    }
+    
+    .btn-lg {
+        padding: var(--space-3) var(--space-6);
+        font-size: var(--font-size-sm);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE IMAGES
+   ========================================== */
+
+/* Hacer todas las imágenes responsive por defecto */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Contenedores de imágenes responsive */
+.image-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+.image-container img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Imágenes de noticias responsive */
+.news-image {
+    width: 100% !important;
+    height: 200px !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Carruseles responsive */
+.carousel-main .carousel-slide {
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.carousel-main .carousel-slide img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+/* Carruseles secundarios y de noticias */
+.carousel-secondary .carousel-slide,
+.carousel-news .carousel-slide {
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.carousel-secondary .carousel-slide img,
+.carousel-news .carousel-slide img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+/* Media queries específicas para imágenes */
+@media (max-width: 768px) {
+    .news-image {
+        height: 180px !important;
+    }
+    
+    .carousel-slide {
+        height: 300px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .news-image {
+        height: 160px !important;
+    }
+    
+    .carousel-slide {
+        height: 250px !important;
+    }
+    
+    /* Asegurar que las imágenes no se desborden */
+    .news-card img,
+    .about-image img,
+    .prevencion-image {
+        max-width: 100% !important;
+        height: auto !important;
+        object-fit: contain !important;
+    }
+}
+
+/* ==========================================
+   SECCIÓN SUBDIRECTOR - PÁGINA COMPLETA
+   ========================================== */
+
+.subdirector-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e40af, #3730a3); /* Fondo azul como en la imagen */
+    padding: 0;
+    display: none;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    overflow-y: auto;
+    max-height: none;
+}
+
+.subdirector-section.active {
+    display: block !important;
+    overflow-y: auto;
+}
+
+.subdirector-content {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    background: transparent; /* Fondo transparente para mostrar el azul */
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    animation: slideInUp 0.8s ease-out;
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subdirector-header {
+    background: transparent; /* Sin fondo adicional, usar el fondo azul de la sección */
+    color: white;
+    padding: 8rem 4rem 2rem 4rem; /* Aumentado padding-top aún más para compensar el navbar */
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-back {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-5px);
+}
+
+.subdirector-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+.subdirector-body {
+    background: white;
+    flex: 1;
+    padding: 0;
+}
+
+.subdirector-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    padding: 4rem;
+    align-items: start;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.subdirector-text h2 {
+    color: #1e40af;
+    font-size: 2.5rem;
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+}
+
+.subdirector-title {
+    color: #3730a3 !important;
+    font-size: 1.2rem !important;
+    margin: 0 0 2rem 0 !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+}
+
+.subdirector-description {
+    color: #4b5563 !important;
+    font-size: 1.1rem !important;
+    line-height: 1.7 !important;
+    margin: 0 0 2.5rem 0 !important;
+    text-align: justify !important;
+}
+
+.btn-saber-mas {
+    background: #1e40af;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-saber-mas:hover {
+    background: #3730a3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+}
+
+.subdirector-photo {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.photo-placeholder {
+    width: 350px; /* Foto más grande */
+    height: 450px; /* Más proporcionada */
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    border: 3px dashed #1e40af;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    transition: all 0.3s ease;
+}
+
+.photo-placeholder:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(30, 64, 175, 0.1);
+}
+
+.photo-placeholder i {
+    font-size: 5rem; /* Icono más grande */
+    margin-bottom: 1.5rem;
+    color: #1e40af;
+}
+
+.photo-placeholder p {
+    margin: 0;
+    font-size: 1.2rem; /* Texto más grande */
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Estilos para el botón "Saber Más" */
+.saber-mas-container {
+    margin-top: 2rem;
+    text-align: left; /* Alineado a la izquierda como el resto del texto */
+    width: 100%;
+}
+
+.saber-mas-btn {
+    background: linear-gradient(135deg, #1e40af, #3730a3);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px; /* Menos redondeado */
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    display: inline-flex; /* inline-flex en lugar de flex */
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(30, 64, 175, 0.3);
+    text-decoration: none;
+    outline: none;
+}
+
+.saber-mas-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.4);
+    background: linear-gradient(135deg, #1d4ed8, #4338ca);
+}
+
+.saber-mas-btn.expanded {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+}
+
+.saber-mas-btn.expanded:hover {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.saber-mas-btn.expanded i {
+    transform: rotate(180deg);
+}
+
+.saber-mas-btn i {
+    transition: transform 0.3s ease;
+    font-size: 0.9rem;
+}
+
+/* Estilos para la sección expandible - SIMPLIFICADO */
+#saber-mas-section {
+    background: #f8fafc;
+    display: none; /* Oculto por defecto */
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    min-height: auto; /* Permitir altura dinámica */
+    overflow-y: visible; /* Permitir scroll */
+}
+
+.saber-mas-content {
+    padding: 3rem 4rem;
+    display: block;
+    width: 100%;
+    background: #f8fafc;
+    min-height: auto; /* Altura dinámica */
+    overflow: visible; /* Contenido visible */
+}
+
+.saber-mas-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.saber-mas-text h2 {
+    color: #1e40af;
+    font-size: 2.5rem;
+    margin: 0 0 1.5rem 0;
+    font-weight: 700;
+}
+
+.saber-mas-text .descripcion {
+    color: #4b5563;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    text-align: justify;
+}
+
+.saber-mas-text h3 {
+    color: #3730a3;
+    font-size: 1.8rem;
+    margin: 2rem 0 1.5rem 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 3px solid #1e40af;
+    padding-bottom: 0.5rem;
+}
+
+.actividades-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.actividades-list li {
+    background: white;
+    margin: 0.75rem 0;
+    padding: 1.25rem 1.25rem 1.25rem 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #1e40af;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #374151;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.actividades-list li:hover {
+    transform: translateX(3px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.actividades-list li:before {
+    content: "•";
+    position: absolute;
+    left: 0.75rem;
+    top: 1.25rem;
+    color: #1e40af;
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.saber-mas-photo {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.saber-mas-photo .photo-placeholder {
+    width: 350px;
+    height: 300px;
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    border: 3px dashed #3730a3;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+}
+
+.saber-mas-photo .photo-placeholder i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: #3730a3;
+}
+
+/* ==========================================
+   PÁGINA "SABER MÁS" - PANTALLA COMPLETA
+   ========================================== */
+
+.saber-mas-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    padding: 0;
+    display: none; /* Oculta por defecto */
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    overflow-y: auto;
+}
+
+.saber-mas-page.active {
+    display: block !important;
+    overflow-y: auto;
+}
+
+.saber-mas-page-content {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    background: white;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    animation: slideInUp 0.8s ease-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.saber-mas-page-header {
+    background: linear-gradient(135deg, #3730a3, #1e40af);
+    color: white;
+    padding: 8rem 4rem 3rem 4rem; /* Aumentado padding-top de 6rem a 8rem para más espacio */
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.saber-mas-page-header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    color: white !important; /* Forzar color blanco */
+}
+
+.saber-mas-page-body {
+    flex: 1;
+    padding: 4rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.saber-mas-page-info {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.saber-mas-page-text h2 {
+    color: #3730a3;
+    font-size: 2.8rem;
+    margin: 0 0 1.5rem 0;
+    font-weight: 700;
+}
+
+.saber-mas-page-text .descripcion {
+    color: #4b5563;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    text-align: justify;
+}
+
+.saber-mas-page-text h3 {
+    color: #1e40af;
+    font-size: 2rem;
+    margin: 3rem 0 2rem 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 4px solid #3730a3;
+    padding-bottom: 0.75rem;
+}
+
+.saber-mas-page-photo {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.saber-mas-page-photo .photo-placeholder {
+    width: 350px;
+    height: 300px;
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    border: 3px dashed #3730a3;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+}
+
+.saber-mas-page-photo .photo-placeholder i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: #3730a3;
+}
+
+/* Responsivo para la página "Saber Más" */
+@media (max-width: 1024px) {
+    .saber-mas-page-info {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+    
+    .saber-mas-page-text .descripcion {
+        text-align: center;
+    }
+    
+    .saber-mas-page-header {
+        padding: 2rem;
+    }
+    
+    .saber-mas-page-header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .saber-mas-page-body {
+        padding: 3rem 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .saber-mas-page-header {
+        padding: 2rem 1.5rem;
+    }
+    
+    .saber-mas-page-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .saber-mas-page-body {
+        padding: 2rem 1.5rem;
+    }
+    
+    .saber-mas-page-text h2 {
+        font-size: 2rem;
+    }
+    
+    .saber-mas-page-text h3 {
+        font-size: 1.5rem;
+    }
+    
+    .saber-mas-page-text .descripcion {
+        font-size: 1.1rem;
+    }
+    
+    .saber-mas-page-photo .photo-placeholder {
+        width: 280px;
+        height: 250px;
+    }
+    
+    .saber-mas-page-photo .photo-placeholder i {
+        font-size: 3rem;
+    }
+}
+
+/* Responsivo para la sección del subdirector */
+@media (max-width: 1024px) {
+    .subdirector-info {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+        padding: 3rem 2rem; /* Menos padding en tablets */
+    }
+    
+    .subdirector-text p {
+        text-align: center;
+    }
+    
+    .subdirector-header {
+        padding: 2rem 2rem; /* Menos padding en tablets */
+    }
+    
+    .subdirector-header h1 {
+        font-size: 2.8rem; /* Título más pequeño en tablets */
+    }
+    
+    /* Saber Más responsive */
+    .saber-mas-info {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+    
+    .saber-mas-content {
+        padding: 3rem 2rem !important; /* Padding para tablets */
+    }
+    
+    .saber-mas-text .descripcion {
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .subdirector-section {
+        padding: 0;
+    }
+    
+    .subdirector-header {
+        padding: 2rem 1.5rem; /* Padding optimizado para móviles */
+    }
+    
+    .subdirector-header h1 {
+        font-size: 2rem; /* Título apropiado para móviles */
+    }
+    
+    .back-button {
+        padding: 0.75rem 1.5rem; /* Botón más pequeño en móviles */
+        font-size: 0.9rem;
+    }
+    
+    .subdirector-info {
+        padding: 2rem 1.5rem; /* Menos padding en móviles */
+        gap: 2rem;
+    }
+    
+    .subdirector-text h2 {
+        font-size: 2rem; /* Texto más pequeño en móviles */
+    }
+    
+    .subdirector-text h3 {
+        font-size: 1.2rem;
+    }
+    
+    .subdirector-text p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+    
+    .photo-placeholder {
+        width: 280px; /* Foto más pequeña en móviles */
+        height: 350px;
+    }
+    
+    .photo-placeholder i {
+        font-size: 3.5rem;
+    }
+    
+    .photo-placeholder p {
+        font-size: 1rem;
+    }
+    
+    /* Estilos para imágenes de directores */
+    .director-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        transition: transform 0.3s ease;
+    }
+    
+    .director-image:hover {
+        transform: scale(1.05);
+    }
+    
+    .director-image-large {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        transition: transform 0.3s ease;
+    }
+    
+    .director-image-large:hover {
+        transform: scale(1.02);
+    }
+    
+    /* Saber Más mobile */
+    .saber-mas-container {
+        text-align: center; /* Centrado en móviles */
+    }
+    
+    .saber-mas-content {
+        padding: 2rem 1.5rem !important; /* Padding para móviles */
+    }
+    
+    .saber-mas-text h2 {
+        font-size: 1.6rem;
+    }
+    
+    .saber-mas-text h3 {
+        font-size: 1.3rem;
+    }
+    
+    .saber-mas-text .descripcion {
+        font-size: 1rem;
+    }
+    
+    .actividades-list li {
+        font-size: 0.95rem;
+        padding: 1rem 1rem 1rem 1.75rem;
+        margin: 0.5rem 0;
+    }
+    
+    .saber-mas-btn {
+        font-size: 0.9rem;
+        padding: 0.875rem 1.5rem;
+        width: auto;
+        justify-content: center;
+    }
+    
+    .saber-mas-photo .photo-placeholder {
+        width: 280px;
+        height: 250px;
+    }
+    
+    .saber-mas-photo .photo-placeholder i {
+        font-size: 3rem;
+    }
+}
+
+/* ==========================================
+   CONTENEDOR DINÁMICO DE SUBDIRECTORES
+   ========================================== */
+
+#subdirector-container {
+    position: fixed;
+    top: 0; /* Comenzar desde arriba para que el navbar esté encima */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999; /* Debajo del navbar */
+    background: white;
+    overflow-y: auto;
+    display: none; /* Oculto por defecto */
+    padding-top: 0; /* Sin padding - el contenido empezará desde arriba */
+}
+
+#subdirector-container.active {
+    display: block;
+}
+
+/* Asegurar que las secciones de subdirectores ocupen toda la pantalla disponible */
+#subdirector-container .subdirector-section {
+    min-height: 100vh;
+    padding-top: 120px; /* Espacio para el navbar transparente */
+    display: none;
+}
+
+#subdirector-container .subdirector-section.active {
+    display: block;
+}
+
+#subdirector-container .saber-mas-page {
+    min-height: 100vh;
+    padding-top: 120px; /* Espacio para el navbar transparente */
+    display: none;
+}
+
+#subdirector-container .saber-mas-page.active {
+    display: block;
+}
+
+/* Botón para volver al inicio */
+.btn-volver-inicio {
+    position: fixed;
+    top: 140px; /* Debajo del navbar */
+    left: 20px;
+    z-index: 1001; /* Justo encima del navbar pero no demasiado alto */
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-volver-inicio:hover {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-xl);
+}
+
+.btn-volver-inicio i {
+    margin-right: var(--space-2);
+}

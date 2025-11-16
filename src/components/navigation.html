@@ -1,0 +1,589 @@
+<div class="navigation">
+    <div class="container">
+        <div class="nav-content">
+            <!-- Logo -->
+            <div class="nav-logo-container">
+                <img src="src/assets/images/logos/educacion-logo.gif" alt="Logo Dirección Departamental de Educación" class="nav-logo">
+            </div>
+            
+            <!-- Menú de navegación principal centrado -->
+            <div class="nav-menu-container">
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="#main-carousel-component" class="nav-link active">INICIO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#nosotros" class="nav-link">INSTITUCIONAL <i class="fas fa-chevron-down"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#subdirecciones" class="nav-link">TRAMITES Y SERVICIO <i class="fas fa-chevron-down"></i></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#unidades" class="nav-link">SUBDIRECCIONES <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li class="dropdown-item has-submenu">
+                                <a href="#subdireccion-regular" class="dropdown-link">
+                                    SUBDIRECCIÓN DE EDUCACIÓN REGULAR 
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                                <ul class="submenu">
+                                    <li><a href="#subdirector-regular" class="submenu-link" id="subdirector-regular-link">Sub Director</a></li>
+                                    <li><a href="#regular-circulares" class="submenu-link">Circulares</a></li>
+                                    <li><a href="#regular-comunicados" class="submenu-link">Comunicados</a></li>
+                                    <li><a href="#regular-convocatorias" class="submenu-link">Convocatorias</a></li>
+                                    <li><a href="#regular-instructivos" class="submenu-link">Instructivos</a></li>
+                                    <li><a href="#regular-eventos" class="submenu-link">Eventos</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-item has-submenu">
+                                <a href="#subdireccion-alternativa" class="dropdown-link">
+                                    SUBDIRECCIÓN DE EDUCACIÓN ALTERNATIVA 
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                                <ul class="submenu">
+                                    <li><a href="#subdirector-alternativa" class="submenu-link" id="subdirector-alternativa-link">Sub Director</a></li>
+                                    <li><a href="#alternativa-circulares" class="submenu-link">Circulares</a></li>
+                                    <li><a href="#alternativa-comunicados" class="submenu-link">Comunicados</a></li>
+                                    <li><a href="#alternativa-convocatorias" class="submenu-link">Convocatorias</a></li>
+                                    <li><a href="#alternativa-instructivos" class="submenu-link">Instructivos</a></li>
+                                    <li><a href="#alternativa-eventos" class="submenu-link">Eventos</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-item has-submenu">
+                                <a href="#subdireccion-superior" class="dropdown-link">
+                                    SUBDIRECCIÓN DE EDUCACIÓN SUPERIOR 
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                                <ul class="submenu">
+                                    <li><a href="#subdirector-superior" class="submenu-link" id="subdirector-superior-link">Sub Direcctor</a></li>
+                                    <li><a href="#superior-circulares" class="submenu-link">Circulares</a></li>
+                                    <li><a href="#superior-comunicados" class="submenu-link">Comunicados</a></li>
+                                    <li><a href="#superior-convocatorias" class="submenu-link">Convocatorias</a></li>
+                                    <li><a href="#superior-instructivos" class="submenu-link">Instructivos</a></li>
+                                    <li><a href="#superior-eventos" class="submenu-link">Eventos</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#servicios" class="nav-link">NORMATIVA <i class="fas fa-chevron-down"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#servicios" class="nav-link">RECURSOS HUMANOS <i class="fas fa-chevron-down"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#servicios" class="nav-link">CONTRATACIONES <i class="fas fa-chevron-down"></i></a>
+                    </li>
+                    
+                </ul>
+            </div>
+            
+            <!-- Logo Bicentenario (lado derecho) -->
+            <div class="nav-logo-right">
+                <img src="src/assets/images/logos/bicentenario.png" alt="Logo Bicentenario de Bolivia" class="nav-logo-bicentenario">
+            </div>
+            
+            <!-- Toggle para móvil -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Script específico del componente Navigation
+document.addEventListener('componentLoaded', function(e) {
+    if (e.detail.element.id === 'navigation-component') {
+        initNavigationComponent();
+    }
+});
+
+// También inicializar cuando el DOM está listo
+document.addEventListener('DOMContentLoaded', function() {
+    initNavigationComponent();
+});
+
+// Y como backup, inicializar con timeout
+setTimeout(function() {
+    initNavigationComponent();
+}, 500);
+
+function initNavigationComponent() {
+    const mobileToggle = document.getElementById('mobileMenuToggle');
+    const navMenuContainer = document.querySelector('.nav-menu-container');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    console.log('🧭 Inicializando navegación móvil');
+    console.log('🔍 Botón encontrado:', !!mobileToggle);
+    console.log('🔍 Container encontrado:', !!navMenuContainer);
+    
+    // Funcionalidad del menú móvil
+    if (mobileToggle && navMenuContainer) {
+        // Evitar múltiples listeners
+        mobileToggle.onclick = function(e) {
+            e.preventDefault();
+            console.log('📱 Toggle menú clicked');
+            
+            // Alternar clase active
+            navMenuContainer.classList.toggle('active');
+            
+            // Cambiar icono
+            const icon = this.querySelector('i');
+            if (navMenuContainer.classList.contains('active')) {
+                icon.className = 'fas fa-times';
+                this.setAttribute('aria-label', 'Cerrar menú');
+                console.log('✅ Menú abierto');
+            } else {
+                icon.className = 'fas fa-bars';
+                this.setAttribute('aria-label', 'Abrir menú');
+                console.log('❌ Menú cerrado');
+            }
+        };
+        
+        // Cerrar menú al cambiar tamaño de ventana
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                navMenuContainer.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.className = 'fas fa-bars';
+                mobileToggle.setAttribute('aria-label', 'Abrir menú');
+            }
+        });
+        
+        console.log('✅ Menú móvil configurado correctamente');
+    } else {
+        console.log('❌ No se encontraron elementos del menú móvil');
+        console.log('❌ Botón:', mobileToggle);
+        console.log('❌ Container:', navMenuContainer);
+    }
+    
+    // Navegación suave y actualización de enlaces activos
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            // Si es un enlace externo, no prevenir el comportamiento por defecto
+            if (this.classList.contains('nav-link-external')) {
+                return; // Permitir navegación normal
+            }
+            
+            e.preventDefault();
+            
+            // Remover clase active de todos los enlaces
+            navLinks.forEach(l => l.classList.remove('active'));
+            
+            // Agregar clase active al enlace clickeado
+            this.classList.add('active');
+            
+            // Cerrar menú móvil si está abierto
+            if (navMenu && navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.className = 'fas fa-bars';
+                mobileToggle.setAttribute('aria-label', 'Abrir menú');
+            }
+            
+            // Navegación suave
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                const navHeight = document.querySelector('.navigation')?.offsetHeight || 0;
+                const targetPosition = targetElement.offsetTop - navHeight - 20; // 20px extra padding
+                
+                window.scrollTo({
+                    top: Math.max(0, targetPosition), // No ir a posición negativa
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Actualizar enlace activo al hacer scroll
+    window.addEventListener('scroll', function() {
+        let current = '';
+        const sections = [
+            'main-carousel-component', 
+            'secondary-carousel-component', 
+            'direccion-news-component', 
+            'subdireccion-regular-component',
+            'subdireccion-alternativa-component',
+            'subdireccion-superior-component'
+        ];
+        const scrollPosition = window.pageYOffset + 200; // Offset para activar antes
+        
+        sections.forEach(sectionId => {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    current = sectionId;
+                }
+            }
+        });
+        
+        // Actualizar enlaces activos
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+        
+        // Si estamos en la parte superior, activar "Inicio"
+        if (scrollPosition < 100) {
+            navLinks.forEach(link => link.classList.remove('active'));
+            const homeLink = document.querySelector('a[href="#main-carousel-component"]');
+            if (homeLink) homeLink.classList.add('active');
+        }
+    });
+    
+    // Cerrar menú móvil al hacer clic fuera
+    document.addEventListener('click', function(e) {
+        if (navMenu && navMenu.classList.contains('active')) {
+            if (!e.target.closest('.navigation')) {
+                navMenu.classList.remove('active');
+                const icon = mobileToggle?.querySelector('i');
+                if (icon) {
+                    icon.className = 'fas fa-bars';
+                    mobileToggle.setAttribute('aria-label', 'Abrir menú');
+                }
+            }
+        }
+    });
+    
+    // Efecto de navbar transparente con scroll
+    const navigation = document.querySelector('.navigation');
+    let lastScrollTop = 0;
+    
+    window.addEventListener('scroll', function() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        // Agregar clase 'scrolled' cuando se hace scroll hacia abajo
+        if (scrollTop > 50) {
+            navigation.classList.add('scrolled');
+        } else {
+            navigation.classList.remove('scrolled');
+        }
+        
+        lastScrollTop = scrollTop;
+    });
+    
+    console.log('🧭 Navigation component inicializado');
+    
+    // Funcionalidad para dropdowns
+    initDropdownMenus();
+}
+
+function initDropdownMenus() {
+    const dropdownItems = document.querySelectorAll('.nav-item.dropdown');
+    const submenuItems = document.querySelectorAll('.dropdown-item.has-submenu');
+    
+    dropdownItems.forEach(dropdown => {
+        const dropdownLink = dropdown.querySelector('.nav-link');
+        const dropdownMenu = dropdown.querySelector('.dropdown-menu');
+        
+        // En móviles, manejar click en lugar de hover
+        if (window.innerWidth <= 768) {
+            dropdownLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Cerrar otros dropdowns
+                dropdownItems.forEach(item => {
+                    if (item !== dropdown) {
+                        item.classList.remove('active');
+                    }
+                });
+                
+                // Toggle del dropdown actual
+                dropdown.classList.toggle('active');
+            });
+        }
+        
+        // Manejar clicks en enlaces del dropdown
+        const dropdownLinks = dropdown.querySelectorAll('.dropdown-link');
+        dropdownLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Si es un item con submenu en móvil, manejar diferente
+                const parentItem = this.closest('.dropdown-item.has-submenu');
+                if (parentItem && window.innerWidth <= 768) {
+                    e.preventDefault();
+                    
+                    // Cerrar otros submenus
+                    submenuItems.forEach(item => {
+                        if (item !== parentItem) {
+                            item.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle del submenu actual
+                    parentItem.classList.toggle('active');
+                    return;
+                }
+                
+                // Cerrar el menú móvil si está abierto
+                const navMenuContainer = document.querySelector('.nav-menu-container');
+                const mobileToggle = document.getElementById('mobileMenuToggle');
+                
+                if (navMenuContainer && navMenuContainer.classList.contains('active')) {
+                    navMenuContainer.classList.remove('active');
+                    const icon = mobileToggle.querySelector('i');
+                    icon.className = 'fas fa-bars';
+                    mobileToggle.setAttribute('aria-label', 'Abrir menú');
+                }
+                
+                // Navegación suave (opcional)
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    const navHeight = document.querySelector('.navigation')?.offsetHeight || 0;
+                    const targetPosition = targetElement.offsetTop - navHeight - 20;
+                    
+                    window.scrollTo({
+                        top: Math.max(0, targetPosition),
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    });
+    
+    // Manejar clicks en submenu links
+    const submenuLinks = document.querySelectorAll('.submenu-link');
+    submenuLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            // Cerrar todos los menus
+            const navMenuContainer = document.querySelector('.nav-menu-container');
+            const mobileToggle = document.getElementById('mobileMenuToggle');
+            
+            if (navMenuContainer && navMenuContainer.classList.contains('active')) {
+                navMenuContainer.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.className = 'fas fa-bars';
+                mobileToggle.setAttribute('aria-label', 'Abrir menú');
+            }
+            
+            // Cerrar dropdowns
+            dropdownItems.forEach(item => item.classList.remove('active'));
+            submenuItems.forEach(item => item.classList.remove('active'));
+            
+            // Navegación suave
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                const navHeight = document.querySelector('.navigation')?.offsetHeight || 0;
+                const targetPosition = targetElement.offsetTop - navHeight - 20;
+                
+                window.scrollTo({
+                    top: Math.max(0, targetPosition),
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    console.log('📋 Dropdown menus con submenus inicializados');
+}
+</script>
+
+<style>
+/* Estilos para el menú desplegable */
+.nav-item.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    min-width: 280px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    padding: 10px 0;
+    margin: 0;
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.nav-item.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-link {
+    display: block;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+    position: relative;
+}
+
+.dropdown-link:hover {
+    background-color: #f8f9fa;
+    color: #007bff;
+    border-left-color: #007bff;
+    transform: translateX(5px);
+}
+
+/* Estilos para items con submenu */
+.dropdown-item.has-submenu {
+    position: relative;
+}
+
+.dropdown-item.has-submenu .dropdown-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dropdown-link .fa-chevron-right {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.dropdown-item.has-submenu:hover .dropdown-link .fa-chevron-right {
+    transform: translateX(3px);
+}
+
+/* Estilos del submenu (segundo nivel) */
+.submenu {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    background-color: #fff;
+    min-width: 200px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    padding: 10px 0;
+    margin: 0;
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+    z-index: 1001;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-item.has-submenu:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.submenu-link {
+    display: block;
+    padding: 10px 18px;
+    color: #555;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.submenu-link:hover {
+    background-color: #f1f8ff;
+    color: #007bff;
+    border-left-color: #007bff;
+    transform: translateX(3px);
+}
+
+/* Flecha del dropdown que rota */
+.nav-item.dropdown:hover .nav-link .fa-chevron-down {
+    transform: rotate(180deg);
+    transition: transform 0.3s ease;
+}
+
+.nav-link .fa-chevron-down {
+    transition: transform 0.3s ease;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 768px) {
+    .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        background-color: rgba(255, 255, 255, 0.95);
+        margin-left: 20px;
+        border-radius: 0;
+        border: none;
+        border-left: 2px solid #007bff;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    
+    .nav-item.dropdown:hover .dropdown-menu,
+    .nav-item.dropdown.active .dropdown-menu {
+        max-height: 600px; /* Aumentado para acomodar submenus */
+    }
+    
+    .dropdown-link {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+    
+    /* Rotación de flecha en móviles también */
+    .nav-item.dropdown.active .nav-link .fa-chevron-down {
+        transform: rotate(180deg);
+    }
+    
+    /* Submenu en móviles */
+    .submenu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        background-color: rgba(240, 248, 255, 0.9);
+        margin-left: 15px;
+        border-radius: 0;
+        border: none;
+        border-left: 2px solid #28a745;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    
+    .dropdown-item.has-submenu.active .submenu,
+    .dropdown-item.has-submenu:hover .submenu {
+        max-height: 250px;
+    }
+    
+    .submenu-link {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    
+    .dropdown-link .fa-chevron-right {
+        transition: transform 0.3s ease;
+    }
+    
+    .dropdown-item.has-submenu.active .dropdown-link .fa-chevron-right {
+        transform: rotate(90deg);
+    }
+}
+
+/* Efecto adicional para el hover del elemento padre */
+.nav-item.dropdown:hover > .nav-link {
+    color: #007bff;
+}
+</style>

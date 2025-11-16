@@ -1,0 +1,4619 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Sistema de Gestión Educativa</title>
+
+    <!-- External Resources -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="src/assets/css/dashboard.css" />
+    
+    <!-- Estilos específicos para Super Admin -->
+    <style>
+      .super-admin-stats {
+        margin-bottom: 20px;
+      }
+      
+      .role-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+      
+      .role-stat-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      
+      .role-stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      }
+      
+      .stat-icon {
+        font-size: 2rem;
+        margin-right: 15px;
+      }
+      
+      .stat-info h4 {
+        margin: 0;
+        font-size: 0.9rem;
+        opacity: 0.9;
+      }
+      
+      .stat-count {
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+      
+      .super-admin-filters {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+      
+      .filter-section {
+        margin-bottom: 15px;
+      }
+      
+      .filter-section:last-child {
+        margin-bottom: 0;
+      }
+      
+      .filter-section label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #495057;
+      }
+      
+      .role-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      
+      .super-admin-card {
+        border-left: 4px solid #17a2b8;
+        position: relative;
+      }
+      
+      .content-author-info {
+        background: #f8f9fa;
+        padding: 10px;
+        border-radius: 6px;
+        margin: 10px 0;
+      }
+      
+      .author-details {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      
+      .author-name {
+        font-weight: 600;
+        color: #495057;
+      }
+      
+      .author-role {
+        font-size: 0.85rem;
+        padding: 3px 8px;
+        border-radius: 12px;
+      }
+      
+      .role-badge.direccion_departamental {
+        background: #007bff;
+        color: white;
+      }
+      
+      .role-badge.subdireccion_regular {
+        background: #28a745;
+        color: white;
+      }
+      
+      .role-badge.subdireccion_alternativa {
+        background: #fd7e14;
+        color: white;
+      }
+      
+      .role-badge.subdireccion_superior {
+        background: #6f42c1;
+        color: white;
+      }
+      
+      .role-badge.super_admin {
+        background: #dc3545;
+        color: white;
+      }
+      
+      .btn-delete {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition: background 0.2s;
+      }
+      
+      .btn-delete:hover {
+        background: #c82333;
+      }
+      
+      .super-admin-grid .content-card {
+        border: 1px solid #dee2e6;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      
+      /* Estilos para múltiples archivos */
+      .files-preview-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      
+      .file-preview-item {
+        display: flex;
+        align-items: center;
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        position: relative;
+        max-width: 250px;
+      }
+      
+      .file-preview-item.image-preview {
+        flex-direction: column;
+        padding: 8px;
+        width: 120px;
+      }
+      
+      .file-preview-thumbnail {
+        width: 100px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 4px;
+        margin-bottom: 5px;
+      }
+      
+      .file-preview-name {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 180px;
+        font-weight: 500;
+      }
+      
+      .file-preview-size {
+        color: #6c757d;
+        font-size: 0.75rem;
+        margin-top: 2px;
+      }
+      
+      .file-preview-remove {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+      
+      .file-preview-remove:hover {
+        background: #c82333;
+      }
+      
+      .file-preview-icon {
+        margin-right: 8px;
+        color: #007bff;
+        font-size: 1.1rem;
+      }
+      
+      @media (max-width: 768px) {
+        .role-stats-grid {
+          grid-template-columns: 1fr;
+        }
+        
+        .role-filters {
+          flex-direction: column;
+        }
+        
+        .author-details {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        
+        .files-preview-container {
+          flex-direction: column;
+        }
+        
+        .file-preview-item {
+          max-width: 100%;
+        }
+      }
+      
+      /* Estilos generales para modales con scroll */
+      .modal-body {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 20px;
+      }
+      
+      /* Estilos para modal de archivos múltiples */
+      .files-modal-content {
+        background: white;
+        border-radius: 12px;
+        max-width: 600px;
+        max-height: 80vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .files-modal-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 0 20px;
+      }
+      
+      .files-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      
+      .file-item {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+      }
+      
+      .file-item:hover {
+        background: #e9ecef;
+        border-color: #007bff;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0,123,255,0.1);
+      }
+      
+      .file-icon {
+        font-size: 1.5rem;
+        margin-right: 12px;
+        min-width: 40px;
+        text-align: center;
+      }
+      
+      .file-info {
+        flex: 1;
+      }
+      
+      .file-name {
+        font-weight: 500;
+        color: #212529;
+        margin-bottom: 2px;
+      }
+      
+      .file-details {
+        font-size: 0.85rem;
+        color: #6c757d;
+      }
+      
+      .file-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+      
+      .file-type-badge {
+        font-size: 0.75rem;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-weight: 600;
+      }
+      
+      .file-type-badge.image {
+        background: #e7f3ff;
+        color: #0066cc;
+      }
+      
+      .file-type-badge.document {
+        background: #fff2e7;
+        color: #cc6600;
+      }
+      
+      /* Estilos para modales de imagen */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        backdrop-filter: blur(3px);
+      }
+      
+      .image-modal-content {
+        background: white;
+        border-radius: 12px;
+        max-width: 90vw;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        animation: modalSlideIn 0.3s ease-out;
+      }
+      
+      @keyframes modalSlideIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9) translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      
+      .modal-header {
+        padding: 20px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f8f9fa;
+        border-radius: 12px 12px 0 0;
+      }
+      
+      .modal-header h3 {
+        margin: 0;
+        font-size: 1.2rem;
+        color: #333;
+        word-break: break-all;
+      }
+      
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #666;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.2s;
+      }
+      
+      .close-btn:hover {
+        background: #e9ecef;
+        color: #333;
+      }
+      
+      .image-modal-body {
+        padding: 20px;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      
+      .modal-footer {
+        padding: 15px 20px;
+        border-top: 1px solid #eee;
+        display: flex;
+        justify-content: flex-end;
+        background: #f8f9fa;
+        border-radius: 0 0 12px 12px;
+      }
+      
+      /* Estilos para galería de imágenes */
+      .files-modal-content {
+        background: white;
+        border-radius: 12px;
+        max-width: 95vw;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        animation: modalSlideIn 0.3s ease-out;
+      }
+      
+      .gallery-section, .documents-section {
+        margin: 20px 0;
+      }
+      
+      .gallery-section h4, .documents-section h4 {
+        margin-bottom: 15px;
+        color: #333;
+        font-size: 1.1rem;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #007bff;
+      }
+      
+      .image-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+        padding: 10px 0;
+      }
+      
+      .gallery-image-item {
+        cursor: pointer;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        background: white;
+      }
+      
+      .gallery-image-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      }
+      
+      .gallery-image-container {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        overflow: hidden;
+        background: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .gallery-image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: transform 0.3s ease;
+      }
+      
+      .gallery-image-container:hover img {
+        transform: scale(1.05);
+      }
+      
+      .gallery-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        color: white;
+      }
+      
+      .gallery-image-item:hover .gallery-overlay {
+        opacity: 1;
+      }
+      
+      .gallery-overlay i {
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+      }
+      
+      .gallery-image-info {
+        padding: 10px;
+      }
+      
+      .image-name {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #333;
+        margin-bottom: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      
+      .image-size {
+        font-size: 0.8rem;
+        color: #666;
+      }
+      
+      .image-error {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: #666;
+      }
+      
+      .image-error p {
+        margin: 5px 0 0 0;
+        font-size: 0.8rem;
+      }
+      
+      /* Estilos para el modal de galería completa */
+      .gallery-modal-content {
+        background: white;
+        border-radius: 12px;
+        max-width: 95vw;
+        max-height: 95vh;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+      
+      .gallery-header {
+        padding: 20px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f8f9fa;
+        border-radius: 12px 12px 0 0;
+      }
+      
+      .gallery-body {
+        flex: 1;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+      
+      .gallery-navigation {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+        max-height: 75vh;
+        min-height: 400px;
+      }
+      
+      .gallery-image-display {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-height: 75vh;
+        min-height: 400px;
+      }
+      
+      .gallery-image-display img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      }
+      
+      .nav-btn {
+        background: rgba(0, 0, 0, 0.7);
+        border: none;
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        font-size: 1.2rem;
+      }
+      
+      .nav-btn:hover {
+        background: rgba(0, 0, 0, 0.9);
+        transform: scale(1.05);
+      }
+      
+      .gallery-info {
+        text-align: center;
+        margin-top: 15px;
+      }
+      
+      .gallery-info h4 {
+        margin: 0 0 5px 0;
+        color: #333;
+      }
+      
+      .gallery-info p {
+        margin: 0;
+        color: #666;
+        font-size: 0.9rem;
+      }
+      
+      .gallery-footer {
+        padding: 15px 20px;
+        border-top: 1px solid #eee;
+        background: #f8f9fa;
+        border-radius: 0 0 12px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .gallery-thumbnails {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        max-width: 70%;
+        padding: 5px 0;
+      }
+      
+      .thumbnail {
+        width: 50px;
+        height: 50px;
+        border-radius: 6px;
+        overflow: hidden;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+      }
+      
+      .thumbnail.active {
+        border-color: #007bff;
+        transform: scale(1.1);
+      }
+      
+      .thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      
+      .documents-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .document-item {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: white;
+      }
+      
+      .document-item:hover {
+        border-color: #007bff;
+        background: #f8f9ff;
+        transform: translateX(5px);
+      }
+      
+      .document-icon {
+        font-size: 1.5rem;
+        margin-right: 15px;
+        width: 40px;
+        text-align: center;
+      }
+      
+      .document-info {
+        flex: 1;
+      }
+      
+      .document-name {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 3px;
+      }
+      
+      .document-size {
+        font-size: 0.8rem;
+        color: #666;
+      }
+      
+      .document-action {
+        color: #007bff;
+        font-size: 1.1rem;
+      }
+      
+      .stats-info {
+        font-size: 0.9rem;
+        color: #666;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Loading inicial -->
+    <div
+      id="initialLoading"
+      class="loading"
+      style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        z-index: 9999;
+      "
+    >
+      <div class="spinner"></div>
+    </div>
+
+    <div class="dashboard-container">
+      <!-- Sidebar -->
+      <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <h2>📚 Educación</h2>
+          <p>Sistema de Gestión</p>
+        </div>
+        <div class="sidebar-nav" id="sidebarNav">
+          <!-- El contenido del sidebar se genera dinámicamente según el rol -->
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main id="mainContent" class="main-content">
+        <!-- Header -->
+        <header class="header">
+          <div class="header-left">
+            <button class="toggle-sidebar" onclick="toggleSidebar()">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="header-title">
+              <h1 id="pageTitle">Dashboard Principal</h1>
+            </div>
+          </div>
+          <div class="user-info">
+            <div class="user-avatar" id="userAvatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <div class="user-details">
+              <h4 id="userName">Cargando...</h4>
+              <p id="userRole">Usuario</p>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content Area -->
+        <div id="contentArea" class="content-area">
+          <!-- El contenido se carga dinámicamente aquí -->
+          <div class="loading">
+            <div class="spinner"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Utilidad de compresión de imágenes -->
+    <script src="src/utils/imageCompressor.js"></script>
+
+    <script>
+      // ==================== CONFIGURACIÓN GLOBAL ====================
+      const API_BASE_URL = '/web_dde/backend-php';
+
+      // Helper para agregar token a URLs (compatible con cPanel)
+      function addTokenToUrl(url) {
+        const token = localStorage.getItem('token');
+        if (!token) return url;
+        
+        const separator = url.includes('?') ? '&' : '?';
+        return `${url}${separator}token=${encodeURIComponent(token)}`;
+      }
+
+      // Variables globales
+      let currentUser = null;
+      let dashboardData = null;
+      let currentSection = 'mi-contenido';
+      let currentFilter = 'todos';
+      let currentContentList = [];
+
+      // ==================== INICIALIZACIÓN ====================
+      document.addEventListener('DOMContentLoaded', async () => {
+        await checkAuth();
+      });
+
+      // ==================== AUTENTICACIÓN ====================
+      async function checkAuth() {
+        console.log('=== VERIFICANDO AUTENTICACIÓN ===');
+        const token = localStorage.getItem('token');
+        const userStr = localStorage.getItem('user');
+
+        // MODO DE PRUEBA: Si no hay autenticación, usar usuario de prueba
+        if (!token || !userStr) {
+          console.log('🧪 MODO DE PRUEBA: Usando usuario temporal super_admin');
+          currentUser = {
+            id: 1,
+            nombre: 'Super Administrador',
+            username: 'super_admin',
+            role: 'super_admin',
+            rol: 'super_admin',
+            area_responsabilidad: 'Administración General',
+          };
+          updateUserInterface();
+          await loadDashboard();
+          return;
+        }
+
+        try {
+          currentUser = JSON.parse(userStr);
+          console.log('Usuario autenticado:', currentUser);
+
+          // Actualizar interfaz de usuario
+          updateUserInterface();
+
+          // Cargar dashboard
+          await loadDashboard();
+        } catch (error) {
+          console.error('Error al verificar autenticación:', error);
+          // En modo de prueba, usar usuario temporal en lugar de redirigir
+          currentUser = {
+            id: 1,
+            nombre: 'Super Administrador',
+            username: 'super_admin',
+            role: 'super_admin',
+            rol: 'super_admin',
+            area_responsabilidad: 'Administración General',
+          };
+          updateUserInterface();
+          await loadDashboard();
+        }
+      }
+
+      function updateUserInterface() {
+        if (!currentUser) return;
+
+        // Actualizar nombre y rol
+        document.getElementById('userName').textContent =
+          currentUser.nombre || 'Usuario';
+        document.getElementById('userRole').textContent =
+          currentUser.rol || 'Usuario';
+
+        // Actualizar avatar con inicial del nombre
+        const avatar = document.getElementById('userAvatar');
+        const inicial = (currentUser.nombre || 'U').charAt(0).toUpperCase();
+        avatar.textContent = inicial;
+
+        // Generar sidebar según el rol
+        generateSidebarByRole();
+
+        // Cargar contador de pendientes si es super admin
+        if (isSuperAdmin()) {
+          loadPendingCount();
+        }
+      }
+
+      function generateSidebarByRole() {
+        const sidebarNav = document.getElementById('sidebarNav');
+        const userRole = currentUser?.role || currentUser?.rol || 'usuario';
+        
+        if (isSuperAdmin()) {
+          // Sidebar simplificado para Super Admin - solo Mi Contenido y Cerrar Sesión
+          sidebarNav.innerHTML = `
+            <a href="#" class="nav-item" onclick="showSection('mi-contenido')">
+              <i class="fas fa-file-alt"></i>
+              <span>Mi Contenido</span>
+            </a>
+            <a
+              href="#"
+              class="nav-item"
+              onclick="logout()"
+              style="
+                margin-top: 20px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                padding-top: 20px;
+              "
+            >
+              <i class="fas fa-sign-out-alt"></i>
+              <span>Cerrar Sesión</span>
+            </a>
+          `;
+        } else {
+          // Sidebar simplificado para roles regulares
+          sidebarNav.innerHTML = `
+            <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+              <i class="fas fa-tachometer-alt"></i>
+              <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('mi-contenido')">
+              <i class="fas fa-file-alt"></i>
+              <span>Mi Contenido</span>
+            </a>
+            <a
+              href="#"
+              class="nav-item"
+              onclick="logout()"
+              style="
+                margin-top: 20px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                padding-top: 20px;
+              "
+            >
+              <i class="fas fa-sign-out-alt"></i>
+              <span>Cerrar Sesión</span>
+            </a>
+          `;
+        }
+      }
+
+      function isSuperAdmin() {
+        return (
+          currentUser &&
+          (currentUser.role === 'super_admin' ||
+            currentUser.rol === 'super_admin' ||
+            currentUser.username === 'super_admin' ||
+            currentUser.username === 'superadmin')
+        );
+      }
+
+      async function loadPendingCount() {
+        try {
+          const response = await fetch(`${API_BASE_URL}/pendientes-count.php`, {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`,
+            },
+          });
+          const result = await response.json();
+          if (result.success && result.count > 0) {
+            document.getElementById('pendientesBadge').textContent =
+              result.count;
+            document.getElementById('pendientesBadge').style.display =
+              'inline-block';
+          }
+        } catch (error) {
+          console.error('Error cargando contador de pendientes:', error);
+        }
+      }
+
+      function redirectToLogin() {
+        window.location.href = 'login_usuarios.html';
+      }
+
+      function logout() {
+        if (confirm('¿Estás seguro que deseas cerrar sesión?')) {
+          localStorage.removeItem('token');
+          localStorage.removeItem('user');
+          redirectToLogin();
+        }
+      }
+
+      // ==================== NAVEGACIÓN ====================
+      function showSection(section) {
+        // Validar permisos antes de mostrar la sección
+        if (!hasPermissionForSection(section)) {
+          showNotification('No tienes permisos para acceder a esta sección', 'error');
+          return;
+        }
+
+        currentSection = section;
+        console.log('📍 Navegando a sección:', section);
+
+        // Actualizar navegación activa
+        document.querySelectorAll('.nav-item').forEach((item) => {
+          item.classList.remove('active');
+        });
+
+        event?.target?.closest('.nav-item')?.classList.add('active');
+
+        // Actualizar título
+        const titles = {
+          dashboard: 'Dashboard Principal',
+          'mi-contenido': 'Mi Contenido',
+          'crear-contenido': 'Crear Contenido',
+          'todos-contenidos': 'Gestión de Contenidos',
+          'pendientes-aprobacion': 'Pendientes de Aprobación',
+          'gestion-usuarios': 'Gestión de Usuarios',
+          'estadisticas-admin': 'Estadísticas del Sistema',
+          auditoria: 'Registro de Auditoría',
+          reportes: 'Reportes',
+          perfil: 'Mi Perfil',
+        };
+
+        document.getElementById('pageTitle').textContent =
+          titles[section] || 'Dashboard';
+
+        // Cargar contenido de la sección
+        switch (section) {
+          case 'dashboard':
+            loadDashboard();
+            break;
+          case 'mi-contenido':
+            loadUserContent();
+            break;
+          case 'crear-contenido':
+            showCreateContentForm();
+            break;
+          case 'todos-contenidos':
+            loadAllContent();
+            break;
+          case 'pendientes-aprobacion':
+            loadPendingApproval();
+            break;
+          case 'gestion-usuarios':
+            loadUserManagement();
+            break;
+          case 'estadisticas-admin':
+            loadAdminStats();
+            break;
+          case 'auditoria':
+            loadAuditLog();
+            break;
+          case 'reportes':
+            showReports();
+            break;
+          case 'perfil':
+            showProfile();
+            break;
+        }
+      }
+
+      function hasPermissionForSection(section) {
+        const userRole = currentUser?.role || currentUser?.rol || 'usuario';
+        
+        // Secciones permitidas para todos los roles
+        const commonSections = ['mi-contenido'];
+        
+        // Ya no hay secciones exclusivas de admin - se simplificó el menú
+        const adminOnlySections = [];
+        
+        if (commonSections.includes(section)) {
+          return true;
+        }
+        
+        if (adminOnlySections.includes(section)) {
+          return isSuperAdmin();
+        }
+        
+        return false;
+      }
+
+      function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+
+        if (window.innerWidth <= 768) {
+          sidebar.classList.toggle('open');
+        } else {
+          sidebar.classList.toggle('collapsed');
+          mainContent.classList.toggle('expanded');
+        }
+      }
+
+      // ==================== DASHBOARD PRINCIPAL ====================
+      async function loadDashboard() {
+        const contentArea = document.getElementById('contentArea');
+
+        try {
+          if (isSuperAdmin()) {
+            await loadSuperAdminDashboard();
+          } else {
+            await loadRegularDashboard();
+          }
+        } catch (error) {
+          console.error('Error al cargar dashboard:', error);
+          showError('Error al cargar el dashboard');
+        } finally {
+          hideInitialLoading();
+        }
+      }
+
+      async function loadSuperAdminDashboard() {
+        const contentArea = document.getElementById('contentArea');
+
+        // Cargar estadísticas rápidas
+        const stats = await loadQuickStats();
+
+        contentArea.innerHTML = `
+          <div class="content-header">
+              <h2>🛡️ Gestión de Contenidos por Rol</h2>
+              <p>Administra el contenido creado por cada rol del sistema</p>
+          </div>
+          
+          <div class="admin-stats-simple">
+              <div class="simple-stat">
+                  <span class="stat-number">${stats.totalContent || 0}</span>
+                  <span class="stat-label">Total Contenidos</span>
+              </div>
+              <div class="simple-stat">
+                  <span class="stat-number">${stats.activeUsers || 0}</span>
+                  <span class="stat-label">Usuarios Activos</span>
+              </div>
+          </div>
+
+          <div class="role-management-grid">
+              ${generateRoleCards(stats.contentByRole || [])}
+          </div>
+
+          <div class="quick-actions">
+              <button onclick="goToCreateContent()" class="btn btn-primary">
+                  ➕ Crear Nuevo Contenido
+              </button>
+          </div>
+        `;
+      }
+
+      function generateRoleCards(contentByRole) {
+        const roleInfo = {
+          direccion_departamental: {
+            name: 'Dirección Departamental',
+            icon: '🏛️',
+            color: 'blue',
+          },
+          subdireccion_regular: {
+            name: 'Subdirección Regular',
+            icon: '📚',
+            color: 'green',
+          },
+          subdireccion_alternativa: {
+            name: 'Subdirección Alternativa',
+            icon: '🎓',
+            color: 'orange',
+          },
+          subdireccion_superior: {
+            name: 'Subdirección Superior',
+            icon: '🏆',
+            color: 'purple',
+          },
+        };
+
+        let html = '';
+
+        Object.entries(roleInfo).forEach(([roleKey, info]) => {
+          const roleData = contentByRole.find((r) => r.role === roleKey) || {
+            total_contenidos: 0,
+            nombre_completo: 'Sin asignar',
+          };
+
+          html += `
+            <div class="role-card ${info.color}" onclick="loadContentByRole('${roleKey}', '${info.name}')">
+                <div class="role-header">
+                    <div class="role-icon">${info.icon}</div>
+                    <div class="role-info">
+                        <h3>${info.name}</h3>
+                        <p>${roleData.nombre_completo}</p>
+                    </div>
+                </div>
+                <div class="role-stats">
+                    <div class="content-count">
+                        <span class="count-number">${roleData.total_contenidos}</span>
+                        <span class="count-label">contenidos</span>
+                    </div>
+                </div>
+                <div class="role-actions">
+                    <span class="action-hint">👆 Clic para gestionar</span>
+                </div>
+            </div>
+          `;
+        });
+
+        return html;
+      }
+
+      async function loadRegularDashboard() {
+        const contentArea = document.getElementById('contentArea');
+        const userRole = currentUser?.role || currentUser?.rol || 'usuario';
+        const roleDisplayName = getRoleDisplayName(userRole);
+
+        contentArea.innerHTML = `
+          <div class="content-header">
+              <h2>Bienvenido ${roleDisplayName}</h2>
+              <p>Crea y gestiona contenido exclusivo para tu área</p>
+              <div class="role-info-banner">
+                  <span class="role-badge ${userRole}">${roleDisplayName}</span>
+                  <span class="privacy-info">🔒 Tu contenido es privado y exclusivo de tu rol</span>
+              </div>
+          </div>
+          ${getRegularContentGrid()}
+        `;
+      }
+
+      function getRegularContentGrid() {
+        return `
+          <div class="content-type-grid">
+              <div class="content-type-card" onclick="createContent('circulares')">
+                  <div class="content-type-icon">
+                      <i class="fas fa-file-alt"></i>
+                  </div>
+                  <h3>Circulares</h3>
+                  <p>Crear y gestionar circulares oficiales</p>
+              </div>
+              
+              <div class="content-type-card" onclick="createContent('comunicados')">
+                  <div class="content-type-icon">
+                      <i class="fas fa-bullhorn"></i>
+                  </div>
+                  <h3>Comunicados</h3>
+                  <p>Crear y gestionar comunicados importantes</p>
+              </div>
+              
+              <div class="content-type-card" onclick="createContent('convocatorias')">
+                  <div class="content-type-icon">
+                      <i class="fas fa-users"></i>
+                  </div>
+                  <h3>Convocatorias</h3>
+                  <p>Crear y gestionar convocatorias</p>
+              </div>
+              
+              <div class="content-type-card" onclick="createContent('instructivos')">
+                  <div class="content-type-icon">
+                      <i class="fas fa-list-alt"></i>
+                  </div>
+                  <h3>Instructivos</h3>
+                  <p>Crear y gestionar instructivos</p>
+              </div>
+              
+              <div class="content-type-card selected" onclick="createContent('noticias')">
+                  <div class="content-type-icon">
+                      <i class="fas fa-newspaper"></i>
+                  </div>
+                  <h3>Noticias</h3>
+                  <p>Crear y gestionar noticias</p>
+              </div>
+              
+              <div class="content-type-card" onclick="createContent('eventos')">
+                  <div class="content-type-icon">
+                      <i class="fas fa-calendar-alt"></i>
+                  </div>
+                  <h3>Eventos</h3>
+                  <p>Crear y gestionar eventos</p>
+              </div>
+          </div>
+        `;
+      }
+
+      async function loadQuickStats() {
+        try {
+          const response = await fetch(`${API_BASE_URL}/quick-stats.php`, {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`,
+            },
+          });
+          if (response.ok) {
+            const result = await response.json();
+            return result.data || {};
+          }
+        } catch (error) {
+          console.error('Error cargando estadísticas:', error);
+        }
+        return {}; // Stats vacías si hay error
+      }
+
+      // Funciones para gestionar contenido de roles específicos
+      async function deleteRoleContent(contentId, titulo) {
+        if (
+          !confirm(
+            `¿Estás seguro que deseas ELIMINAR el contenido "${titulo}"?\n\nEsta acción no se puede deshacer.`
+          )
+        ) {
+          return;
+        }
+
+        try {
+          const response = await fetch(
+            `${API_BASE_URL}/admin/content/${contentId}`,
+            {
+              method: 'DELETE',
+              headers: {
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
+              },
+            }
+          );
+
+          const result = await response.json();
+
+          if (result.success) {
+            showNotification('Contenido eliminado exitosamente', 'success');
+            // Recargar la vista actual
+            const currentRole = getCurrentRole();
+            if (currentRole) {
+              loadContentByRole(currentRole.role, currentRole.name);
+            }
+          } else {
+            showNotification(
+              result.error || 'Error al eliminar contenido',
+              'error'
+            );
+          }
+        } catch (error) {
+          console.error('Error eliminando contenido:', error);
+          showNotification('Error de conexión', 'error');
+        }
+      }
+
+      function editRoleContent(contentId) {
+        console.log('Editar contenido:', contentId);
+        showNotification('Función de editar contenido próximamente', 'info');
+      }
+
+      function activateContent(contentId) {
+        console.log('Activar contenido:', contentId);
+        showNotification('Función de activar contenido próximamente', 'info');
+      }
+
+      function deactivateContent(contentId) {
+        console.log('Desactivar contenido:', contentId);
+        showNotification(
+          'Función de desactivar contenido próximamente',
+          'info'
+        );
+      }
+
+      function filterRoleContent() {
+        const selectedType = document.getElementById('typeFilter').value;
+        const contenidos = window.currentRoleContent || [];
+
+        const filteredContent =
+          selectedType === 'todos'
+            ? contenidos
+            : contenidos.filter((c) => c.tipo_contenido === selectedType);
+
+        const grid = document.getElementById('roleContentGrid');
+        const cards = grid.querySelectorAll('.role-content-card');
+
+        cards.forEach((card) => {
+          const tipo = card.getAttribute('data-tipo');
+          if (selectedType === 'todos' || tipo === selectedType) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        console.log(
+          `Mostrando ${filteredContent.length} de ${contenidos.length} contenidos`
+        );
+      }
+
+      function getCurrentRole() {
+        // Esta función ayuda a identificar qué rol estamos gestionando actualmente
+        const titleElement = document.querySelector('.content-header h2');
+        if (
+          titleElement &&
+          titleElement.textContent.includes('Gestionar Contenidos:')
+        ) {
+          const roleName = titleElement.textContent.split(': ')[1];
+
+          const roleMap = {
+            'Dirección Departamental': 'direccion_departamental',
+            'Subdirección Regular': 'subdireccion_regular',
+            'Subdirección Alternativa': 'subdireccion_alternativa',
+            'Subdirección Superior': 'subdireccion_superior',
+          };
+
+          return {
+            role: roleMap[roleName],
+            name: roleName,
+          };
+        }
+        return null;
+      }
+
+      // ==================== FUNCIONES SUPER ADMIN ====================
+
+      // Nueva función para cargar contenidos por rol específico
+      async function loadContentByRole(role, roleName) {
+        const contentArea = document.getElementById('contentArea');
+
+        try {
+          contentArea.innerHTML =
+            '<div class="loading"><div class="spinner"></div></div>';
+
+          const response = await fetch(
+            `${API_BASE_URL}/all-content.php?role_filter=${role}`,
+            {
+              headers: {
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
+              },
+            }
+          );
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            displayRoleContent(result.data || [], role, roleName);
+          } else {
+            showError('Error al cargar contenidos');
+          }
+        } catch (error) {
+          console.error('Error cargando contenidos por rol:', error);
+          showError('Error de conexión al cargar contenidos');
+        }
+      }
+
+      function displayRoleContent(contenidos, role, roleName) {
+        const contentArea = document.getElementById('contentArea');
+
+        if (!contenidos || contenidos.length === 0) {
+          contentArea.innerHTML = `
+            <div class="content-header">
+                <button onclick="loadDashboard()" class="btn-back">← Volver al Dashboard</button>
+                <h2>📂 ${roleName}</h2>
+                <p>No hay contenidos creados por este rol</p>
+            </div>
+            <div class="no-content">
+                <i class="fas fa-inbox"></i>
+                <h3>Sin contenidos</h3>
+                <p>Este usuario aún no ha creado contenido</p>
+            </div>
+          `;
+          return;
+        }
+
+        let html = `
+          <div class="content-header">
+              <button onclick="loadDashboard()" class="btn-back">← Volver al Dashboard</button>
+              <h2>📂 Gestionar Contenidos: ${roleName}</h2>
+              <p>Total: ${contenidos.length} contenidos</p>
+          </div>
+          
+          <div class="role-content-filters">
+              <select id="typeFilter" onchange="filterRoleContent()">
+                  <option value="todos">Todos los tipos</option>
+                  <option value="circulares">Circulares</option>
+                  <option value="comunicados">Comunicados</option>
+                  <option value="noticias">Noticias</option>
+                  <option value="eventos">Eventos</option>
+                  <option value="convocatorias">Convocatorias</option>
+                  <option value="instructivos">Instructivos</option>
+              </select>
+          </div>
+          
+          <div class="role-content-grid" id="roleContentGrid">
+        `;
+
+        contenidos.forEach((contenido) => {
+          const fechaFormato = new Date(
+            contenido.fecha_creacion
+          ).toLocaleDateString('es-ES');
+          const tipoIcon = getTipoIcon(contenido.tipo_contenido);
+
+          html += `
+            <div class="role-content-card" data-tipo="${
+              contenido.tipo_contenido
+            }">
+                <div class="content-header-simple">
+                    <span class="content-type-badge">${tipoIcon} ${
+            contenido.tipo_contenido
+          }</span>
+                    <span class="content-date">📅 ${fechaFormato}</span>
+                </div>
+                
+                <h3 class="content-title-simple">${contenido.titulo}</h3>
+                <p class="content-description-simple">${
+                  contenido.descripcion || 'Sin descripción'
+                }</p>
+                
+                <div class="content-metadata-simple">
+                    <span class="content-author">👤 ${
+                      contenido.autor_nombre
+                    }</span>
+                    ${
+                      contenido.archivo_nombre
+                        ? '<span class="has-file">📎 Con archivo</span>'
+                        : ''
+                    }
+                    <span class="content-status ${
+                      contenido.activo ? 'active' : 'inactive'
+                    }">
+                        ${contenido.activo ? '✅ Activo' : '⏸️ Inactivo'}
+                    </span>
+                </div>
+                
+                <div class="role-content-actions">
+                    <button onclick="viewContentDetail(${
+                      contenido.id
+                    })" class="btn btn-info btn-sm">
+                        👁️ Ver
+                    </button>
+                    <button onclick="editRoleContent(${
+                      contenido.id
+                    })" class="btn btn-warning btn-sm">
+                        ✏️ Editar
+                    </button>
+                    <button onclick="deleteRoleContent(${contenido.id}, '${
+            contenido.titulo
+          }')" class="btn btn-danger btn-sm">
+                        🗑️ Eliminar
+                    </button>
+                    ${
+                      !contenido.activo
+                        ? `<button onclick="activateContent(${contenido.id})" class="btn btn-success btn-sm">
+                        ✅ Activar
+                      </button>`
+                        : `<button onclick="deactivateContent(${contenido.id})" class="btn btn-secondary btn-sm">
+                        ⏸️ Desactivar
+                      </button>`
+                    }
+                </div>
+            </div>
+          `;
+        });
+
+        html += '</div>';
+        contentArea.innerHTML = html;
+
+        // Guardar datos para filtros
+        window.currentRoleContent = contenidos;
+      }
+
+      async function loadAllContent() {
+        // Redirigir al dashboard principal
+        loadDashboard();
+      }
+
+      function displayAllContent(contenidos) {
+        const contentArea = document.getElementById('contentArea');
+
+        if (!contenidos || contenidos.length === 0) {
+          contentArea.innerHTML = `
+            <div class="content-header">
+                <h2>📂 Todos los Contenidos</h2>
+                <p>No hay contenidos en el sistema</p>
+            </div>
+            <div class="no-content">
+                <i class="fas fa-inbox"></i>
+                <h3>No hay contenidos</h3>
+                <p>Aún no se ha creado contenido en el sistema</p>
+            </div>
+          `;
+          return;
+        }
+
+        // Agrupar por estado y rol
+        const stats = getContentStats(contenidos);
+
+        let html = `
+          <div class="content-header">
+              <h2>📂 Todos los Contenidos (${contenidos.length})</h2>
+              <p>Gestión completa de contenidos del sistema</p>
+          </div>
+          
+          <div class="content-stats-bar">
+              <div class="stat-item">
+                  <span class="stat-number">${stats.publicados}</span>
+                  <span class="stat-label">Publicados</span>
+              </div>
+              <div class="stat-item pending">
+                  <span class="stat-number">${stats.pendientes}</span>
+                  <span class="stat-label">Pendientes</span>
+              </div>
+              <div class="stat-item">
+                  <span class="stat-number">${stats.borradores}</span>
+                  <span class="stat-label">Borradores</span>
+              </div>
+          </div>
+          
+          ${getAllContentFiltersHTML(contenidos)}
+          
+          <div class="content-management-grid">
+        `;
+
+        // Aplicar filtros
+        const contenidosFiltrados = applyAdminFilters(contenidos);
+
+        contenidosFiltrados.forEach((contenido) => {
+          html += generateContentCard(contenido, true); // true = admin view
+        });
+
+        html += '</div>';
+        contentArea.innerHTML = html;
+      }
+
+      async function loadPendingApproval() {
+        const contentArea = document.getElementById('contentArea');
+
+        try {
+          contentArea.innerHTML =
+            '<div class="loading"><div class="spinner"></div></div>';
+
+          const response = await fetch(
+            `${API_BASE_URL}/admin/pending-approval`,
+            {
+              headers: {
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
+              },
+            }
+          );
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            displayPendingContent(result.data || []);
+          } else {
+            showError('Error al cargar contenidos pendientes');
+          }
+        } catch (error) {
+          console.error('Error cargando pendientes:', error);
+          showError('Error de conexión');
+        }
+      }
+
+      function displayPendingContent(contenidos) {
+        const contentArea = document.getElementById('contentArea');
+
+        if (!contenidos || contenidos.length === 0) {
+          contentArea.innerHTML = `
+            <div class="content-header">
+                <h2>⏳ Pendientes de Aprobación</h2>
+                <p>No hay contenidos pendientes de aprobación</p>
+            </div>
+            <div class="no-content">
+                <i class="fas fa-check-circle"></i>
+                <h3>¡Todo al día!</h3>
+                <p>No hay contenidos esperando aprobación</p>
+            </div>
+          `;
+          return;
+        }
+
+        let html = `
+          <div class="content-header">
+              <h2>⏳ Pendientes de Aprobación (${contenidos.length})</h2>
+              <p>Contenidos esperando revisión y aprobación</p>
+          </div>
+          
+          <div class="approval-actions">
+              <button onclick="approveAll()" class="btn btn-success">
+                  ✅ Aprobar Todo
+              </button>
+              <button onclick="rejectAll()" class="btn btn-danger">
+                  ❌ Rechazar Todo
+              </button>
+          </div>
+          
+          <div class="pending-content-grid">
+        `;
+
+        contenidos.forEach((contenido) => {
+          html += `
+            <div class="pending-content-card">
+                <div class="pending-header">
+                    <div class="pending-info">
+                        <span class="content-tipo">${getTipoIcon(
+                          contenido.tipo_contenido
+                        )} ${contenido.tipo_contenido}</span>
+                        <span class="content-author">👤 ${
+                          contenido.autor_nombre || 'Usuario'
+                        }</span>
+                        <span class="content-area">🏢 ${
+                          contenido.area_origen
+                        }</span>
+                    </div>
+                    <div class="pending-date">
+                        📅 ${new Date(contenido.created_at).toLocaleDateString(
+                          'es-ES'
+                        )}
+                    </div>
+                </div>
+                
+                <h3 class="pending-title">${contenido.titulo}</h3>
+                <p class="pending-description">${
+                  contenido.descripcion || 'Sin descripción'
+                }</p>
+                
+                ${
+                  contenido.archivo_nombre
+                    ? `
+                <div class="pending-attachment">
+                    📎 Archivo adjunto: ${contenido.archivo_nombre}
+                </div>
+                `
+                    : ''
+                }
+                
+                <div class="pending-actions">
+                    <button onclick="viewContentDetail(${
+                      contenido.id
+                    })" class="btn btn-info btn-sm">
+                        👁️ Ver Detalle
+                    </button>
+                    <button onclick="approveContent(${
+                      contenido.id
+                    })" class="btn btn-success btn-sm">
+                        ✅ Aprobar
+                    </button>
+                    <button onclick="rejectContent(${
+                      contenido.id
+                    })" class="btn btn-danger btn-sm">
+                        ❌ Rechazar
+                    </button>
+                    <button onclick="requestChanges(${
+                      contenido.id
+                    })" class="btn btn-warning btn-sm">
+                        🔄 Solicitar Cambios
+                    </button>
+                </div>
+            </div>
+          `;
+        });
+
+        html += '</div>';
+        contentArea.innerHTML = html;
+      }
+
+      // ==================== GESTIÓN DE CONTENIDO ====================
+      async function loadUserContent() {
+        const contentArea = document.getElementById('contentArea');
+
+        try {
+          contentArea.innerHTML =
+            '<div class="loading"><div class="spinner"></div></div>';
+
+          // Obtener información del usuario actual
+          const userRole =
+            currentUser?.role || currentUser?.rol || 'direccion_departamental';
+          const userId = currentUser?.id || 1;
+
+          console.log(
+            `📄 Cargando contenidos para usuario: ${userId}, rol: ${userRole}`
+          );
+
+          // Agregar timestamp para evitar caché
+          const timestamp = new Date().getTime();
+          const response = await fetch(
+            addTokenToUrl(`${API_BASE_URL}/contenidos.php?t=${timestamp}`),
+            {
+              headers: {
+                'Content-Type': 'application/json',
+                'Cache-Control': 'no-cache',
+              },
+            }
+          );
+
+          const result = await response.json();
+          console.log('📄 Contenido del usuario:', result);
+          
+          // Guardar en la lista global para uso posterior
+          if (result.success && result.data) {
+            currentContentList = result.data;
+          }
+
+          if (response.ok && result.success && result.data) {
+            displayUserContent(result.data);
+          } else {
+            showNoContent(result.message || 'Error al cargar contenidos');
+          }
+        } catch (error) {
+          console.error('❌ Error al cargar contenido:', error);
+          showNoContent('Error de conexión al cargar contenidos');
+        }
+      }
+
+      function displayUserContent(contenidos) {
+        const contentArea = document.getElementById('contentArea');
+        currentContentList = contenidos;
+
+        const userRole = currentUser?.role || currentUser?.rol || 'usuario';
+        const roleDisplayName = getRoleDisplayName(userRole);
+
+        // Vista especial para Super Admin
+        if (userRole === 'super_admin') {
+          displaySuperAdminContent(contenidos);
+          return;
+        }
+
+        if (!contenidos || contenidos.length === 0) {
+          showNoContent(
+            `No tienes contenido creado aún como ${roleDisplayName}`
+          );
+          return;
+        }
+
+        // Aplicar filtro
+        const contenidosFiltrados =
+          currentFilter === 'todos'
+            ? contenidos
+            : contenidos.filter((c) => c.tipo_contenido === currentFilter);
+
+        console.log(
+          `📋 Mostrando ${contenidosFiltrados.length} de ${contenidos.length} contenidos para ${roleDisplayName}`
+        );
+
+        let html = `
+                <div class="content-header">
+                    <h2>📋 Mi Contenido - ${roleDisplayName}</h2>
+                    <p>Gestiona tu contenido exclusivo (${
+                      contenidosFiltrados.length
+                    } de ${contenidos.length} elementos)</p>
+                    <div class="role-info-banner">
+                        <span class="role-badge ${userRole}">${roleDisplayName}</span>
+                        <span class="privacy-info">🔒 Solo tú puedes ver y editar este contenido</span>
+                    </div>
+                </div>
+                ${getFiltersHTML(contenidos)}
+                <div class="content-grid">
+            `;
+
+        contenidosFiltrados.forEach((contenido) => {
+          const tipoIcon = getTipoIcon(contenido.tipo_contenido);
+          const fechaFormato = new Date(
+            contenido.fecha_publicacion
+          ).toLocaleDateString('es-ES');
+          const tieneArchivo = contenido.archivo_nombre ? '📎' : '';
+
+          html += `
+                    <div class="content-card">
+                        <div class="content-header-card">
+                            <span class="content-tipo">${tipoIcon} ${
+            contenido.tipo_contenido
+          }</span>
+                            <span class="content-id">#${contenido.id}</span>
+                        </div>
+                        <h3 class="content-titulo">${contenido.titulo}</h3>
+                        <p class="content-descripcion">${
+                          contenido.descripcion || 'Sin descripción'
+                        }</p>
+                        <div class="content-metadata">
+                            <span class="content-fecha">📅 ${fechaFormato}</span>
+                            <span class="content-area">🏢 ${
+                              contenido.area_origen
+                            }</span>
+                            ${
+                              tieneArchivo
+                                ? '<span class="content-archivo">📎 Con archivo</span>'
+                                : ''
+                            }
+                        </div>
+                        <div class="content-actions">
+                            <button onclick="viewContent(${
+                              contenido.id
+                            })" class="btn-view">
+                                👁️ Ver
+                            </button>
+                            ${
+                              contenido.total_archivos > 1
+                                ? `<button onclick="viewAllFiles(${contenido.id})" class="btn-files">📂 ${contenido.total_archivos} archivos</button>`
+                                : contenido.archivo_nombre
+                                ? isImageFile(contenido.archivo_nombre)
+                                  ? `<button onclick="viewImage('${contenido.archivo_nombre}')" class="btn-image">🖼️ Imagen</button>`
+                                  : `<button onclick="viewPDF('${contenido.archivo_nombre}')" class="btn-pdf">📄 PDF</button>`
+                                : ''
+                            }
+                            <button onclick="editContent(${
+                              contenido.id
+                            })" class="btn-edit">
+                                ✏️ Editar
+                            </button>
+                        </div>
+                    </div>
+                `;
+        });
+
+        html += '</div>';
+        contentArea.innerHTML = html;
+      }
+
+      // ==================== VISTA SUPER ADMIN ====================
+      function displaySuperAdminContent(contenidos) {
+        const contentArea = document.getElementById('contentArea');
+
+        if (!contenidos || contenidos.length === 0) {
+          contentArea.innerHTML = `
+            <div class="content-header">
+                <h2>👑 Gestión Global de Contenidos</h2>
+                <p>No hay contenidos en el sistema</p>
+            </div>
+            <div class="no-content">
+                <i class="fas fa-inbox"></i>
+                <h3>Sin contenidos</h3>
+                <p>Aún no se ha creado contenido en el sistema</p>
+            </div>
+          `;
+          return;
+        }
+
+        // Aplicar filtros
+        let contenidosFiltrados = contenidos;
+        
+        if (currentFilter !== 'todos') {
+          contenidosFiltrados = contenidos.filter((c) => c.tipo_contenido === currentFilter);
+        }
+        
+        if (currentRoleFilter && currentRoleFilter !== 'todos') {
+          contenidosFiltrados = contenidosFiltrados.filter((c) => c.area_origen === currentRoleFilter);
+        }
+
+        // Estadísticas por rol
+        const statsPerRole = getContentStatsByRole(contenidos);
+
+        let html = `
+          <div class="content-header">
+              <h2>👑 Gestión Global de Contenidos</h2>
+              <p>Supervisa todo el contenido del sistema (${contenidosFiltrados.length} de ${contenidos.length} elementos)</p>
+              <div class="role-info-banner">
+                  <span class="role-badge super_admin">Super Administrador</span>
+                  <span class="privacy-info">🌐 Acceso completo a todo el contenido</span>
+              </div>
+          </div>
+          
+          <div class="super-admin-stats">
+              ${generateRoleStatsHTML(statsPerRole)}
+          </div>
+          
+          ${getSuperAdminFiltersHTML(contenidos)}
+          
+          <div class="content-grid super-admin-grid">
+        `;
+
+        contenidosFiltrados.forEach((contenido) => {
+          const tipoIcon = getTipoIcon(contenido.tipo_contenido);
+          const fechaFormato = new Date(contenido.fecha_publicacion).toLocaleDateString('es-ES');
+          const tieneArchivo = contenido.archivo_nombre ? '📎' : '';
+          const authorName = contenido.autor_nombre || 'Usuario desconocido';
+          const authorRole = getRoleDisplayName(contenido.autor_rol || contenido.area_origen);
+
+          html += `
+            <div class="content-card super-admin-card">
+                <div class="content-header-card">
+                    <span class="content-tipo">${tipoIcon} ${contenido.tipo_contenido}</span>
+                    <span class="content-id">#${contenido.id}</span>
+                </div>
+                <h3 class="content-titulo">${contenido.titulo}</h3>
+                <p class="content-descripcion">${contenido.descripcion || 'Sin descripción'}</p>
+                
+                <div class="content-author-info">
+                    <div class="author-details">
+                        <span class="author-name">👤 ${authorName}</span>
+                        <span class="author-role role-badge ${contenido.area_origen}">${authorRole}</span>
+                    </div>
+                </div>
+                
+                <div class="content-metadata">
+                    <span class="content-fecha">📅 ${fechaFormato}</span>
+                    <span class="content-area">🏢 ${getRoleDisplayName(contenido.area_origen)}</span>
+                    ${tieneArchivo ? '<span class="content-archivo">📎 Con archivo</span>' : ''}
+                </div>
+                
+                <div class="content-actions">
+                    <button onclick="viewContent(${contenido.id})" class="btn-view">
+                        👁️ Ver
+                    </button>
+                    ${contenido.total_archivos > 1
+                      ? `<button onclick="viewAllFiles(${contenido.id})" class="btn-files">📂 ${contenido.total_archivos} archivos</button>`
+                      : contenido.archivo_nombre ? (
+                        isImageFile(contenido.archivo_nombre) ? 
+                          `<button onclick="viewImage('${contenido.archivo_nombre}')" class="btn-image">🖼️ Imagen</button>` :
+                          `<button onclick="viewPDF('${contenido.archivo_nombre}')" class="btn-pdf">📄 PDF</button>`
+                      ) : ''}
+                    <button onclick="editContent(${contenido.id})" class="btn-edit">
+                        ✏️ Editar
+                    </button>
+                    <button onclick="deleteContentAsAdmin(${contenido.id})" class="btn-delete">
+                        🗑️ Eliminar
+                    </button>
+                </div>
+            </div>
+          `;
+        });
+
+        html += '</div>';
+        contentArea.innerHTML = html;
+      }
+
+      function showNoContent(mensaje) {
+        const contentArea = document.getElementById('contentArea');
+        const filterText =
+          currentFilter === 'todos' ? '' : ` de tipo "${currentFilter}"`;
+
+        const userRole = currentUser?.role || currentUser?.rol || 'usuario';
+        const roleDisplayName = getRoleDisplayName(userRole);
+
+        contentArea.innerHTML = `
+                <div class="content-header">
+                    <h2>📋 Mi Contenido - ${roleDisplayName}</h2>
+                    <p>Gestiona tu contenido exclusivo</p>
+                    <div class="role-info-banner">
+                        <span class="role-badge ${userRole}">${roleDisplayName}</span>
+                        <span class="privacy-info">🔒 Solo tú puedes ver y editar este contenido</span>
+                    </div>
+                </div>
+                ${getFiltersHTML([])}
+                <div class="no-content">
+                    <i class="fas fa-inbox"></i>
+                    <h3>${mensaje}${filterText}</h3>
+                    <p>Comienza creando tu primer contenido como ${roleDisplayName}</p>
+                    <div class="content-separation-info">
+                        <div class="separation-card">
+                            <h4>🔐 Contenido Privado por Rol</h4>
+                            <ul>
+                                <li>✅ Tu contenido es exclusivo de tu rol</li>
+                                <li>✅ Otros roles no pueden ver tu contenido</li>
+                                <li>✅ Solo tú puedes editar/eliminar tu contenido</li>
+                                <li>👑 El Super Admin puede gestionar todo el contenido</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="goToCreateContent()" class="btn btn-primary">
+                        ➕ Crear Nuevo Contenido
+                    </button>
+                </div>
+            `;
+      }
+
+      // ==================== FILTROS DE CONTENIDO ====================
+      function filterContent(tipo) {
+        currentFilter = tipo;
+        console.log('🔍 Filtrando contenido por:', tipo);
+
+        const userRole = currentUser?.role || currentUser?.rol || 'usuario';
+
+        if (currentContentList && currentContentList.length > 0) {
+          if (userRole === 'super_admin') {
+            displaySuperAdminContent(currentContentList);
+          } else {
+            displayUserContent(currentContentList);
+          }
+        } else {
+          loadUserContent();
+        }
+      }
+
+      function getFiltersHTML(contenidos) {
+        const counts = {
+          todos: contenidos.length,
+          circulares: contenidos.filter(
+            (c) => c.tipo_contenido === 'circulares'
+          ).length,
+          comunicados: contenidos.filter(
+            (c) => c.tipo_contenido === 'comunicados'
+          ).length,
+          convocatorias: contenidos.filter(
+            (c) => c.tipo_contenido === 'convocatorias'
+          ).length,
+          instructivos: contenidos.filter(
+            (c) => c.tipo_contenido === 'instructivos'
+          ).length,
+          noticias: contenidos.filter((c) => c.tipo_contenido === 'noticias')
+            .length,
+          eventos: contenidos.filter((c) => c.tipo_contenido === 'eventos')
+            .length,
+        };
+
+        return `
+                <div class="content-filters">
+                    <button class="filter-btn ${
+                      currentFilter === 'todos' ? 'active' : ''
+                    }" onclick="filterContent('todos')">
+                        📋 Todos (${counts.todos})
+                    </button>
+                    <button class="filter-btn ${
+                      currentFilter === 'circulares' ? 'active' : ''
+                    }" onclick="filterContent('circulares')">
+                        📝 Circulares (${counts.circulares})
+                    </button>
+                    <button class="filter-btn ${
+                      currentFilter === 'comunicados' ? 'active' : ''
+                    }" onclick="filterContent('comunicados')">
+                        📢 Comunicados (${counts.comunicados})
+                    </button>
+                    <button class="filter-btn ${
+                      currentFilter === 'convocatorias' ? 'active' : ''
+                    }" onclick="filterContent('convocatorias')">
+                        📣 Convocatorias (${counts.convocatorias})
+                    </button>
+                    <button class="filter-btn ${
+                      currentFilter === 'instructivos' ? 'active' : ''
+                    }" onclick="filterContent('instructivos')">
+                        📖 Instructivos (${counts.instructivos})
+                    </button>
+                    <button class="filter-btn ${
+                      currentFilter === 'noticias' ? 'active' : ''
+                    }" onclick="filterContent('noticias')">
+                        📰 Noticias (${counts.noticias})
+                    </button>
+                    <button class="filter-btn ${
+                      currentFilter === 'eventos' ? 'active' : ''
+                    }" onclick="filterContent('eventos')">
+                        📅 Eventos (${counts.eventos})
+                    </button>
+                </div>
+            `;
+      }
+
+      // ==================== FUNCIONES AUXILIARES ====================
+      function getTipoIcon(tipo) {
+        const icons = {
+          circulares: '📝',
+          comunicados: '📢',
+          convocatorias: '📣',
+          instructivos: '📋',
+          noticias: '📰',
+          eventos: '📅',
+        };
+        return icons[tipo] || '📄';
+      }
+
+      function isImageFile(filename) {
+        if (!filename || typeof filename !== 'string') return false;
+        const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
+        const extension = filename.split('.').pop().toLowerCase();
+        return imageExtensions.includes(extension);
+      }
+
+      // ==================== GESTIÓN DE USUARIOS (SUPER ADMIN) ====================
+
+      async function loadUserManagement() {
+        const contentArea = document.getElementById('contentArea');
+
+        try {
+          contentArea.innerHTML =
+            '<div class="loading"><div class="spinner"></div></div>';
+
+          const response = await fetch(`${API_BASE_URL}/admin/users`, {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`,
+            },
+          });
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            displayUserManagement(result.data || []);
+          } else {
+            showError('Error al cargar usuarios');
+          }
+        } catch (error) {
+          console.error('Error cargando usuarios:', error);
+          showError('Error de conexión');
+        }
+      }
+
+      function displayUserManagement(usuarios) {
+        const contentArea = document.getElementById('contentArea');
+
+        let html = `
+          <div class="content-header">
+              <h2>👥 Gestión de Usuarios (${usuarios.length})</h2>
+              <p>Administrar usuarios y sus permisos</p>
+          </div>
+          
+          <div class="user-actions-bar">
+              <button onclick="createNewUser()" class="btn btn-primary">
+                  ➕ Crear Usuario
+              </button>
+              <button onclick="exportUsers()" class="btn btn-secondary">
+                  📊 Exportar Lista
+              </button>
+          </div>
+          
+          <div class="users-table-container">
+              <table class="users-table">
+                  <thead>
+                      <tr>
+                          <th>👤 Usuario</th>
+                          <th>📧 Email</th>
+                          <th>🏢 Rol/Área</th>
+                          <th>📊 Contenidos</th>
+                          <th>🕒 Último Acceso</th>
+                          <th>⚙️ Acciones</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+        `;
+
+        usuarios.forEach((usuario) => {
+          const lastAccess = usuario.ultimo_acceso
+            ? new Date(usuario.ultimo_acceso).toLocaleDateString('es-ES')
+            : 'Nunca';
+
+          const isActive = usuario.activo;
+          const statusClass = isActive ? 'active' : 'inactive';
+          const statusIcon = isActive ? '🟢' : '🔴';
+
+          html += `
+            <tr class="user-row ${statusClass}">
+                <td>
+                    <div class="user-info">
+                        <div class="user-avatar-small">${(
+                          usuario.nombre_completo || 'U'
+                        ).charAt(0)}</div>
+                        <div class="user-details">
+                            <strong>${usuario.nombre_completo}</strong>
+                            <small>${statusIcon} ${usuario.username}</small>
+                        </div>
+                    </div>
+                </td>
+                <td>${usuario.email}</td>
+                <td>
+                    <div class="role-info">
+                        <span class="role-badge ${
+                          usuario.role
+                        }">${getRoleDisplayName(usuario.role)}</span>
+                        <small>${usuario.area_responsabilidad || 'N/A'}</small>
+                    </div>
+                </td>
+                <td>
+                    <span class="content-count">${
+                      usuario.total_contenidos || 0
+                    }</span>
+                </td>
+                <td>${lastAccess}</td>
+                <td class="user-actions">
+                    <button onclick="editUser(${
+                      usuario.id
+                    })" class="btn-action btn-edit" title="Editar">
+                        ✏️
+                    </button>
+                    <button onclick="toggleUserStatus(${
+                      usuario.id
+                    }, ${!isActive})" 
+                            class="btn-action ${
+                              isActive ? 'btn-disable' : 'btn-enable'
+                            }" 
+                            title="${isActive ? 'Desactivar' : 'Activar'}">
+                        ${isActive ? '🚫' : '✅'}
+                    </button>
+                    <button onclick="resetUserPassword(${
+                      usuario.id
+                    })" class="btn-action btn-reset" title="Resetear contraseña">
+                        🔑
+                    </button>
+                    <button onclick="viewUserActivity(${
+                      usuario.id
+                    })" class="btn-action btn-info" title="Ver actividad">
+                        📊
+                    </button>
+                </td>
+            </tr>
+          `;
+        });
+
+        html += `
+                  </tbody>
+              </table>
+          </div>
+        `;
+
+        contentArea.innerHTML = html;
+      }
+
+      // ==================== ESTADÍSTICAS ADMIN ====================
+
+      async function loadAdminStats() {
+        const contentArea = document.getElementById('contentArea');
+
+        try {
+          contentArea.innerHTML =
+            '<div class="loading"><div class="spinner"></div></div>';
+
+          const response = await fetch(`${API_BASE_URL}/admin/detailed-stats`, {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`,
+            },
+          });
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            displayAdminStats(result.data);
+          } else {
+            showError('Error al cargar estadísticas');
+          }
+        } catch (error) {
+          console.error('Error cargando estadísticas:', error);
+          showError('Error de conexión');
+        }
+      }
+
+      function displayAdminStats(stats) {
+        const contentArea = document.getElementById('contentArea');
+
+        contentArea.innerHTML = `
+          <div class="content-header">
+              <h2>📊 Estadísticas del Sistema</h2>
+              <p>Métricas y análisis del sistema</p>
+          </div>
+          
+          <div class="stats-dashboard">
+              <div class="stats-section">
+                  <h3>📈 Resumen General</h3>
+                  <div class="stats-grid-detailed">
+                      <div class="stat-card-detailed">
+                          <h4>📄 Total Contenidos</h4>
+                          <div class="stat-number-large">${
+                            stats.totalContent || 0
+                          }</div>
+                      </div>
+                      <div class="stat-card-detailed">
+                          <h4>👥 Usuarios Activos</h4>
+                          <div class="stat-number-large">${
+                            stats.activeUsers || 0
+                          }</div>
+                      </div>
+                      <div class="stat-card-detailed">
+                          <h4>⏳ Pendientes</h4>
+                          <div class="stat-number-large">${
+                            stats.pendingContent || 0
+                          }</div>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="stats-section">
+                  <h3>📊 Contenido por Tipo</h3>
+                  <div class="content-type-stats">
+                      ${generateContentTypeStats(stats.contentByType || {})}
+                  </div>
+              </div>
+              
+              <div class="stats-section">
+                  <h3>🏢 Actividad por Área</h3>
+                  <div class="area-activity-stats">
+                      ${generateAreaStats(stats.contentByArea || {})}
+                  </div>
+              </div>
+              
+              <div class="stats-section">
+                  <h3>📅 Actividad Reciente</h3>
+                  <div class="recent-activity">
+                      ${generateRecentActivity(stats.recentActivity || [])}
+                  </div>
+              </div>
+          </div>
+        `;
+      }
+
+      // ==================== FUNCIONES AUXILIARES PARA SUPER ADMIN ====================
+
+      function getContentStats(contenidos) {
+        return {
+          publicados: contenidos.filter((c) => c.estado === 'publicado').length,
+          pendientes: contenidos.filter((c) => c.estado === 'pendiente').length,
+          borradores: contenidos.filter((c) => c.estado === 'borrador').length,
+        };
+      }
+
+      function getAllContentFiltersHTML(contenidos) {
+        return `
+          <div class="admin-filters">
+              <div class="filter-group">
+                  <label>Filtrar por tipo:</label>
+                  <select onchange="filterAdminContent('tipo', this.value)">
+                      <option value="todos">Todos los tipos</option>
+                      <option value="circulares">Circulares</option>
+                      <option value="comunicados">Comunicados</option>
+                      <option value="noticias">Noticias</option>
+                      <option value="eventos">Eventos</option>
+                      <option value="convocatorias">Convocatorias</option>
+                      <option value="instructivos">Instructivos</option>
+                  </select>
+              </div>
+              
+              <div class="filter-group">
+                  <label>Filtrar por estado:</label>
+                  <select onchange="filterAdminContent('estado', this.value)">
+                      <option value="todos">Todos los estados</option>
+                      <option value="publicado">Publicados</option>
+                      <option value="pendiente">Pendientes</option>
+                      <option value="borrador">Borradores</option>
+                  </select>
+              </div>
+              
+              <div class="filter-group">
+                  <label>Filtrar por área:</label>
+                  <select onchange="filterAdminContent('area', this.value)">
+                      <option value="todos">Todas las áreas</option>
+                      <option value="direccion_departamental">Dirección Departamental</option>
+                      <option value="subdireccion_regular">Subdirección Regular</option>
+                      <option value="subdireccion_alternativa">Subdirección Alternativa</option>
+                      <option value="subdireccion_superior">Subdirección Superior</option>
+                  </select>
+              </div>
+          </div>
+        `;
+      }
+
+      function generateContentCard(contenido, isAdminView = false) {
+        const fechaFormato = new Date(contenido.created_at).toLocaleDateString(
+          'es-ES'
+        );
+        const tipoIcon = getTipoIcon(contenido.tipo_contenido);
+
+        return `
+          <div class="admin-content-card ${contenido.estado}">
+              <div class="content-card-header">
+                  <div class="content-tipo-area">
+                      <span class="content-tipo">${tipoIcon} ${
+          contenido.tipo_contenido
+        }</span>
+                      <span class="content-area">🏢 ${
+                        contenido.area_origen
+                      }</span>
+                  </div>
+                  <div class="content-status">
+                      <span class="status-badge ${
+                        contenido.estado
+                      }">${getStatusDisplayName(contenido.estado)}</span>
+                  </div>
+              </div>
+              
+              <h3 class="content-title">${contenido.titulo}</h3>
+              <p class="content-description">${
+                contenido.descripcion || 'Sin descripción'
+              }</p>
+              
+              <div class="content-metadata">
+                  <span class="content-author">👤 ${
+                    contenido.autor_nombre || 'Usuario'
+                  }</span>
+                  <span class="content-date">📅 ${fechaFormato}</span>
+                  ${
+                    contenido.archivo_nombre
+                      ? '<span class="content-file">📎 Con archivo</span>'
+                      : ''
+                  }
+              </div>
+              
+              <div class="admin-content-actions">
+                  <button onclick="viewContentDetail(${
+                    contenido.id
+                  })" class="btn btn-info btn-sm">👁️ Ver</button>
+                  <button onclick="editContent(${
+                    contenido.id
+                  })" class="btn btn-primary btn-sm">✏️ Editar</button>
+                  ${
+                    contenido.estado === 'pendiente'
+                      ? '<button onclick="approveContent(' +
+                        contenido.id +
+                        ')" class="btn btn-success btn-sm">✅ Aprobar</button>'
+                      : ''
+                  }
+                  ${
+                    contenido.estado === 'publicado'
+                      ? '<button onclick="unpublishContent(' +
+                        contenido.id +
+                        ')" class="btn btn-warning btn-sm">📝 Despublicar</button>'
+                      : ''
+                  }
+                  <button onclick="deleteContent(${
+                    contenido.id
+                  })" class="btn btn-danger btn-sm">🗑️ Eliminar</button>
+              </div>
+          </div>
+        `;
+      }
+
+      function getRoleDisplayName(role) {
+        const roles = {
+          super_admin: 'Super Admin',
+          direccion_departamental: 'Dirección Depart.',
+          subdireccion_regular: 'Subdir. Regular',
+          subdireccion_alternativa: 'Subdir. Alternativa',
+          subdireccion_superior: 'Subdir. Superior',
+        };
+        return roles[role] || role;
+      }
+
+      function getStatusDisplayName(estado) {
+        const estados = {
+          publicado: 'Publicado',
+          pendiente: 'Pendiente',
+          borrador: 'Borrador',
+          rechazado: 'Rechazado',
+        };
+        return estados[estado] || estado;
+      }
+
+      // ==================== ACCIONES DE APROBACIÓN ====================
+
+      async function approveContent(contentId) {
+        if (!confirm('¿Estás seguro que deseas aprobar este contenido?'))
+          return;
+
+        try {
+          const response = await fetch(
+            `${API_BASE_URL}/admin/approve-content/${contentId}`,
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
+                'Content-Type': 'application/json',
+              },
+            }
+          );
+
+          const result = await response.json();
+
+          if (result.success) {
+            showNotification('Contenido aprobado exitosamente', 'success');
+            loadPendingApproval(); // Recargar la vista
+            loadPendingCount(); // Actualizar contador
+          } else {
+            showNotification(
+              result.error || 'Error al aprobar contenido',
+              'error'
+            );
+          }
+        } catch (error) {
+          console.error('Error aprobando contenido:', error);
+          showNotification('Error de conexión', 'error');
+        }
+      }
+
+      async function rejectContent(contentId) {
+        const motivo = prompt('Ingresa el motivo del rechazo (opcional):');
+        if (motivo === null) return; // Usuario canceló
+
+        try {
+          const response = await fetch(
+            `${API_BASE_URL}/admin/reject-content/${contentId}`,
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                motivo: motivo || 'Sin motivo especificado',
+              }),
+            }
+          );
+
+          const result = await response.json();
+
+          if (result.success) {
+            showNotification('Contenido rechazado', 'success');
+            loadPendingApproval();
+            loadPendingCount();
+          } else {
+            showNotification(
+              result.error || 'Error al rechazar contenido',
+              'error'
+            );
+          }
+        } catch (error) {
+          console.error('Error rechazando contenido:', error);
+          showNotification('Error de conexión', 'error');
+        }
+      }
+
+      async function requestChanges(contentId) {
+        const cambios = prompt('Especifica los cambios requeridos:');
+        if (!cambios) return;
+
+        try {
+          const response = await fetch(
+            `${API_BASE_URL}/admin/request-changes/${contentId}`,
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${localStorage.getItem('token')}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ cambios_solicitados: cambios }),
+            }
+          );
+
+          const result = await response.json();
+
+          if (result.success) {
+            showNotification('Solicitud de cambios enviada', 'success');
+            loadPendingApproval();
+          } else {
+            showNotification(
+              result.error || 'Error al solicitar cambios',
+              'error'
+            );
+          }
+        } catch (error) {
+          console.error('Error solicitando cambios:', error);
+          showNotification('Error de conexión', 'error');
+        }
+      }
+
+      // ==================== AUDITORÍA ====================
+
+      async function loadAuditLog() {
+        const contentArea = document.getElementById('contentArea');
+
+        try {
+          contentArea.innerHTML =
+            '<div class="loading"><div class="spinner"></div></div>';
+
+          const response = await fetch(`${API_BASE_URL}/admin/audit-log`, {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`,
+            },
+          });
+
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            displayAuditLog(result.data || []);
+          } else {
+            showError('Error al cargar registro de auditoría');
+          }
+        } catch (error) {
+          console.error('Error cargando auditoría:', error);
+          showError('Error de conexión');
+        }
+      }
+
+      function displayAuditLog(logs) {
+        const contentArea = document.getElementById('contentArea');
+
+        let html = `
+          <div class="content-header">
+              <h2>📋 Registro de Auditoría (${logs.length})</h2>
+              <p>Historial de acciones del sistema</p>
+          </div>
+          
+          <div class="audit-filters">
+              <select onchange="filterAuditLog(this.value)">
+                  <option value="todos">Todas las acciones</option>
+                  <option value="login">Inicios de sesión</option>
+                  <option value="create">Creación de contenido</option>
+                  <option value="update">Actualizaciones</option>
+                  <option value="delete">Eliminaciones</option>
+                  <option value="approve">Aprobaciones</option>
+                  <option value="reject">Rechazos</option>
+              </select>
+          </div>
+          
+          <div class="audit-log-container">
+        `;
+
+        logs.forEach((log) => {
+          const fecha = new Date(log.created_at).toLocaleString('es-ES');
+          const actionIcon = getActionIcon(log.action);
+
+          html += `
+            <div class="audit-entry ${log.action}">
+                <div class="audit-icon">${actionIcon}</div>
+                <div class="audit-details">
+                    <div class="audit-action">
+                        <strong>${getActionDisplayName(log.action)}</strong>
+                        <span class="audit-date">${fecha}</span>
+                    </div>
+                    <div class="audit-user">
+                        👤 ${log.usuario_nombre} (${log.usuario_role})
+                    </div>
+                    <div class="audit-description">
+                        ${log.descripcion}
+                    </div>
+                    ${
+                      log.detalles
+                        ? `
+                    <div class="audit-details-extra">
+                        📋 ${log.detalles}
+                    </div>
+                    `
+                        : ''
+                    }
+                </div>
+            </div>
+          `;
+        });
+
+        html += '</div>';
+        contentArea.innerHTML = html;
+      }
+
+      function getActionIcon(action) {
+        const icons = {
+          login: '🔐',
+          create: '➕',
+          update: '✏️',
+          delete: '🗑️',
+          approve: '✅',
+          reject: '❌',
+          publish: '📢',
+          unpublish: '📝',
+        };
+        return icons[action] || '📋';
+      }
+
+      function getActionDisplayName(action) {
+        const actions = {
+          login: 'Inicio de sesión',
+          create: 'Creación de contenido',
+          update: 'Actualización',
+          delete: 'Eliminación',
+          approve: 'Aprobación',
+          reject: 'Rechazo',
+          publish: 'Publicación',
+          unpublish: 'Despublicación',
+        };
+        return actions[action] || action;
+      }
+
+      // ==================== FUNCIONES DE UTILIDAD ====================
+
+      function showNotification(message, type = 'info') {
+        // Crear elemento de notificación
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.innerHTML = `
+          <div class="notification-content">
+              <span class="notification-icon">${
+                type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'
+              }</span>
+              <span class="notification-message">${message}</span>
+          </div>
+        `;
+
+        document.body.appendChild(notification);
+
+        // Mostrar con animación
+        setTimeout(() => {
+          notification.classList.add('show');
+        }, 100);
+
+        // Ocultar después de 3 segundos
+        setTimeout(() => {
+          notification.classList.remove('show');
+          setTimeout(() => {
+            document.body.removeChild(notification);
+          }, 300);
+        }, 3000);
+      }
+
+      function showError(message) {
+        showNotification(message, 'error');
+      }
+
+      // ==================== FUNCIONES AUXILIARES ADICIONALES ====================
+
+      function applyAdminFilters(contenidos) {
+        // Por ahora devuelve todos los contenidos
+        // Esta función se puede expandir para aplicar filtros específicos
+        return contenidos;
+      }
+
+      function filterAdminContent(tipo, valor) {
+        console.log(`Filtrando contenido por ${tipo}: ${valor}`);
+        // Implementar lógica de filtrado
+        if (currentSection === 'todos-contenidos') {
+          loadAllContent();
+        }
+      }
+
+      function generateContentTypeStats(contentByType) {
+        let html = '';
+        const tipos = [
+          'circulares',
+          'comunicados',
+          'noticias',
+          'eventos',
+          'convocatorias',
+          'instructivos',
+        ];
+
+        tipos.forEach((tipo) => {
+          const count = contentByType[tipo] || 0;
+          const icon = getTipoIcon(tipo);
+          html += `
+            <div class="content-type-stat">
+                <span class="type-icon">${icon}</span>
+                <span class="type-name">${tipo}</span>
+                <span class="type-count">${count}</span>
+            </div>
+          `;
+        });
+
+        return html;
+      }
+
+      function generateAreaStats(contentByArea) {
+        let html = '';
+        const areas = {
+          direccion_departamental: 'Dirección Departamental',
+          subdireccion_regular: 'Subdirección Regular',
+          subdireccion_alternativa: 'Subdirección Alternativa',
+          subdireccion_superior: 'Subdirección Superior',
+        };
+
+        Object.entries(areas).forEach(([key, name]) => {
+          const count = contentByArea[key] || 0;
+          html += `
+            <div class="area-stat">
+                <span class="area-name">${name}</span>
+                <span class="area-count">${count}</span>
+            </div>
+          `;
+        });
+
+        return html;
+      }
+
+      function generateRecentActivity(recentActivity) {
+        if (!recentActivity || recentActivity.length === 0) {
+          return '<p>No hay actividad reciente</p>';
+        }
+
+        let html = '';
+        recentActivity.slice(0, 10).forEach((activity) => {
+          const fecha = new Date(activity.created_at).toLocaleDateString(
+            'es-ES'
+          );
+          const icon = getActionIcon(activity.action);
+
+          html += `
+            <div class="activity-item">
+                <span class="activity-icon">${icon}</span>
+                <span class="activity-description">${activity.descripcion}</span>
+                <span class="activity-date">${fecha}</span>
+            </div>
+          `;
+        });
+
+        return html;
+      }
+
+      // Funciones de gestión de usuarios
+      function createNewUser() {
+        console.log('Crear nuevo usuario');
+        // Implementar modal para crear usuario
+        showNotification('Función de crear usuario próximamente', 'info');
+      }
+
+      function exportUsers() {
+        console.log('Exportar usuarios');
+        showNotification('Exportando lista de usuarios...', 'info');
+      }
+
+      function editUser(userId) {
+        console.log('Editar usuario:', userId);
+        showNotification('Función de editar usuario próximamente', 'info');
+      }
+
+      function toggleUserStatus(userId, newStatus) {
+        console.log('Cambiar estado de usuario:', userId, newStatus);
+        showNotification('Función de cambiar estado próximamente', 'info');
+      }
+
+      function resetUserPassword(userId) {
+        if (
+          confirm(
+            '¿Estás seguro que deseas resetear la contraseña de este usuario?'
+          )
+        ) {
+          console.log('Resetear contraseña:', userId);
+          showNotification(
+            'Función de resetear contraseña próximamente',
+            'info'
+          );
+        }
+      }
+
+      function viewUserActivity(userId) {
+        console.log('Ver actividad del usuario:', userId);
+        showNotification('Función de ver actividad próximamente', 'info');
+      }
+
+      // Funciones de contenido
+      function viewContentDetail(contentId) {
+        console.log('Ver detalle del contenido:', contentId);
+        showNotification('Abriendo detalle del contenido...', 'info');
+      }
+
+      function unpublishContent(contentId) {
+        if (confirm('¿Estás seguro que deseas despublicar este contenido?')) {
+          console.log('Despublicar contenido:', contentId);
+          showNotification('Función de despublicar próximamente', 'info');
+        }
+      }
+
+      async function deleteContent(contentId) {
+        if (
+          confirm(
+            '⚠️ ¿Estás seguro que deseas ELIMINAR este contenido? Esta acción no se puede deshacer.'
+          )
+        ) {
+          try {
+            console.log('🗑️ Eliminando contenido:', contentId);
+            
+            const response = await fetch(addTokenToUrl(`${API_BASE_URL}/contenidos.php?id=${contentId}`), {
+              method: 'DELETE',
+              headers: {
+                'Content-Type': 'application/json'
+              }
+            });
+            
+            const result = await response.json();
+            
+            if (response.ok && result.success) {
+              showNotification('✅ Contenido eliminado exitosamente', 'success');
+              
+              // Recargar la lista de contenidos
+              loadUserContent();
+            } else {
+              throw new Error(result.error || 'Error al eliminar contenido');
+            }
+          } catch (error) {
+            console.error('❌ Error al eliminar contenido:', error);
+            showNotification('❌ Error al eliminar contenido: ' + error.message, 'error');
+          }
+        }
+      }
+
+      function approveAll() {
+        if (
+          confirm(
+            '¿Estás seguro que deseas aprobar todos los contenidos pendientes?'
+          )
+        ) {
+          console.log('Aprobar todos los contenidos');
+          showNotification('Función de aprobar todo próximamente', 'info');
+        }
+      }
+
+      function rejectAll() {
+        if (
+          confirm(
+            '¿Estás seguro que deseas rechazar todos los contenidos pendientes?'
+          )
+        ) {
+          console.log('Rechazar todos los contenidos');
+          showNotification('Función de rechazar todo próximamente', 'info');
+        }
+      }
+
+      function filterAuditLog(action) {
+        console.log('Filtrar log de auditoría por:', action);
+        loadAuditLog(); // Recargar con filtro
+      }
+
+      // Función para crear contenido (ya existente pero expandida)
+      function createContent(tipo) {
+        console.log('Crear contenido tipo:', tipo);
+        showSection('crear-contenido');
+        // Aquí se puede pre-seleccionar el tipo de contenido
+      }
+
+      // ==================== VISUALIZACIÓN DE ARCHIVOS ====================
+      function viewContent(id) {
+        console.log('👁️ Visualizando contenido ID:', id);
+        
+        // Primero intentar encontrar en la lista actual
+        const contenido = currentContentList?.find((c) => c.id == id);
+
+        if (contenido) {
+          showContentDetailModal(contenido);
+        } else {
+          // Si no está en la lista, consultar al servidor
+          loadContentForView(id);
+        }
+      }
+
+      async function loadContentForView(contentId) {
+        try {
+          const response = await fetch(
+            addTokenToUrl(`${API_BASE_URL}/contenidos.php?id=${contentId}`),
+            {
+              headers: {
+                'Content-Type': 'application/json',
+              },
+            }
+          );
+
+          if (!response.ok) {
+            throw new Error('Error al cargar contenido');
+          }
+
+          const result = await response.json();
+          if (result.success && result.data) {
+            showContentDetailModal(result.data);
+          } else {
+            showNotification('Error: ' + (result.error || 'Contenido no encontrado'), 'error');
+          }
+        } catch (error) {
+          console.error('Error al cargar contenido:', error);
+          showNotification('Error al cargar contenido', 'error');
+        }
+      }
+
+      function showContentDetailModal(contenido) {
+        console.log('📋 Contenido completo recibido:', contenido);
+        console.log('📸 Array de imágenes:', contenido.imagenes);
+        console.log('🔢 Total de imágenes:', contenido.imagenes ? contenido.imagenes.length : 0);
+        
+        // Guardar las imágenes en una variable global para acceso desde onclick
+        window.currentContentImages = contenido.imagenes || [];
+        
+        const fechaFormato = new Date(
+          contenido.fecha_publicacion
+        ).toLocaleDateString('es-ES', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        });
+
+        const tipoIcon = getTipoIcon(contenido.tipo_contenido);
+
+        const modalHTML = `
+                <div id="viewModal" class="modal-overlay" onclick="closeViewModal(event)">
+                    <div class="modal-content view-modal" onclick="event.stopPropagation()">
+                        <div class="modal-header">
+                            <h3>${tipoIcon} ${contenido.titulo}</h3>
+                            <button class="close-btn" onclick="closeViewModal()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="content-detail">
+                                <div class="detail-row">
+                                    <strong>📂 Tipo:</strong>
+                                    <span class="content-tipo-badge">${
+                                      contenido.tipo_contenido
+                                    }</span>
+                                </div>
+                                <div class="detail-row">
+                                    <strong>🏢 Área:</strong>
+                                    <span>${contenido.area_origen
+                                      .replace(/_/g, ' ')
+                                      .replace(/\b\w/g, (l) =>
+                                        l.toUpperCase()
+                                      )}</span>
+                                </div>
+                                <div class="detail-row">
+                                    <strong>📅 Fecha:</strong>
+                                    <span>${fechaFormato}</span>
+                                </div>
+                                <div class="detail-row">
+                                    <strong>📄 Descripción:</strong>
+                                    <p class="description-text">${
+                                      contenido.descripcion || 'Sin descripción'
+                                    }</p>
+                                </div>
+                                ${
+                                  contenido.imagenes && Array.isArray(contenido.imagenes) && contenido.imagenes.length > 0
+                                    ? `
+                                <div class="detail-row">
+                                    <strong>📸 Imágenes (${contenido.imagenes.length}):</strong>
+                                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px;">
+                                    ${contenido.imagenes.map((img, idx) => `
+                                        <div style="text-align: center;">
+                                            ${
+                                              img.es_imagen || img.es_imagen === 1
+                                                ? `<button onclick="viewImageInGallery(window.currentContentImages, ${idx})" class="btn btn-sm btn-primary" style="width: 100%;">
+                                                    🖼️ Imagen ${idx + 1}
+                                                  </button>`
+                                                : `<button onclick="viewPDF('${img.nombre_archivo}')" class="btn btn-sm btn-secondary" style="width: 100%;">
+                                                    📄 Archivo ${idx + 1}
+                                                  </button>`
+                                            }
+                                            <div style="font-size: 0.75rem; color: #666; margin-top: 5px; word-break: break-all;">
+                                                ${img.nombre_original || img.nombre_archivo}
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                    </div>
+                                </div>`
+                                    : contenido.archivo_nombre
+                                    ? `
+                                <div class="detail-row">
+                                    <strong>📎 Archivo:</strong>
+                                    ${
+                                      isImageFile(contenido.archivo_nombre)
+                                        ? `<button onclick="viewImage('${contenido.archivo_nombre}')" class="btn btn-primary">
+                                            🖼️ Ver Imagen: ${contenido.archivo_nombre}
+                                        </button>`
+                                        : `<button onclick="viewPDF('${contenido.archivo_nombre}')" class="btn btn-primary">
+                                            📄 Ver PDF: ${contenido.archivo_nombre}
+                                        </button>`
+                                    }
+                                </div>`
+                                    : ''
+                                }
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button onclick="editContent(${
+                              contenido.id
+                            })" class="btn btn-primary">
+                                ✏️ Editar
+                            </button>
+                            <button onclick="closeViewModal()" class="btn btn-secondary">
+                                Cerrar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+        document.body.insertAdjacentHTML('beforeend', modalHTML);
+      }
+
+      function closeViewModal(event) {
+        if (event && event.target !== event.currentTarget) return;
+        const modal = document.getElementById('viewModal');
+        if (modal) modal.remove();
+      }
+
+      function viewPDF(filename) {
+        console.log('📎 Abriendo PDF:', filename);
+        openDocument(filename);
+      }
+
+      function viewImage(filename) {
+        console.log('🖼️ Mostrando imagen:', filename);
+        
+        const modalHTML = `
+                <div id="imageModal" class="modal-overlay" onclick="closeImageModal()">
+                    <div class="image-modal-content" onclick="event.stopPropagation()">
+                        <div class="modal-header">
+                            <h3>🖼️ Visualizar Imagen</h3>
+                            <button class="close-btn" onclick="closeImageModal()">&times;</button>
+                        </div>
+                        <div class="image-modal-body">
+                            <div id="imageContainer" style="text-align: center; min-height: 300px; display: flex; align-items: center; justify-content: center;">
+                                <div style="color: #6c757d;">
+                                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                                    <p>Verificando archivo...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <div style="margin-right: auto; font-size: 0.9rem; color: #666;">
+                                Archivo: <strong>${filename}</strong>
+                            </div>
+                            <button id="openNewTabBtn" onclick="openImageInNewTab()" class="btn btn-primary" style="display: none;">
+                                🔗 Abrir en nueva pestaña
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+        document.body.insertAdjacentHTML('beforeend', modalHTML);
+        
+        // Verificar si el archivo existe usando el endpoint PHP
+        checkFileExists(filename);
+      }
+
+      function checkFileExists(filename) {
+        console.log('🔍 Verificando existencia del archivo:', filename);
+        
+        // Intentar primero con el endpoint raíz, luego con backend
+        const endpoints = [
+          `check-file.php?file=${encodeURIComponent(filename)}&type=image`,
+          `backend-php/check-file.php?file=${encodeURIComponent(filename)}&type=image`
+        ];
+        
+        tryEndpoint(endpoints, 0, filename);
+      }
+      
+      function tryEndpoint(endpoints, index, filename) {
+        if (index >= endpoints.length) {
+          console.log('❌ Todos los endpoints fallaron, usando método de fallback');
+          // Fallback a las URLs originales
+          const imageUrls = [
+            `uploads/images/${encodeURIComponent(filename)}`,
+            `/web_dde/uploads/images/${encodeURIComponent(filename)}`,
+            `./uploads/image/${encodeURIComponent(filename)}`,
+            `../uploads/image/${encodeURIComponent(filename)}`,
+            `backend-php/serve-file.php?type=image&file=${encodeURIComponent(filename)}`
+          ];
+          tryLoadImage(imageUrls, 0, filename);
+          return;
+        }
+        
+        const endpoint = endpoints[index];
+        console.log(`🔍 Probando endpoint ${index + 1}:`, endpoint);
+        
+        fetch(endpoint)
+          .then(response => {
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status}`);
+            }
+            return response.json();
+          })
+          .then(data => {
+            console.log('📄 Respuesta del servidor:', data);
+            
+            if (data.exists) {
+              console.log('✅ Archivo encontrado en:', data.path);
+              showImageFromPath(data.webPath, filename);
+            } else {
+              console.log('❌ Archivo no encontrado en este endpoint');
+              showFileNotFound(filename, data);
+            }
+          })
+          .catch(error => {
+            console.error(`❌ Error en endpoint ${index + 1}:`, error);
+            // Intentar siguiente endpoint
+            tryEndpoint(endpoints, index + 1, filename);
+          });
+      }
+
+      function showImageFromPath(webPath, filename) {
+        console.log('🖼️ Cargando imagen desde:', webPath);
+        
+        const container = document.getElementById('imageContainer');
+        if (!container) return;
+        
+        const img = new Image();
+        
+        img.onload = function() {
+          console.log('✅ Imagen cargada exitosamente');
+          container.innerHTML = `
+            <div style="text-align: center;">
+              <img src="${webPath}" alt="${filename}" style="
+                max-width: 100%; 
+                max-height: 60vh; 
+                border-radius: 8px; 
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                object-fit: contain;
+              ">
+              <div style="margin-top: 10px; font-size: 0.8rem; color: #28a745;">
+                ✅ Imagen cargada correctamente
+              </div>
+            </div>
+          `;
+          
+          // Mostrar botón para abrir en nueva pestaña
+          const btn = document.getElementById('openNewTabBtn');
+          if (btn) {
+            btn.style.display = 'inline-block';
+            btn.setAttribute('data-url', webPath);
+          }
+        };
+        
+        img.onerror = function() {
+          console.log('❌ Error cargando imagen desde:', webPath);
+          showImageError(filename, webPath);
+        };
+        
+        img.src = webPath;
+      }
+
+      function showFileNotFound(filename, data) {
+        const container = document.getElementById('imageContainer');
+        if (!container) return;
+        
+        container.innerHTML = `
+          <div style="text-align: center; padding: 20px; color: #dc3545; max-width: 500px;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 15px;"></i>
+            <h4>❌ Archivo no encontrado</h4>
+            <p><strong>Archivo:</strong> ${filename}</p>
+            ${data.searchedPaths ? `
+              <div style="margin-top: 20px; text-align: left; background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                <h5>🔍 Rutas verificadas:</h5>
+                ${data.searchedPaths.map((path, i) => `
+                  <div style="margin: 5px 0; padding: 3px; font-family: monospace; font-size: 0.8rem; color: #666;">
+                    ${i+1}. ${path}
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+            <div style="margin-top: 15px; font-size: 0.9rem; color: #6c757d;">
+              <p>💡 <strong>Posibles causas:</strong></p>
+              <ul style="text-align: left; margin: 0;">
+                <li>El archivo no se subió correctamente</li>
+                <li>Problemas de permisos en el servidor</li>
+                <li>El archivo se movió o eliminó</li>
+              </ul>
+            </div>
+          </div>
+        `;
+      }
+
+      function showImageError(filename, webPath) {
+        const container = document.getElementById('imageContainer');
+        if (!container) return;
+        
+        container.innerHTML = `
+          <div style="text-align: center; padding: 20px; color: #dc3545;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 15px;"></i>
+            <h4>❌ Error al cargar la imagen</h4>
+            <p><strong>Archivo:</strong> ${filename}</p>
+            <p><strong>Ruta:</strong> ${webPath}</p>
+            <div style="margin-top: 15px;">
+              <a href="${webPath}" target="_blank" class="btn btn-outline-primary">
+                🔗 Intentar abrir directamente
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      function tryLoadImage(urls, index, filename) {
+        if (index >= urls.length) {
+          // Si todas las URLs fallaron, mostrar información de debug detallada
+          const container = document.getElementById('imageContainer');
+          if (container) {
+            container.innerHTML = `
+              <div style="text-align: center; padding: 20px; color: #dc3545; max-width: 500px;">
+                <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                <h4>❌ Error al cargar la imagen</h4>
+                <p><strong>Archivo:</strong> ${filename}</p>
+                <div style="margin-top: 20px; text-align: left; background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                  <h5>🔍 URLs intentadas:</h5>
+                  ${urls.map((url, i) => `
+                    <div style="margin: 8px 0; padding: 5px; border-left: 3px solid #007bff; padding-left: 10px;">
+                      <strong>${i+1}.</strong> <a href="${url}" target="_blank" style="word-break: break-all; color: #007bff;">${url}</a>
+                    </div>
+                  `).join('')}
+                </div>
+                <div style="margin-top: 15px; font-size: 0.9rem; color: #6c757d;">
+                  <p>💡 <strong>Sugerencias:</strong></p>
+                  <ul style="text-align: left; margin: 0;">
+                    <li>Verifica que el archivo existe en el servidor</li>
+                    <li>Revisa los permisos de la carpeta uploads</li>
+                    <li>Asegúrate de que serve-file.php esté funcionando</li>
+                  </ul>
+                </div>
+              </div>
+            `;
+          }
+          return;
+        }
+
+        const url = urls[index];
+        console.log(`🔄 [${index + 1}/${urls.length}] Intentando: ${url}`);
+
+        // Crear imagen para test
+        const img = new Image();
+        
+        img.onload = function() {
+          console.log(`✅ Imagen cargada exitosamente desde: ${url}`);
+          const container = document.getElementById('imageContainer');
+          if (container) {
+            container.innerHTML = `
+              <div style="text-align: center;">
+                <img src="${url}" alt="${filename}" style="
+                  max-width: 100%; 
+                  max-height: 60vh; 
+                  border-radius: 8px; 
+                  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                  object-fit: contain;
+                ">
+                <div style="margin-top: 10px; font-size: 0.8rem; color: #28a745;">
+                  ✅ Cargado desde: ${url}
+                </div>
+              </div>
+            `;
+          }
+          
+          // Mostrar botón para abrir en nueva pestaña
+          const btn = document.getElementById('openNewTabBtn');
+          if (btn) {
+            btn.style.display = 'inline-block';
+            btn.setAttribute('data-url', url);
+          }
+        };
+        
+        img.onerror = function() {
+          console.log(`❌ Error en URL ${index + 1}: ${url}`);
+          // Intentar siguiente URL después de un pequeño delay
+          setTimeout(() => {
+            tryLoadImage(urls, index + 1, filename);
+          }, 100);
+        };
+        
+        // Agregar timeout para evitar que se cuelgue
+        setTimeout(() => {
+          if (!img.complete) {
+            console.log(`⏰ Timeout en URL ${index + 1}: ${url}`);
+            img.onerror();
+          }
+        }, 3000);
+        
+        img.src = url;
+      }
+
+      function openImageInNewTab() {
+        const btn = document.getElementById('openNewTabBtn');
+        const url = btn ? btn.getAttribute('data-url') : null;
+        if (url) {
+          window.open(url, '_blank');
+        }
+      }
+
+      async function viewAllFiles(contenidoId) {
+        console.log('📂 Mostrando todos los archivos del contenido:', contenidoId);
+        
+        try {
+          const response = await fetch(addTokenToUrl(`${API_BASE_URL}/contenidos.php?id=${contenidoId}`), {
+            method: 'GET',
+            headers: {
+            }
+          });
+
+          if (response.ok) {
+            const result = await response.json();
+            console.log('📄 Respuesta completa del servidor:', result);
+            
+            const contenido = result.data;
+            console.log('📋 Datos del contenido:', contenido);
+            
+            const imagenes = contenido.imagenes || [];
+            const archivos = contenido.archivos_adicionales || [];
+            const todosArchivos = [...imagenes, ...archivos];
+            
+            console.log('� Imágenes encontradas:', imagenes.length);
+            console.log('📎 Archivos adicionales:', archivos.length);
+            console.log('📊 Total de archivos:', todosArchivos.length);
+            
+            if (todosArchivos.length === 0) {
+              console.log('⚠️ No hay archivos adjuntos');
+              
+              // Mostrar información de debug
+              const debugModal = `
+                <div id="filesModal" class="modal-overlay" onclick="closeFilesModal()">
+                  <div class="files-modal-content" onclick="event.stopPropagation()">
+                    <div class="modal-header">
+                      <h3>🔍 Debug: ${contenido.titulo}</h3>
+                      <button class="close-btn" onclick="closeFilesModal()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                      <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; font-family: monospace;">
+                        <h4>📊 Información de debug:</h4>
+                        <p><strong>ID del contenido:</strong> ${contenidoId}</p>
+                        <p><strong>Título:</strong> ${contenido.titulo}</p>
+                        <p><strong>Total archivos esperados:</strong> ${contenido.total_archivos || 'No especificado'}</p>
+                        <p><strong>Archivos adicionales:</strong> ${JSON.stringify(contenido.archivos_adicionales, null, 2)}</p>
+                        <p><strong>Datos completos:</strong></p>
+                        <pre style="max-height: 200px; overflow-y: auto; background: white; padding: 10px; border-radius: 4px;">${JSON.stringify(contenido, null, 2)}</pre>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button onclick="closeFilesModal()" class="btn btn-secondary">Cerrar</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+              
+              document.body.insertAdjacentHTML('beforeend', debugModal);
+              return;
+            }
+
+            // Ya tenemos imagenes y archivos separados desde el contenido
+            console.log('🖼️ Imágenes a mostrar:', imagenes);
+            console.log('📄 Documentos a mostrar:', archivos);
+
+            let contenidoModal = '';
+
+            // Crear galería de imágenes si existen
+            if (imagenes.length > 0) {
+              console.log('✅ Creando galería con', imagenes.length, 'imágenes');
+              contenidoModal += `
+                <div class="gallery-section">
+                  <h4>🖼️ Galería de Imágenes (${imagenes.length})</h4>
+                  <div class="image-gallery">
+                    ${imagenes.map((imagen, index) => {
+                      console.log(`🖼️ Procesando imagen ${index + 1}:`, imagen);
+                      return `
+                        <div class="gallery-image-item" onclick="viewImageInGallery(${JSON.stringify(imagenes).replace(/"/g, '&quot;')}, ${index})">
+                          <div class="gallery-image-container">
+                            <img id="gallery-img-${index}" 
+                                 src="uploads/images/${encodeURIComponent(imagen.nombre_archivo)}" 
+                                 alt="${imagen.nombre_original}"
+                                 onerror="tryImageFallbacks(this, '${imagen.nombre_archivo}')"
+                                 onload="this.parentElement.classList.add('loaded'); console.log('✅ Imagen ${index + 1} cargada:', '${imagen.nombre_archivo}');">
+                            <div class="gallery-overlay">
+                              <i class="fas fa-search-plus"></i>
+                              <span>Ver imagen</span>
+                            </div>
+                          </div>
+                          <div class="gallery-image-info">
+                            <div class="image-name">${imagen.nombre_original}</div>
+                            <div class="image-size">${(imagen.tamano_archivo / 1024 / 1024).toFixed(2)} MB</div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            } else {
+              console.log('⚠️ No se encontraron imágenes en los archivos');
+            }
+
+            // Crear lista de documentos si existen
+            if (archivos.length > 0) {
+              contenidoModal += `
+                <div class="documents-section">
+                  <h4>📄 Documentos (${archivos.length})</h4>
+                  <div class="documents-list">
+                    ${archivos.map(documento => `
+                      <div class="document-item" onclick="openDocument('${documento.nombre_archivo}')">
+                        <div class="document-icon">
+                          ${documento.tipo_archivo === 'application/pdf' ? '📄' : '📎'}
+                        </div>
+                        <div class="document-info">
+                          <div class="document-name">${documento.nombre_original}</div>
+                          <div class="document-size">${(documento.tamano_archivo / 1024 / 1024).toFixed(2)} MB</div>
+                        </div>
+                        <div class="document-action">
+                          <i class="fas fa-external-link-alt"></i>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }
+
+            const modalHTML = `
+              <div id="filesModal" class="modal-overlay" onclick="closeFilesModal()">
+                <div class="files-modal-content" onclick="event.stopPropagation()">
+                  <div class="modal-header">
+                    <h3>📂 Archivos de: ${contenido.titulo}</h3>
+                    <button class="close-btn" onclick="closeFilesModal()">&times;</button>
+                  </div>
+                  <div class="modal-body">
+                    ${contenidoModal}
+                  </div>
+                  <div class="modal-footer">
+                    <div class="stats-info">
+                      Total: ${todosArchivos.length} archivo${todosArchivos.length !== 1 ? 's' : ''} 
+                      ${imagenes.length > 0 ? `• ${imagenes.length} imagen${imagenes.length !== 1 ? 'es' : ''}` : ''}
+                      ${archivos.length > 0 ? `• ${archivos.length} documento${archivos.length !== 1 ? 's' : ''}` : ''}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+          } else {
+            throw new Error('Error al obtener archivos del contenido');
+          }
+        } catch (error) {
+          console.error('Error:', error);
+          alert('Error al cargar los archivos del contenido');
+        }
+      }
+
+      function openDocument(filename) {
+        console.log('📄 Abriendo documento:', filename);
+        
+        const documentUrls = [
+          `${API_BASE_URL}/serve-file.php?type=pdf&file=${encodeURIComponent(filename)}`,
+          `/web_dde/serve-file.php?type=pdf&file=${encodeURIComponent(filename)}`,
+          `serve-file.php?type=pdf&file=${encodeURIComponent(filename)}`,
+          `/web_dde/uploads/pdf/${encodeURIComponent(filename)}`,
+          `uploads/pdf/${encodeURIComponent(filename)}`
+        ];
+        
+        // Intentar abrir el documento con la primera URL disponible
+        const tryOpenDocument = (urls, index = 0) => {
+          if (index >= urls.length) {
+            alert('❌ No se pudo abrir el documento. Verifique que el archivo existe.');
+            return;
+          }
+          
+          const url = urls[index];
+          console.log(`🔄 Intentando abrir documento desde: ${url}`);
+          
+          // Crear un enlace temporal para verificar si el archivo existe
+          const testImage = new Image();
+          testImage.onload = () => window.open(url, '_blank');
+          testImage.onerror = () => {
+            console.log(`❌ URL ${index + 1} falló, intentando siguiente...`);
+            // Si es PDF, intentar abrir directamente sin verificación
+            if (filename.toLowerCase().includes('.pdf') || index === urls.length - 1) {
+              window.open(url, '_blank');
+            } else {
+              tryOpenDocument(urls, index + 1);
+            }
+          };
+          
+          // Para PDFs, intentar abrir directamente
+          if (filename.toLowerCase().includes('.pdf')) {
+            window.open(url, '_blank');
+          } else {
+            testImage.src = url;
+          }
+        };
+        
+        tryOpenDocument(documentUrls);
+      }
+
+      function closeFilesModal() {
+        const modal = document.getElementById('filesModal');
+        if (modal) {
+          modal.remove();
+        }
+      }
+
+      function closeImageModal() {
+        const modal = document.getElementById('imageModal');
+        if (modal) modal.remove();
+      }
+
+      // Función para manejar fallbacks de imágenes en la galería
+      function tryImageFallbacks(img, filename) {
+        const fallbackUrls = [
+          `/web_dde/uploads/images/${encodeURIComponent(filename)}`,
+          `./uploads/images/${encodeURIComponent(filename)}`,
+          `../uploads/images/${encodeURIComponent(filename)}`,
+          `backend-php/serve-file.php?type=image&file=${encodeURIComponent(filename)}`
+        ];
+        
+        const currentIndex = fallbackUrls.findIndex(url => img.src.includes(url));
+        const nextIndex = currentIndex + 1;
+        
+        if (nextIndex < fallbackUrls.length) {
+          console.log(`🔄 Probando fallback ${nextIndex + 1} para:`, filename);
+          img.src = fallbackUrls[nextIndex];
+        } else {
+          console.log('❌ Todas las URLs fallaron para:', filename);
+          img.parentElement.innerHTML = `
+            <div class="image-error">
+              <i class="fas fa-image" style="font-size: 2rem; opacity: 0.3;"></i>
+              <p>Error al cargar</p>
+            </div>
+          `;
+        }
+      }
+
+      // Función para ver imagen en galería con navegación
+      function viewImageInGallery(imagenes, currentIndex) {
+        console.log('🖼️ Abriendo galería de imágenes, índice:', currentIndex);
+        
+        const imagen = imagenes[currentIndex];
+        const totalImages = imagenes.length;
+        
+        const modalHTML = `
+          <div id="galleryModal" class="modal-overlay" onclick="closeGalleryModal()">
+            <div class="gallery-modal-content" onclick="event.stopPropagation()">
+              <div class="gallery-header">
+                <h3>🖼️ Imagen ${currentIndex + 1} de ${totalImages}</h3>
+                <button class="close-btn" onclick="closeGalleryModal()">&times;</button>
+              </div>
+              <div class="gallery-body">
+                <div class="gallery-navigation">
+                  ${currentIndex > 0 ? `
+                    <button class="nav-btn prev-btn" onclick="changeGalleryImage(${JSON.stringify(imagenes).replace(/"/g, '&quot;')}, ${currentIndex - 1})">
+                      <i class="fas fa-chevron-left"></i>
+                    </button>
+                  ` : ''}
+                  
+                  <div class="gallery-image-display">
+                    <img id="galleryMainImage" 
+                         src="uploads/images/${encodeURIComponent(imagen.nombre_archivo)}" 
+                         alt="${imagen.nombre_original}"
+                         onerror="tryGalleryImageFallbacks(this, '${imagen.nombre_archivo}')">
+                  </div>
+                  
+                  ${currentIndex < totalImages - 1 ? `
+                    <button class="nav-btn next-btn" onclick="changeGalleryImage(${JSON.stringify(imagenes).replace(/"/g, '&quot;')}, ${currentIndex + 1})">
+                      <i class="fas fa-chevron-right"></i>
+                    </button>
+                  ` : ''}
+                </div>
+                <div class="gallery-info">
+                  <h4>${imagen.nombre_original}</h4>
+                  <p>Tamaño: ${(imagen.tamano_archivo / 1024 / 1024).toFixed(2)} MB</p>
+                </div>
+              </div>
+              <div class="gallery-footer">
+                <div class="gallery-thumbnails">
+                  ${imagenes.map((img, index) => `
+                    <div class="thumbnail ${index === currentIndex ? 'active' : ''}" 
+                         onclick="changeGalleryImage(${JSON.stringify(imagenes).replace(/"/g, '&quot;')}, ${index})">
+                      <img src="uploads/images/${encodeURIComponent(img.nombre_archivo)}" 
+                           alt="${img.nombre_original}"
+                           onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjZjNmM2YzIi8+CjxwYXRoIGQ9Ik0yMCAzMEMxNS4wMyAzMCAxMSAyNS45NyAxMSAyMUMxMSAxNi4wMyAxNS4wMyAxMiAyMCAxMkMyNC45NyAxMiAyOSAxNi4wMyAyOSAyMUMyOSAyNS45NyAyNC45NyAzMCAyMCAzMFoiIGZpbGw9IiNjY2MiLz4KPC9zdmc+Cg=='">
+                    </div>
+                  `).join('')}
+                </div>
+                <button onclick="downloadImage('${imagen.nombre_archivo}')" class="btn btn-primary">
+                  📥 Descargar imagen
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        document.body.insertAdjacentHTML('beforeend', modalHTML);
+      }
+
+      function changeGalleryImage(imagenes, newIndex) {
+        const imagen = imagenes[newIndex];
+        const mainImg = document.getElementById('galleryMainImage');
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        
+        if (mainImg) {
+          mainImg.src = `uploads/images/${encodeURIComponent(imagen.nombre_archivo)}`;
+          mainImg.alt = imagen.nombre_original;
+        }
+        
+        // Actualizar thumbnails activos
+        thumbnails.forEach((thumb, index) => {
+          thumb.classList.toggle('active', index === newIndex);
+        });
+        
+        // Actualizar información
+        const infoSection = document.querySelector('.gallery-info h4');
+        const sizeInfo = document.querySelector('.gallery-info p');
+        if (infoSection) infoSection.textContent = imagen.nombre_original;
+        if (sizeInfo) sizeInfo.textContent = `Tamaño: ${(imagen.tamano_archivo / 1024 / 1024).toFixed(2)} MB`;
+      }
+
+      function tryGalleryImageFallbacks(img, filename) {
+        const fallbackUrls = [
+          `/web_dde/uploads/images/${encodeURIComponent(filename)}`,
+          `./uploads/images/${encodeURIComponent(filename)}`,
+          `../uploads/images/${encodeURIComponent(filename)}`,
+          `backend-php/serve-file.php?type=image&file=${encodeURIComponent(filename)}`
+        ];
+        
+        const currentSrc = img.src;
+        const currentIndex = fallbackUrls.findIndex(url => currentSrc.includes(url));
+        const nextIndex = currentIndex + 1;
+        
+        if (nextIndex < fallbackUrls.length) {
+          img.src = fallbackUrls[nextIndex];
+        } else {
+          img.alt = 'Error al cargar imagen';
+          img.style.opacity = '0.3';
+        }
+      }
+
+      function closeGalleryModal() {
+        const modal = document.getElementById('galleryModal');
+        if (modal) modal.remove();
+      }
+
+      function downloadImage(filename) {
+        const url = `serve-file.php?type=image&file=${encodeURIComponent(filename)}`;
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        link.click();
+      }
+
+      // ==================== OTRAS SECCIONES ====================
+      function showCreateContentForm() {
+        const contentArea = document.getElementById('contentArea');
+        contentArea.innerHTML = `
+                <div class="content-header">
+                    <h2>Bienvenido al Sistema de Gestión</h2>
+                    <p>Selecciona el tipo de contenido que deseas crear:</p>
+                </div>
+                
+                <div class="content-type-grid">
+                    <div class="content-type-card" onclick="createContent('circulares')">
+                        <div class="content-type-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3>Circulares</h3>
+                        <p>Crear y gestionar circulares oficiales</p>
+                    </div>
+                    
+                    <div class="content-type-card" onclick="createContent('comunicados')">
+                        <div class="content-type-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3>Comunicados</h3>
+                        <p>Crear y gestionar comunicados importantes</p>
+                    </div>
+                    
+                    <div class="content-type-card" onclick="createContent('convocatorias')">
+                        <div class="content-type-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Convocatorias</h3>
+                        <p>Crear y gestionar convocatorias</p>
+                    </div>
+                    
+                    <div class="content-type-card" onclick="createContent('instructivos')">
+                        <div class="content-type-icon">
+                            <i class="fas fa-list-alt"></i>
+                        </div>
+                        <h3>Instructivos</h3>
+                        <p>Crear y gestionar instructivos</p>
+                    </div>
+                    
+                    <div class="content-type-card selected" onclick="createContent('noticias')">
+                        <div class="content-type-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <h3>Noticias</h3>
+                        <p>Crear y gestionar noticias</p>
+                    </div>
+                    
+                    <div class="content-type-card" onclick="createContent('eventos')">
+                        <div class="content-type-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Eventos</h3>
+                        <p>Crear y gestionar eventos</p>
+                    </div>
+                </div>
+            `;
+      }
+
+      function showReports() {
+        const contentArea = document.getElementById('contentArea');
+        contentArea.innerHTML = `
+                <div class="content-header">
+                    <h2>📊 Reportes y Estadísticas</h2>
+                    <p>Análisis de tu contenido y actividad</p>
+                </div>
+                <div class="no-content">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Reportes</h3>
+                    <p>Los reportes estarán disponibles próximamente</p>
+                </div>
+            `;
+      }
+
+      function showProfile() {
+        const contentArea = document.getElementById('contentArea');
+        contentArea.innerHTML = `
+                <div class="content-header">
+                    <h2>👤 Mi Perfil</h2>
+                    <p>Configuración de tu cuenta</p>
+                </div>
+                <div class="no-content">
+                    <i class="fas fa-user"></i>
+                    <h3>Perfil de Usuario</h3>
+                    <p>La configuración del perfil estará disponible próximamente</p>
+                </div>
+            `;
+      }
+
+      function editContent(id) {
+        console.log('✏️ Editando contenido ID:', id);
+        loadContentForEdit(id);
+      }
+
+      async function loadContentForEdit(contentId) {
+        try {
+          const response = await fetch(
+            addTokenToUrl(`${API_BASE_URL}/contenidos.php?id=${contentId}`),
+            {
+              headers: {
+                'Content-Type': 'application/json',
+              },
+            }
+          );
+
+          if (!response.ok) {
+            throw new Error('Error al cargar contenido');
+          }
+
+          const result = await response.json();
+          if (result.success && result.data) {
+            showEditForm(result.data);
+          } else {
+            showNotification('Error: ' + (result.error || 'Contenido no encontrado'), 'error');
+          }
+        } catch (error) {
+          console.error('Error al cargar contenido:', error);
+          showNotification('Error al cargar contenido para editar', 'error');
+        }
+      }
+
+      function showEditForm(content) {
+        const contentArea = document.getElementById('contentArea');
+        const tipoCapitalized =
+          content.tipo_contenido.charAt(0).toUpperCase() +
+          content.tipo_contenido.slice(1);
+
+        contentArea.innerHTML = `
+          <div class="edit-content-form">
+            <div class="form-header">
+              <h2>✏️ Editar ${tipoCapitalized}</h2>
+              <button onclick="showSection('mi-contenido')" class="back-btn">
+                ← Volver a mis contenidos
+              </button>
+            </div>
+            
+            <form id="editContentForm" enctype="multipart/form-data">
+              <input type="hidden" id="editContentId" value="${content.id}">
+              
+              <div class="form-group">
+                <label for="editTitulo">📝 Título:</label>
+                <input type="text" id="editTitulo" value="${
+                  content.titulo
+                }" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="editDescripcion">📄 Descripción:</label>
+                <textarea id="editDescripcion" rows="4" required>${
+                  content.descripcion
+                }</textarea>
+              </div>
+              
+              <div class="form-group">
+                <label for="editFechaPublicacion">📅 Fecha de Publicación:</label>
+                <input type="date" id="editFechaPublicacion" value="${
+                  content.fecha_publicacion
+                }" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="editArchivo">📎 Archivo (opcional - dejar vacío para mantener actual):</label>
+                <input type="file" id="editArchivo" accept=".pdf,.png,.jpg,.jpeg">
+                ${
+                  content.archivo_nombre
+                    ? `<p class="current-file">Archivo actual: ${content.archivo_nombre}</p>`
+                    : ''
+                }
+              </div>
+              
+              <div class="form-actions">
+                <button type="submit" class="submit-btn">💾 Actualizar Contenido</button>
+                <button type="button" onclick="showSection('mi-contenido')" class="cancel-btn">❌ Cancelar</button>
+              </div>
+            </form>
+          </div>
+        `;
+
+        // Agregar event listener para el formulario
+        document
+          .getElementById('editContentForm')
+          .addEventListener('submit', handleEditSubmit);
+      }
+
+      async function handleEditSubmit(event) {
+        event.preventDefault();
+
+        const contentId = document.getElementById('editContentId').value;
+        const titulo = document.getElementById('editTitulo').value;
+        const descripcion = document.getElementById('editDescripcion').value;
+        const fecha_publicacion = document.getElementById(
+          'editFechaPublicacion'
+        ).value;
+        const archivoFile = document.getElementById('editArchivo').files[0];
+
+        // Para PUT, usar URLSearchParams en lugar de FormData
+        const params = new URLSearchParams();
+        params.append('titulo', titulo);
+        params.append('descripcion', descripcion);
+        params.append('fecha_publicacion', fecha_publicacion);
+
+        try {
+          const response = await fetch(
+            addTokenToUrl(`${API_BASE_URL}/contenidos.php?id=${contentId}`),
+            {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+              },
+              body: params.toString(),
+            }
+          );
+
+          const result = await response.json();
+
+          if (result.success) {
+            showNotification('✅ Contenido actualizado exitosamente', 'success');
+            showSection('mi-contenido'); // Recargar la lista
+          } else {
+            showNotification('❌ Error: ' + result.error, 'error');
+          }
+        } catch (error) {
+          console.error('Error al actualizar contenido:', error);
+          showNotification('❌ Error al actualizar contenido', 'error');
+        }
+      }
+
+      // ==================== CREACIÓN DE CONTENIDO POR TIPO ====================
+      function createContent(tipo) {
+        console.log('🆕 Creando contenido tipo:', tipo);
+
+        // Actualizar selección visual
+        document.querySelectorAll('.content-type-card').forEach((card) => {
+          card.classList.remove('selected');
+        });
+        event.target.closest('.content-type-card').classList.add('selected');
+
+        // Mostrar formulario específico para el tipo
+        showContentForm(tipo);
+      }
+
+      function showContentForm(tipo) {
+        const contentArea = document.getElementById('contentArea');
+        const tipoCapitalized = tipo.charAt(0).toUpperCase() + tipo.slice(1);
+        const tipoIcon = getTipoIcon(tipo);
+
+        contentArea.innerHTML = `
+                <div class="content-header">
+                    <h2>${tipoIcon} Crear ${tipoCapitalized}</h2>
+                    <p>Complete el formulario para crear un nuevo ${tipo.slice(
+                      0,
+                      -1
+                    )}</p>
+                    <button onclick="showCreateContentForm()" class="btn btn-secondary" style="margin-top: 10px;">
+                        ← Volver a tipos de contenido
+                    </button>
+                </div>
+                
+                <form class="content-form" id="contentForm" onsubmit="submitContent(event, '${tipo}')">
+                    <div class="form-group">
+                        <label for="titulo">📝 Título *</label>
+                        <input type="text" id="titulo" name="titulo" required 
+                               placeholder="Ingrese el título del ${tipo.slice(
+                                 0,
+                                 -1
+                               )}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="descripcion">📄 Descripción *</label>
+                        <textarea id="descripcion" name="descripcion" required 
+                                placeholder="Describa el contenido del ${tipo.slice(
+                                  0,
+                                  -1
+                                )}"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fecha_publicacion">📅 Fecha de Publicación *</label>
+                        <input type="date" id="fecha_publicacion" name="fecha_publicacion" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="archivos">📎 Archivos Adjuntos (PDF o Imágenes)</label>
+                        <input type="file" id="archivos" name="archivos[]" multiple
+                               accept=".pdf,.jpg,.jpeg,.png,.gif,.bmp,.webp"
+                               onchange="validateMultipleFiles(this)">
+                        <small style="color: #718096; font-size: 12px; margin-top: 5px; display: block;">
+                            Formatos permitidos: PDF, JPG, PNG, GIF. Tamaño máximo por archivo: 10MB. Máximo 10 archivos.
+                        </small>
+                        <div id="files-preview" class="files-preview-container" style="margin-top: 10px;"></div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-cancel" onclick="showCreateContentForm()">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            ${tipoIcon} Crear ${tipoCapitalized}
+                        </button>
+                    </div>
+                </form>
+            `;
+
+        // Establecer fecha de hoy por defecto
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('fecha_publicacion').value = today;
+      }
+
+      // Variable global para almacenar archivos seleccionados
+      let selectedFiles = [];
+
+      function validateMultipleFiles(input) {
+        const files = Array.from(input.files);
+        const previewContainer = document.getElementById('files-preview');
+        
+        // Validar número máximo de archivos
+        if (selectedFiles.length + files.length > 10) {
+          alert('Máximo 10 archivos permitidos. Seleccione menos archivos.');
+          input.value = '';
+          return;
+        }
+
+        // Validar cada archivo
+        for (let file of files) {
+          // Validar tamaño (10MB)
+          if (file.size > 10 * 1024 * 1024) {
+            alert(`El archivo "${file.name}" es demasiado grande. Máximo 10MB permitido.`);
+            input.value = '';
+            return;
+          }
+
+          // Verificar si el archivo ya está seleccionado
+          const isDuplicate = selectedFiles.some(existingFile => 
+            existingFile.name === file.name && existingFile.size === file.size
+          );
+          
+          if (!isDuplicate) {
+            selectedFiles.push(file);
+          }
+        }
+
+        // Actualizar vista previa
+        updateFilesPreview();
+        
+        // Limpiar el input para permitir seleccionar más archivos
+        input.value = '';
+      }
+
+      function updateFilesPreview() {
+        const previewContainer = document.getElementById('files-preview');
+        previewContainer.innerHTML = '';
+
+        selectedFiles.forEach((file, index) => {
+          const fileItem = document.createElement('div');
+          const isImage = file.type.startsWith('image/');
+          
+          if (isImage) {
+            fileItem.className = 'file-preview-item image-preview';
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+              fileItem.innerHTML = `
+                <img src="${e.target.result}" alt="${file.name}" class="file-preview-thumbnail">
+                <div class="file-preview-name">${file.name}</div>
+                <div class="file-preview-size">${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+                <button type="button" class="file-preview-remove" onclick="removeFile(${index})" title="Eliminar archivo">
+                  ✕
+                </button>
+              `;
+            };
+            reader.readAsDataURL(file);
+          } else {
+            fileItem.className = 'file-preview-item';
+            const fileIcon = file.type === 'application/pdf' ? '📄' : '📎';
+            fileItem.innerHTML = `
+              <span class="file-preview-icon">${fileIcon}</span>
+              <div>
+                <div class="file-preview-name">${file.name}</div>
+                <div class="file-preview-size">${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+              </div>
+              <button type="button" class="file-preview-remove" onclick="removeFile(${index})" title="Eliminar archivo">
+                ✕
+              </button>
+            `;
+          }
+
+          previewContainer.appendChild(fileItem);
+        });
+
+        // Mostrar contador de archivos
+        if (selectedFiles.length > 0) {
+          const counter = document.createElement('div');
+          counter.style.cssText = 'margin-top: 10px; font-size: 0.9rem; color: #28a745; font-weight: 600;';
+          counter.textContent = `📎 ${selectedFiles.length} archivo(s) seleccionado(s)`;
+          previewContainer.appendChild(counter);
+        }
+      }
+
+      function removeFile(index) {
+        selectedFiles.splice(index, 1);
+        updateFilesPreview();
+      }
+
+      async function submitContent(event, tipo) {
+        event.preventDefault();
+
+        const form = event.target;
+        const submitBtn = document.getElementById('submitBtn');
+        const originalText = submitBtn.innerHTML;
+
+        // Validaciones
+        if (!form.titulo.value.trim()) {
+          alert('Por favor ingrese un título');
+          return;
+        }
+
+        if (!form.descripcion.value.trim()) {
+          alert('Por favor ingrese una descripción');
+          return;
+        }
+
+        // Deshabilitar botón durante el envío
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '⏳ Creando...';
+
+        try {
+          const formData = new FormData();
+          formData.append('tipo_contenido', tipo);
+          formData.append('titulo', form.titulo.value.trim());
+          formData.append('descripcion', form.descripcion.value.trim());
+          formData.append('fecha_publicacion', form.fecha_publicacion.value);
+
+          // Obtener información del usuario autenticado
+          const userRole =
+            currentUser?.role || currentUser?.rol || 'direccion_departamental';
+          const userId = currentUser?.id || 1;
+          const area_origen = currentUser?.area_responsabilidad || userRole;
+
+          // Agregar datos del usuario al FormData
+          formData.append('user_role', userRole);
+          formData.append('user_id', userId);
+          formData.append('area_origen', area_origen);
+
+          // Validar y comprimir archivos antes de enviar
+          if (selectedFiles.length > 0) {
+            // Validar límites según tipo de contenido
+            const validation = ImageCompressor.validateFiles(selectedFiles, tipo);
+            if (!validation.valid) {
+              alert(validation.error);
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnText;
+              return;
+            }
+
+            // Mostrar progreso de compresión
+            submitBtn.innerHTML = '🗜️ Optimizando imágenes...';
+            
+            try {
+              // Comprimir imágenes automáticamente
+              const compressedFiles = await ImageCompressor.compressMultiple(
+                selectedFiles,
+                (current, total, fileName) => {
+                  submitBtn.innerHTML = `🗜️ Optimizando ${current}/${total}...`;
+                }
+              );
+
+              // Agregar archivos comprimidos al FormData
+              compressedFiles.forEach((file, index) => {
+                formData.append(`archivos[]`, file);
+              });
+
+              const totalSizeMB = ImageCompressor.getTotalSizeMB(compressedFiles);
+              console.log(`✅ ${compressedFiles.length} archivo(s) optimizado(s) - Total: ${totalSizeMB} MB`);
+              
+              submitBtn.innerHTML = '📤 Subiendo al servidor...';
+            } catch (error) {
+              console.error('❌ Error al comprimir imágenes:', error);
+              alert('Error al optimizar imágenes. Intenta con imágenes más pequeñas.');
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnText;
+              return;
+            }
+          }
+
+          console.log('📤 Enviando contenido:', {
+            tipo,
+            userRole,
+            userId,
+            area_origen,
+            titulo: form.titulo.value.trim(),
+          });
+
+          const response = await fetch(addTokenToUrl(`${API_BASE_URL}/contenidos.php`), {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token')}`,
+              'user-role': userRole,
+              'user-id': userId.toString(),
+            },
+            body: formData,
+          });
+
+          const result = await response.json();
+
+          if (response.ok) {
+            console.log('✅ Contenido creado exitosamente:', result);
+
+            // Mostrar mensaje de éxito
+            const tipoCapitalized =
+              tipo.charAt(0).toUpperCase() + tipo.slice(1);
+            showNotification(
+              `🎉 ${tipoCapitalized} "${form.titulo.value.trim()}" creado exitosamente!`,
+              'success'
+            );
+
+            // Limpiar archivos seleccionados y formulario
+            selectedFiles = [];
+            updateFilesPreview();
+            
+            // Limpiar la lista actual para forzar recarga
+            currentContentList = [];
+            
+            // Redirigir a Mi Contenido y recargar
+            showSection('mi-contenido');
+          } else {
+            console.error('❌ Error del servidor:', result);
+            const errorMsg =
+              result.error ||
+              result.message ||
+              'Error desconocido al crear el contenido';
+            alert(`❌ Error: ${errorMsg}`);
+          }
+        } catch (error) {
+          console.error('❌ Error de conexión:', error);
+          alert(
+            `❌ Error de conexión: ${error.message}\n\nVerifique que el servidor esté funcionando en https://www.ddecochabamba.gob.bo/web_dde/backend-php`
+          );
+        } finally {
+          // Re-habilitar botón
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        }
+      }
+
+      // ==================== UTILIDADES ====================
+      function hideInitialLoading() {
+        const loading = document.getElementById('initialLoading');
+        if (loading) {
+          loading.style.opacity = '0';
+          setTimeout(() => loading.remove(), 300);
+        }
+      }
+
+      function showError(message) {
+        console.error('Error:', message);
+        // Aquí podrías mostrar un toast o notification
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      document.addEventListener('click', (e) => {
+        const sidebar = document.getElementById('sidebar');
+        if (window.innerWidth <= 768 && sidebar.classList.contains('open')) {
+          if (!sidebar.contains(e.target)) {
+            sidebar.classList.remove('open');
+          }
+        }
+      });
+
+      // ==================== FUNCIONES AUXILIARES SUPER ADMIN ====================
+      
+      // Variable global para filtro de rol
+      let currentRoleFilter = 'todos';
+      
+      function getContentStatsByRole(contenidos) {
+        const stats = {
+          'direccion_departamental': 0,
+          'subdireccion_regular': 0,
+          'subdireccion_alternativa': 0,
+          'subdireccion_superior': 0
+        };
+        
+        contenidos.forEach(c => {
+          if (stats.hasOwnProperty(c.area_origen)) {
+            stats[c.area_origen]++;
+          }
+        });
+        
+        return stats;
+      }
+      
+      function generateRoleStatsHTML(stats) {
+        return `
+          <div class="role-stats-grid">
+            <div class="role-stat-card" onclick="filterByRole('direccion_departamental')">
+              <div class="stat-icon">🏛️</div>
+              <div class="stat-info">
+                <h4>Dirección Depart.</h4>
+                <span class="stat-count">${stats.direccion_departamental}</span>
+              </div>
+            </div>
+            <div class="role-stat-card" onclick="filterByRole('subdireccion_regular')">
+              <div class="stat-icon">📚</div>
+              <div class="stat-info">
+                <h4>Subdir. Regular</h4>
+                <span class="stat-count">${stats.subdireccion_regular}</span>
+              </div>
+            </div>
+            <div class="role-stat-card" onclick="filterByRole('subdireccion_alternativa')">
+              <div class="stat-icon">🎓</div>
+              <div class="stat-info">
+                <h4>Subdir. Alternativa</h4>
+                <span class="stat-count">${stats.subdireccion_alternativa}</span>
+              </div>
+            </div>
+            <div class="role-stat-card" onclick="filterByRole('subdireccion_superior')">
+              <div class="stat-icon">🏆</div>
+              <div class="stat-info">
+                <h4>Subdir. Superior</h4>
+                <span class="stat-count">${stats.subdireccion_superior}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      
+      function getSuperAdminFiltersHTML(contenidos) {
+        const counts = {
+          todos: contenidos.length,
+          circulares: contenidos.filter(c => c.tipo_contenido === 'circulares').length,
+          comunicados: contenidos.filter(c => c.tipo_contenido === 'comunicados').length,
+          convocatorias: contenidos.filter(c => c.tipo_contenido === 'convocatorias').length,
+          instructivos: contenidos.filter(c => c.tipo_contenido === 'instructivos').length,
+          noticias: contenidos.filter(c => c.tipo_contenido === 'noticias').length,
+          eventos: contenidos.filter(c => c.tipo_contenido === 'eventos').length,
+        };
+
+        return `
+          <div class="super-admin-filters">
+            <div class="filter-section">
+              <label>📂 Filtrar por tipo:</label>
+              <div class="content-filters">
+                <button class="filter-btn ${currentFilter === 'todos' ? 'active' : ''}" onclick="filterContent('todos')">
+                  📋 Todos (${counts.todos})
+                </button>
+                <button class="filter-btn ${currentFilter === 'circulares' ? 'active' : ''}" onclick="filterContent('circulares')">
+                  📝 Circulares (${counts.circulares})
+                </button>
+                <button class="filter-btn ${currentFilter === 'comunicados' ? 'active' : ''}" onclick="filterContent('comunicados')">
+                  📢 Comunicados (${counts.comunicados})
+                </button>
+                <button class="filter-btn ${currentFilter === 'convocatorias' ? 'active' : ''}" onclick="filterContent('convocatorias')">
+                  📣 Convocatorias (${counts.convocatorias})
+                </button>
+                <button class="filter-btn ${currentFilter === 'instructivos' ? 'active' : ''}" onclick="filterContent('instructivos')">
+                  📖 Instructivos (${counts.instructivos})
+                </button>
+                <button class="filter-btn ${currentFilter === 'noticias' ? 'active' : ''}" onclick="filterContent('noticias')">
+                  📰 Noticias (${counts.noticias})
+                </button>
+                <button class="filter-btn ${currentFilter === 'eventos' ? 'active' : ''}" onclick="filterContent('eventos')">
+                  📅 Eventos (${counts.eventos})
+                </button>
+              </div>
+            </div>
+            
+            <div class="filter-section">
+              <label>👥 Filtrar por rol:</label>
+              <div class="role-filters">
+                <button class="filter-btn ${currentRoleFilter === 'todos' ? 'active' : ''}" onclick="filterByRole('todos')">
+                  🌐 Todos los roles
+                </button>
+                <button class="filter-btn ${currentRoleFilter === 'direccion_departamental' ? 'active' : ''}" onclick="filterByRole('direccion_departamental')">
+                  🏛️ Dirección Depart.
+                </button>
+                <button class="filter-btn ${currentRoleFilter === 'subdireccion_regular' ? 'active' : ''}" onclick="filterByRole('subdireccion_regular')">
+                  📚 Subdir. Regular
+                </button>
+                <button class="filter-btn ${currentRoleFilter === 'subdireccion_alternativa' ? 'active' : ''}" onclick="filterByRole('subdireccion_alternativa')">
+                  🎓 Subdir. Alternativa
+                </button>
+                <button class="filter-btn ${currentRoleFilter === 'subdireccion_superior' ? 'active' : ''}" onclick="filterByRole('subdireccion_superior')">
+                  🏆 Subdir. Superior
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      
+      function filterByRole(role) {
+        currentRoleFilter = role;
+        console.log('🔍 Filtrando por rol:', role);
+        
+        // Recargar la vista con los filtros aplicados
+        if (currentContentList && currentContentList.length > 0) {
+          displaySuperAdminContent(currentContentList);
+        } else {
+          loadUserContent();
+        }
+      }
+      
+      async function deleteContentAsAdmin(contentId) {
+        if (confirm('⚠️ ¿Estás seguro que deseas ELIMINAR este contenido? Esta acción no se puede deshacer.')) {
+          try {
+            console.log('🗑️ Eliminando contenido como admin:', contentId);
+            
+            const response = await fetch(addTokenToUrl(`${API_BASE_URL}/contenidos.php?id=${contentId}`), {
+              method: 'DELETE',
+              headers: {
+                'Content-Type': 'application/json'
+              }
+            });
+            
+            const result = await response.json();
+            
+            if (response.ok && result.success) {
+              showNotification('✅ Contenido eliminado exitosamente', 'success');
+              
+              // Recargar el contenido actual según la sección
+              if (currentSection === 'mi-contenido') {
+                loadUserContent();
+              } else {
+                // Recargar cualquier otra vista que esté activa
+                loadUserContent();
+              }
+            } else {
+              throw new Error(result.error || 'Error al eliminar contenido');
+            }
+          } catch (error) {
+            console.error('❌ Error al eliminar contenido:', error);
+            showNotification('❌ Error al eliminar contenido: ' + error.message, 'error');
+          }
+        }
+      }
+
+      // Función para redirigir a crear contenido según el rol
+      function goToCreateContent() {
+        // Redirigir siempre a mi-contenido ya que se eliminó la sección crear-contenido
+        showSection('mi-contenido');
+        console.log('Usuario redirigido a mi-contenido');
+      }
+
+      // Cerrar modales con ESC
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeViewModal();
+          closeImageModal();
+        }
+      });
+      
+      // Función de prueba para el visor de imágenes
+      function testImageViewer() {
+        console.log('🧪 Iniciando prueba del visor de imágenes...');
+        
+        // Crear una imagen de prueba ficticia
+        const testFilename = 'test-image.jpg';
+        viewImage(testFilename);
+      }
+      
+      // Función para debuggear archivos existentes
+      function debugFiles() {
+        console.log('🔧 Iniciando diagnóstico de archivos...');
+        
+        fetch('backend-php/contenidos.php?action=debug_files')
+          .then(response => response.json())
+          .then(data => {
+            console.log('📁 Archivos encontrados:', data);
+          })
+          .catch(error => {
+            console.error('❌ Error en diagnóstico:', error);
+          });
+      }
+      
+      // Función de prueba específica para galería
+      function testGallery(contenidoId = null) {
+        console.log('🧪 Probando galería de imágenes...');
+        
+        // Si no se proporciona ID, usar el primero disponible
+        if (!contenidoId) {
+          // Buscar el primer botón de archivos en la página
+          const fileButton = document.querySelector('[onclick*="viewAllFiles"]');
+          if (fileButton) {
+            const match = fileButton.getAttribute('onclick').match(/viewAllFiles\((\d+)\)/);
+            if (match) {
+              contenidoId = match[1];
+              console.log('🎯 Usando contenido ID:', contenidoId);
+            }
+          }
+        }
+        
+        if (contenidoId) {
+          viewAllFiles(contenidoId);
+        } else {
+          console.log('❌ No se encontró ningún contenido con archivos para probar');
+          alert('No hay contenidos con archivos para probar. Crea primero una noticia con múltiples imágenes.');
+        }
+      }
+      
+      // Hacer disponible globalmente para debugging
+      window.testImageViewer = testImageViewer;
+      window.viewImage = viewImage;
+      window.debugFiles = debugFiles;
+      window.testGallery = testGallery;
+      window.viewAllFiles = viewAllFiles;
+      
+      console.log('🔧 Funciones de debugging disponibles:', {
+        testImageViewer: 'testImageViewer()', 
+        viewImage: 'viewImage("nombre-archivo.jpg")',
+        debugFiles: 'debugFiles()',
+        testGallery: 'testGallery() - prueba la galería con el primer contenido disponible',
+        viewAllFiles: 'viewAllFiles(contenidoId) - muestra galería de un contenido específico'
+      });
+    </script>
+  </body>
+</html>

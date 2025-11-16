@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dirección Departamental de Educación Cochabamba</title>
+    
+    <!-- CSS Styles -->
+    <link rel="stylesheet" href="src/assets/css/main.css">
+    <link rel="stylesheet" href="src/assets/css/components.css">
+    <link rel="stylesheet" href="src/assets/css/carousel.css">
+    <link rel="stylesheet" href="src/assets/css/logos-responsivos.css">
+    <link rel="stylesheet" href="src/assets/css/navbar-responsive.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Component -->
+    <nav id="navigation-component"></nav>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Main Carousel Component -->
+        <section id="main-carousel-component"></section>
+        
+        <!-- Secondary Carousel Component -->
+        <section id="secondary-carousel-component"></section>
+        
+        
+        <!-- Subdirection News Sections -->
+        <section id="direccion-news-component"></section>
+        <section id="subdireccion-regular-component"></section>
+        <section id="subdireccion-alternativa-component"></section>
+        <section id="subdireccion-superior-component"></section>
+        
+        <!-- Prevención de Trata y Tráfico -->
+        <section id="prevencion-trata-component"></section>
+        
+        <!-- Rendición de Cuentas Públicas -->
+        <section id="rendicion-cuentas-component"></section>
+    </main>
+    
+    <!-- Las secciones de subdirectores ahora se cargan dinámicamente desde archivos separados -->
+    
+    <!-- Footer Component -->
+    <footer id="footer-component"></footer>
+    
+    <!-- Contenedor dinámico para secciones de subdirectores -->
+    <div id="subdirector-container"></div>
+    
+    <!-- Social Sidebar Flotante -->
+    <div id="social-sidebar-component"></div>
+    
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Cargando...</p>
+    </div>
+    
+
+    
+    <!-- Scripts -->
+    <script src="src/utils/apiConfig.js"></script>
+    <script src="src/utils/componentLoader.js"></script>
+    <script src="src/utils/dataManager.js"></script>
+    <script src="src/app.js"></script>
+    
+    <!-- Script directo para navegación entre páginas -->
+    <script>
+    // Función para navegar a la página "Saber Más"
+    function navegarASaberMas() {
+        console.log('� Navegando a página Saber Más');
+        
+        // Ocultar la página del subdirector
+        const subdirectorPage = document.getElementById('subdirector-regular');
+        if (subdirectorPage) {
+            subdirectorPage.classList.remove('active');
+            subdirectorPage.style.display = 'none';
+        }
+        
+        // Mostrar la página "Saber Más"
+        const saberMasPage = document.getElementById('saber-mas-page');
+        if (saberMasPage) {
+            saberMasPage.classList.add('active');
+            saberMasPage.style.display = 'block';
+            
+            // Configurar botón de regreso
+            const backButton = document.getElementById('back-to-subdirector');
+            if (backButton) {
+                backButton.onclick = volverASubdirector;
+            }
+            
+            // Scroll al top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            console.log('✅ Página Saber Más mostrada');
+        } else {
+            console.error('❌ Página Saber Más no encontrada');
+        }
+    }
+    
+    // Función para volver a la página del subdirector
+    function volverASubdirector() {
+        console.log('🔙 Volviendo a página del subdirector');
+        
+        // Ocultar la página "Saber Más"
+        const saberMasPage = document.getElementById('saber-mas-page');
+        if (saberMasPage) {
+            saberMasPage.classList.remove('active');
+            saberMasPage.style.display = 'none';
+        }
+        
+        // Mostrar la página del subdirector
+        const subdirectorPage = document.getElementById('subdirector-regular');
+        if (subdirectorPage) {
+            subdirectorPage.classList.add('active');
+            subdirectorPage.style.display = 'block';
+            
+            // Scroll al top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            console.log('✅ Página del subdirector mostrada');
+        } else {
+            console.error('❌ Página del subdirector no encontrada');
+        }
+    }
+    
+    // Función para volver al inicio desde cualquier sección
+    function volverAlInicio() {
+        console.log('🏠 Volviendo al inicio');
+        
+        // Ocultar todas las secciones de subdirectores
+        const secciones = [
+            'subdirector-regular',
+            'subdirector-alternativa', 
+            'subdirector-superior',
+            'info-adicional',
+            'saber-mas-page',
+            'saber-mas-alternativa',
+            'saber-mas-superior'
+        ];
+        
+        secciones.forEach(seccionId => {
+            const seccion = document.getElementById(seccionId);
+            if (seccion) {
+                seccion.classList.remove('active');
+                seccion.style.display = 'none';
+            }
+        });
+        
+        // Mostrar el contenido principal
+        const mainContent = document.querySelector('.main-content');
+        const footer = document.querySelector('#footer-component');
+        const socialSidebar = document.querySelector('#social-sidebar-component');
+        
+        if (mainContent) mainContent.style.display = 'block';
+        if (footer) footer.style.display = 'block';
+        if (socialSidebar) socialSidebar.style.display = 'block';
+        
+        // Scroll al top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        console.log('✅ Regresado al inicio');
+    }
+    
+    // Funciones para Subdirección de Educación Alternativa
+    function navegarASaberMasAlternativa() {
+        console.log('📚 Navegando a página Saber Más - Educación Alternativa');
+        
+        // Ocultar la página del subdirector alternativa
+        const subdirectorAlternativa = document.getElementById('subdirector-alternativa');
+        if (subdirectorAlternativa) {
+            subdirectorAlternativa.classList.remove('active');
+            subdirectorAlternativa.style.display = 'none';
+        }
+        
+        // Mostrar la página "Saber Más" alternativa
+        const saberMasAlternativa = document.getElementById('saber-mas-alternativa');
+        if (saberMasAlternativa) {
+            saberMasAlternativa.classList.add('active');
+            saberMasAlternativa.style.display = 'block';
+            
+            // Scroll al top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            console.log('✅ Página Saber Más Alternativa mostrada');
+        } else {
+            console.error('❌ Página Saber Más Alternativa no encontrada');
+        }
+    }
+    
+    function volverASubdirectorAlternativa() {
+        console.log('🔙 Volviendo a página del subdirector alternativa');
+        
+        // Ocultar la página "Saber Más" alternativa
+        const saberMasAlternativa = document.getElementById('saber-mas-alternativa');
+        if (saberMasAlternativa) {
+            saberMasAlternativa.classList.remove('active');
+            saberMasAlternativa.style.display = 'none';
+        }
+        
+        // Mostrar la página del subdirector alternativa
+        const subdirectorAlternativa = document.getElementById('subdirector-alternativa');
+        if (subdirectorAlternativa) {
+            subdirectorAlternativa.classList.add('active');
+            subdirectorAlternativa.style.display = 'block';
+            
+            // Scroll al top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            console.log('✅ Página del subdirector alternativa mostrada');
+        } else {
+            console.error('❌ Página del subdirector alternativa no encontrada');
+        }
+    }
+    
+    // Funciones para Subdirección de Educación Superior
+    function navegarASaberMasSuperior() {
+        console.log('🎓 Navegando a página Saber Más - Educación Superior');
+        
+        // Ocultar la página del subdirector superior
+        const subdirectorSuperior = document.getElementById('subdirector-superior');
+        if (subdirectorSuperior) {
+            subdirectorSuperior.classList.remove('active');
+            subdirectorSuperior.style.display = 'none';
+        }
+        
+        // Mostrar la página "Saber Más" superior
+        const saberMasSuperior = document.getElementById('saber-mas-superior');
+        if (saberMasSuperior) {
+            saberMasSuperior.classList.add('active');
+            saberMasSuperior.style.display = 'block';
+            
+            // Scroll al top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            console.log('✅ Página Saber Más Superior mostrada');
+        } else {
+            console.error('❌ Página Saber Más Superior no encontrada');
+        }
+    }
+    
+    function volverASubdirectorSuperior() {
+        console.log('🔙 Volviendo a página del subdirector superior');
+        
+        // Ocultar la página "Saber Más" superior
+        const saberMasSuperior = document.getElementById('saber-mas-superior');
+        if (saberMasSuperior) {
+            saberMasSuperior.classList.remove('active');
+            saberMasSuperior.style.display = 'none';
+        }
+        
+        // Mostrar la página del subdirector superior
+        const subdirectorSuperior = document.getElementById('subdirector-superior');
+        if (subdirectorSuperior) {
+            subdirectorSuperior.classList.add('active');
+            subdirectorSuperior.style.display = 'block';
+            
+            // Scroll al top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            console.log('✅ Página del subdirector superior mostrada');
+        } else {
+            console.error('❌ Página del subdirector superior no encontrada');
+        }
+    }
+    
+    // Función simple para la sección adicional
+    function navegarASaberMasInfo() {
+        alert('Información adicional: Esta función se puede expandir más adelante para mostrar más detalles sobre la Subdirección de Educación Superior de Formación Profesional.');
+    }
+    
+    // Test directo al cargar
+    window.addEventListener('load', function() {
+        setTimeout(() => {
+            const saberMasBtn = document.getElementById('saber-mas-btn');
+            const saberMasPage = document.getElementById('saber-mas-page');
+            const subdirectorPage = document.getElementById('subdirector-regular');
+            
+            console.log('🧪 Test de elementos de navegación:', {
+                botonSaberMas: !!saberMasBtn,
+                paginaSaberMas: !!saberMasPage,
+                paginaSubdirector: !!subdirectorPage
+            });
+        }, 2000);
+    });
+    </script>
+</body>
+</html>

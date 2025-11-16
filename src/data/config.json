@@ -1,0 +1,41 @@
+{
+    "institution": {
+        "name": "Dirección Departamental de Educación Cochabamba",
+        "shortName": "DDEC",
+        "logo": "src/assets/images/logo-educacion.png",
+        "tagline": "Educación de calidad para todos",
+        "established": "1955",
+        "website": "https://www.educacion.cochabamba.gob.bo",
+        "email": "info@educacion.cochabamba.gob.bo",
+        "phone": "+591 4 123 4567"
+    },
+    "theme": {
+        "primaryColor": "#1e40af",
+        "secondaryColor": "#7c3aed",
+        "accentColor": "#059669",
+        "textColor": "#1f2937",
+        "backgroundColor": "#ffffff"
+    },
+    "features": {
+        "animations": true,
+        "darkMode": false,
+        "multiLanguage": false,
+        "newsletter": true,
+        "socialMedia": true,
+        "carousel": true
+    },
+    "social": {
+        "facebook": "https://facebook.com/educacion.cochabamba",
+        "twitter": "https://twitter.com/educacion_cbba",
+        "instagram": "https://instagram.com/educacion.cochabamba",
+        "youtube": "https://youtube.com/c/educacion-cochabamba"
+    },
+    "contact": {
+        "address": "Av. Heroínas s/n, Cochabamba, Bolivia",
+        "coordinates": {
+            "lat": -17.3895,
+            "lng": -66.1568
+        },
+        "schedule": "Lunes a Viernes: 8:00 - 16:00"
+    }
+}

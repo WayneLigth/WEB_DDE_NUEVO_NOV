@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión - Sistema de Gestión</title>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        display: flex;
+        width: 100%;
+        max-width: 1100px;
+        min-height: 600px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+      }
+
+      .login-section {
+        flex: 1;
+        padding: 60px 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .info-section {
+        flex: 1;
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        padding: 60px 40px;
+        text-align: center;
+      }
+
+      .logo {
+        width: 120px;
+        height: 120px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 30px;
+        backdrop-filter: blur(10px);
+      }
+
+      .logo i {
+        font-size: 60px;
+        color: #f39c12;
+      }
+
+      .info-section h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+
+      .info-section p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      .login-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .login-header h1 {
+        color: #2c3e50;
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .login-header p {
+        color: #7f8c8d;
+        font-size: 1rem;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #2c3e50;
+        font-weight: 500;
+        font-size: 0.95rem;
+      }
+
+      .input-container {
+        position: relative;
+      }
+
+      .input-container input {
+        width: 100%;
+        padding: 15px 20px 15px 50px;
+        border: 2px solid #e1e8ed;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+      }
+
+      .input-container input:focus {
+        outline: none;
+        border-color: #667eea;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .input-container i {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #95a5a6;
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+      }
+
+      .input-container input:focus + i {
+        color: #667eea;
+      }
+
+      .password-toggle {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #95a5a6;
+        cursor: pointer;
+        font-size: 1.1rem;
+        padding: 5px;
+        transition: color 0.3s ease;
+      }
+
+      .password-toggle:hover {
+        color: #667eea;
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+      }
+
+      .login-btn:active {
+        transform: translateY(0);
+      }
+
+      .login-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .loading-spinner {
+        display: none;
+        width: 20px;
+        height: 20px;
+        border: 2px solid transparent;
+        border-top: 2px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-right: 10px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .error-message {
+        background: #fee;
+        color: #c53030;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border: 1px solid #feb2b2;
+        font-size: 0.9rem;
+        display: none;
+      }
+
+      .success-message {
+        background: #f0fff4;
+        color: #276749;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border: 1px solid #9ae6b4;
+        font-size: 0.9rem;
+        display: none;
+      }
+
+      .forgot-password {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .forgot-password a {
+        color: #667eea;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.3s ease;
+      }
+
+      .forgot-password a:hover {
+        color: #764ba2;
+        text-decoration: underline;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .container {
+          flex-direction: column;
+          max-width: 400px;
+          min-height: auto;
+        }
+
+        .info-section {
+          order: -1;
+          padding: 40px 30px;
+        }
+
+        .login-section {
+          padding: 40px 30px;
+        }
+
+        .info-section h2 {
+          font-size: 1.5rem;
+        }
+
+        .login-header h1 {
+          font-size: 1.8rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 10px;
+        }
+
+        .login-section,
+        .info-section {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sección de Información -->
+      <div class="info-section">
+        <div class="logo">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h2>Sistema de Gestión de Contenido</h2>
+        <p>Dirección Departamental de Educación Cochabamba</p>
+        <p>
+          Gestiona circulares, comunicados, convocatorias, instructivos,
+          noticias y eventos de manera eficiente.
+        </p>
+        <p><strong>Acceso seguro para personal autorizado</strong></p>
+      </div>
+
+      <!-- Sección de Login -->
+      <div class="login-section">
+        <div class="login-header">
+          <h1>Iniciar Sesión</h1>
+          <p>Ingresa tus credenciales para acceder al sistema</p>
+        </div>
+
+        <div id="errorMessage" class="error-message"></div>
+        <div id="successMessage" class="success-message"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username">Usuario</label>
+            <div class="input-container">
+              <input
+                type="text"
+                id="username"
+                name="username"
+                required
+                autocomplete="username"
+              />
+              <i class="fas fa-user"></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Contraseña</label>
+            <div class="input-container">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                autocomplete="current-password"
+              />
+              <i class="fas fa-lock"></i>
+              <button
+                type="button"
+                class="password-toggle"
+                onclick="togglePassword()"
+              >
+                <i class="fas fa-eye" id="passwordToggleIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="login-btn" id="loginBtn">
+            <div class="loading-spinner" id="loadingSpinner"></div>
+            <span id="loginBtnText">Iniciar Sesión</span>
+          </button>
+        </form>
+
+        <div class="forgot-password">
+          <a href="#" onclick="showForgotPassword()"
+            >¿Olvidaste tu contraseña?</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Configuración de la API - Ahora usando PHP backend
+      const API_BASE_URL = '/web_dde/backend-php';
+
+      // Elementos del DOM
+      const loginForm = document.getElementById('loginForm');
+      const loginBtn = document.getElementById('loginBtn');
+      const loginBtnText = document.getElementById('loginBtnText');
+      const loadingSpinner = document.getElementById('loadingSpinner');
+      const errorMessage = document.getElementById('errorMessage');
+      const successMessage = document.getElementById('successMessage');
+
+      // Función para mostrar/ocultar contraseña
+      function togglePassword() {
+        const passwordInput = document.getElementById('password');
+        const toggleIcon = document.getElementById('passwordToggleIcon');
+
+        if (passwordInput.type === 'password') {
+          passwordInput.type = 'text';
+          toggleIcon.className = 'fas fa-eye-slash';
+        } else {
+          passwordInput.type = 'password';
+          toggleIcon.className = 'fas fa-eye';
+        }
+      }
+
+      // Función para mostrar mensajes
+      function showMessage(message, type = 'error') {
+        hideMessages();
+
+        const messageElement = type === 'error' ? errorMessage : successMessage;
+        messageElement.textContent = message;
+        messageElement.style.display = 'block';
+
+        // Auto-ocultar después de 5 segundos
+        setTimeout(hideMessages, 5000);
+      }
+
+      function hideMessages() {
+        errorMessage.style.display = 'none';
+        successMessage.style.display = 'none';
+      }
+
+      // Función para mostrar/ocultar estado de carga
+      function setLoading(loading) {
+        if (loading) {
+          loginBtn.disabled = true;
+          loadingSpinner.style.display = 'inline-block';
+          loginBtnText.textContent = 'Iniciando sesión...';
+        } else {
+          loginBtn.disabled = false;
+          loadingSpinner.style.display = 'none';
+          loginBtnText.textContent = 'Iniciar Sesión';
+        }
+      }
+
+      // Función para manejar el login
+      async function handleLogin(username, password) {
+        try {
+          console.log('Intentando login con:', {
+            username,
+            api_url: API_BASE_URL,
+          });
+
+          const response = await fetch(
+            `${API_BASE_URL}/auth-login-simple.php`,
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ username, password }),
+            }
+          );
+
+          console.log('Response status:', response.status);
+
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+
+          const data = await response.json();
+          console.log('Response data:', data);
+
+          if (data.success) {
+            // Guardar token y datos del usuario con las claves correctas
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('user', JSON.stringify(data.user));
+
+            console.log('Usuario guardado en localStorage:', data.user);
+
+            showMessage(
+              'Login exitoso. Redirigiendo al dashboard...',
+              'success'
+            );
+
+            // Redireccionar al dashboard después de 1.5 segundos
+            setTimeout(() => {
+              window.location.href = 'dashboard.html';
+            }, 1500);
+          } else {
+            showMessage(data.error || 'Error al iniciar sesión');
+          }
+        } catch (error) {
+          console.error('Error en login:', error);
+          if (error.name === 'TypeError' && error.message.includes('fetch')) {
+            showMessage(
+              'Error de conexión al servidor. Verifica que el servidor esté funcionando correctamente.'
+            );
+          } else {
+            showMessage(
+              'Error de conexión. Verifica tu internet e intenta nuevamente.'
+            );
+          }
+        }
+      }
+
+      // Event listener para el formulario
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideMessages();
+
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+
+        // Validaciones básicas
+        if (!username || !password) {
+          showMessage('Por favor, completa todos los campos');
+          return;
+        }
+
+        if (username.length < 3) {
+          showMessage('El nombre de usuario debe tener al menos 3 caracteres');
+          return;
+        }
+
+        if (password.length < 6) {
+          showMessage('La contraseña debe tener al menos 6 caracteres');
+          return;
+        }
+
+        setLoading(true);
+        await handleLogin(username, password);
+        setLoading(false);
+      });
+
+      // Verificar si ya está logueado
+      function checkAuthStatus() {
+        const token = localStorage.getItem('authToken');
+        const userData = localStorage.getItem('userData');
+
+        if (token && userData) {
+          // Verificar si el token sigue siendo válido
+          fetch(`${API_BASE_URL}/api/auth/me`, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.success) {
+                // Token válido, redireccionar al dashboard
+                window.location.href = '/dashboard.html';
+              } else {
+                // Token inválido, limpiar almacenamiento
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+              }
+            })
+            .catch((error) => {
+              console.error('Error verificando autenticación:', error);
+              // En caso de error, limpiar almacenamiento
+              localStorage.removeItem('token');
+              localStorage.removeItem('user');
+            });
+        }
+      }
+
+      // Función para "olvidé mi contraseña" (placeholder)
+      function showForgotPassword() {
+        alert(
+          'Por favor, contacta al administrador del sistema para restablecer tu contraseña.\n\nContacto: admin@educacion-cochabamba.gob.bo'
+        );
+      }
+
+      // Auto-focus en el campo de usuario al cargar
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('username').focus();
+        checkAuthStatus();
+      });
+
+      // Permitir envío con Enter
+      document.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !loginBtn.disabled) {
+          loginForm.dispatchEvent(new Event('submit'));
+        }
+      });
+    </script>
+  </body>
+</html>

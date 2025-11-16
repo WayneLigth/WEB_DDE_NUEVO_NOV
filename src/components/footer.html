@@ -1,0 +1,145 @@
+<div class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <!-- Información institucional -->
+            <div class="footer-section">
+                <h3>Dirección Departamental de Educación</h3>
+                <p>Cochabamba - Bolivia</p>
+                <p>Trabajando por una educación de calidad, inclusiva y equitativa para todos los bolivianos.</p>
+            </div>
+            
+            <!-- Enlaces rápidos -->
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#subdirecciones">Subdirecciones</a></li>
+                    <li><a href="#unidades">Unidades</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                </ul>
+            </div>
+            
+            <!-- Contacto -->
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Heroínas s/n, Cochabamba</p>
+                <p><i class="fas fa-phone"></i> +591 4 123 4567</p>
+                <p><i class="fas fa-envelope"></i> info@educacion.cochabamba.gob.bo</p>
+                <p><i class="fas fa-clock"></i> Lun - Vie: 8:00 - 16:00</p>
+            </div>
+            
+            <!-- Transparencia -->
+            <div class="footer-section">
+                <h3>Transparencia</h3>
+                <ul>
+                    <li><a href="#transparencia">Portal de Transparencia</a></li>
+                    <li><a href="#normativa">Marco Normativo</a></li>
+                    <li><a href="#presupuesto">Presupuesto</a></li>
+                    <li><a href="#convocatorias">Convocatorias</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Logo centrado -->
+        <div class="footer-logo-center">
+            <img src="src/assets/images/logos/logo-estado.png" alt="Logo Estado Plurinacional de Bolivia" class="footer-logo-img">
+        </div>
+        
+        <!-- Copyright -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 Dirección Departamental de Educación Cochabamba. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Script específico del componente Footer
+document.addEventListener('componentLoaded', function(e) {
+    if (e.detail.element.id === 'footer-component') {
+        initFooterComponent();
+    }
+});
+
+function initFooterComponent() {
+    // Agregar año actual dinámicamente
+    const currentYear = new Date().getFullYear();
+    const copyrightElement = document.querySelector('.footer-bottom p');
+    if (copyrightElement) {
+        copyrightElement.innerHTML = copyrightElement.innerHTML.replace('2025', currentYear);
+    }
+    
+    // Manejar clics en enlaces de redes sociales
+    const socialLinks = document.querySelectorAll('.social-link');
+    socialLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const platform = this.querySelector('i').classList[1].split('-')[1];
+            console.log(`Abrir perfil de ${platform}`);
+            // Aquí puedes agregar la lógica para abrir las redes sociales reales
+        });
+    });
+    
+    console.log('🦶 Footer component inicializado');
+}
+</script>
+
+<style>
+/* Logo centrado del footer */
+.footer {
+    position: relative;
+}
+
+.footer .container {
+    position: relative;
+}
+
+.footer-content {
+    grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr;
+    gap: 2rem;
+}
+
+/* Logo centrado y con dimensiones específicas */
+.footer-logo-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0;
+    margin: 1rem 0 0.5rem 0;
+}
+
+.footer-logo-img {
+    width: 100px !important;
+    height: 200px !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-logo-center {
+        padding: 0.75rem 0;
+        margin: 0.75rem 0 0.25rem 0;
+    }
+    
+    .footer-logo-img {
+        width: 80px !important;
+        height: 160px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-logo-center {
+        padding: 0.5rem 0;
+        margin: 0.5rem 0 0.25rem 0;
+    }
+    
+    .footer-logo-img {
+        width: 70px !important;
+        height: 140px !important;
+    }
+}
+</style>
+</script>

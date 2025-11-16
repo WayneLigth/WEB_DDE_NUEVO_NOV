@@ -1,0 +1,49 @@
+{
+  "database": {
+    "type": "mysql",
+    "host": "localhost",
+    "port": 3306,
+    "username": "ddecocha",
+    "password": "mh@aWLyo1f780w%",
+    "database": "ddecocha_educacion_cochabamba",
+    "charset": "utf8mb4",
+    "timezone": "local",
+    "acquireTimeout": 60000,
+    "timeout": 60000,
+    "reconnect": true
+  },
+  "server": {
+    "port": 3306,
+    "host": "localhost",
+    "cors": {
+      "origin": ["http://localhost:3000", "http://127.0.0.1:3000"],
+      "credentials": true
+    }
+  },
+  "jwt": {
+    "secret": "ddecocha_educacion_cochabamba_jwt_secret_2025",
+    "expiresIn": "24h"
+  },
+  "upload": {
+    "maxFileSize": "10MB",
+    "allowedTypes": {
+      "pdf": ["application/pdf"],
+      "images": [
+        "image/jpeg",
+        "image/jpg",
+        "image/png",
+        "image/gif",
+        "image/webp"
+      ]
+    },
+    "paths": {
+      "pdf": "./uploads/pdf/",
+      "images": "./uploads/images/"
+    }
+  },
+  "security": {
+    "bcryptRounds": 10,
+    "maxLoginAttempts": 5,
+    "lockoutTime": 300000
+  }
+}

@@ -1,0 +1,362 @@
+<div class="container carousel-secondary-container" style="margin: 0 !important; padding: 0 !important; line-height: 0; width: 100vw !important; max-width: 100vw !important;">
+    <div class="carousel-container" style="margin: 0 !important; padding: 0 !important; width: 100% !important; border: none !important;">
+        <div id="secondaryCarouselModerno">
+            <div class="carousel-inner">
+                <!-- Los slides se cargarán dinámicamente -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Contenedor específico para carrusel secundario */
+.carousel-secondary-container {
+    margin: 0 !important; /* Eliminar todos los margins */
+    padding: 0 !important; /* Eliminar todos los paddings */
+    line-height: 0 !important; /* Eliminar altura de línea */
+    display: block !important;
+    border: none !important;
+    outline: none !important;
+    width: 100% !important; /* Asegurar ancho completo */
+    overflow: hidden; /* Ocultar cualquier desbordamiento */
+}
+
+.carousel-secondary-container .carousel-container {
+    margin: 0 !important; /* Sobrescribir carousel.css */
+    padding: 0 !important; /* Sobrescribir carousel.css */
+    line-height: 0 !important;
+    width: 100% !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+/* Carrusel Secundario Moderno - Versión Responsiva */
+#secondaryCarouselModerno {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #f0f0f0;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block;
+    line-height: 0;
+    font-size: 0; /* Eliminar tamaño de fuente que puede crear espacios */
+    margin-top: -50px !important; /* Margen negativo más agresivo en el componente */
+    border: none !important; /* Eliminar cualquier borde */
+    outline: none !important; /* Eliminar outline */
+}
+
+#secondaryCarouselModerno .carousel-inner {
+    display: flex;
+    transition: transform 0.5s ease;
+    width: 100%; /* Asegurar que ocupe todo el ancho */
+    margin: 0;
+    padding: 0;
+}
+
+#secondaryCarouselModerno .carousel-slide {
+    min-width: 100%;
+    aspect-ratio: 16/9;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+#secondaryCarouselModerno .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Responsive para carrusel secundario */
+@media (min-width: 1200px) {
+    #secondaryCarouselModerno {
+        height: 500px;
+    }
+}
+
+@media (max-width: 1199px) and (min-width: 768px) {
+    #secondaryCarouselModerno {
+        height: 60vh;
+    }
+}
+
+@media (max-width: 767px) {
+    #secondaryCarouselModerno {
+        height: auto;
+        max-height: 300px;
+    }
+    
+    #secondaryCarouselModerno .carousel-slide {
+        aspect-ratio: 4/3;
+    }
+}
+</style>
+
+<script>
+// Script específico del componente Secondary Carousel
+document.addEventListener('componentLoaded', function(e) {
+    if (e.detail.element.id === 'secondary-carousel-component') {
+        initSecondaryCarousel();
+    }
+});
+
+function initSecondaryCarousel() {
+    const carousel = document.getElementById('secondaryCarouselModerno');
+    const inner = carousel.querySelector('.carousel-inner');
+    let currentIndex = 0;
+    let interval;
+    const slideDuration = 6000; // 6 segundos
+
+    // Configuración de imágenes del carrusel secundario
+    const images = [
+        './src/assets/images/carousel/secondary1.jpg',
+        './src/assets/images/carousel/secondary2.jpg',
+        './src/assets/images/carousel/secondary3.jpg',
+        './src/assets/images/carousel/secondary4.jpg',
+        './src/assets/images/carousel/secondary5.jpg'
+    ];
+    
+    // Función para agregar cache buster
+    function addCacheBuster(imageSrc) {
+        const timestamp = new Date().getTime();
+        const separator = imageSrc.includes('?') ? '&' : '?';
+        return `${imageSrc}${separator}v=${timestamp}`;
+    }
+    
+    // Función para precargar imágenes
+    function preloadImages(imageArray) {
+        return new Promise((resolve, reject) => {
+            let loadedCount = 0;
+            let errorCount = 0;
+            const totalImages = imageArray.length;
+            
+            if (totalImages === 0) {
+                resolve();
+                return;
+            }
+            
+            const checkComplete = () => {
+                if (loadedCount + errorCount === totalImages) {
+                    if (loadedCount > 0) {
+                        console.log(`✅ Precargadas ${loadedCount}/${totalImages} imágenes del carrusel secundario`);
+                        resolve();
+                    } else {
+                        console.error('❌ Error precargando todas las imágenes del carrusel secundario');
+                        reject(new Error('No se pudo precargar ninguna imagen'));
+                    }
+                }
+            };
+            
+            imageArray.forEach((imgSrc, index) => {
+                const img = new Image();
+                
+                img.onload = () => {
+                    console.log(`✅ Precargada imagen secundaria ${index + 1}: ${imgSrc}`);
+                    loadedCount++;
+                    checkComplete();
+                };
+                
+                img.onerror = () => {
+                    console.error(`❌ Error precargando imagen secundaria ${index + 1}: ${imgSrc}`);
+                    errorCount++;
+                    checkComplete();
+                };
+                
+                // Agregar cache buster para evitar problemas de caché
+                img.src = addCacheBuster(imgSrc);
+            });
+        });
+    }
+
+    // Rutas alternativas para intentar si las principales fallan
+    const alternativeBasePaths = [
+        '../assets/images/carousel/',
+        'src/assets/images/carousel/',
+        './assets/images/carousel/',
+        '/web_piloto/src/assets/images/carousel/'
+    ];
+
+    // Inicializar carrusel
+    function initCarousel() {
+        console.log('🎠 Inicializando carrusel secundario...');
+        
+        // Limpiar contenedor
+        inner.innerHTML = '';
+        
+        // Mostrar indicador de carga
+        inner.innerHTML = '<div style="text-align: center; padding: 30px; font-size: 16px; color: #666;">⏳ Cargando carrusel secundario...</div>';
+
+        // Crear slides
+        images.forEach((imgSrc, index) => {
+            console.log(`Creando slide secundario ${index + 1}: ${imgSrc}`);
+            
+            const slide = document.createElement('div');
+            slide.className = 'carousel-slide';
+            
+            const img = document.createElement('img');
+            img.src = addCacheBuster(imgSrc); // Usar cache buster
+            img.alt = `Slide Carrusel Secundario ${index + 1}`;
+            img.loading = 'eager'; // Cargar inmediatamente
+            
+            // Agregar manejo de errores mejorado
+            img.onerror = function() {
+                console.error(`❌ Error cargando imagen secundaria: ${imgSrc}`);
+                
+                // Intentar sin cache buster primero
+                if (this.src.includes('?v=')) {
+                    console.log(`🔄 Reintentando sin cache buster: ${imgSrc}`);
+                    this.src = imgSrc;
+                    return;
+                }
+                
+                // Intentar con ruta alternativa
+                const alternativePath = imgSrc.replace('./src/', './');
+                console.log(`🔄 Intentando ruta alternativa: ${alternativePath}`);
+                this.src = alternativePath;
+            };
+            
+            img.onload = function() {
+                console.log(`✅ Imagen secundaria cargada exitosamente: ${imgSrc}`);
+            };
+            
+            slide.appendChild(img);
+            
+            // Agregar al carrusel solo después de precargar
+            if (index === 0) {
+                inner.innerHTML = ''; // Limpiar indicador de carga
+            }
+            inner.appendChild(slide);
+        });
+
+        // Verificar si se crearon slides
+        if (inner.children.length === 0) {
+            console.error('❌ No se pudieron crear slides para el carrusel secundario');
+            inner.innerHTML = '<div style="text-align: center; padding: 30px; color: #e74c3c;">❌ Error cargando carrusel secundario</div>';
+            return;
+        }
+
+        currentIndex = 0;
+        updateCarousel();
+        startAutoplay();
+        
+        console.log(`✅ Carrusel secundario inicializado con ${images.length} imágenes`);
+    }
+            
+            // Función para intentar rutas alternativas
+            function tryAlternativePath() {
+                if (attemptIndex < alternativeBasePaths.length) {
+                    const fileName = imgSrc.split('/').pop(); // Obtener solo el nombre del archivo
+                    const alternativePath = alternativeBasePaths[attemptIndex] + fileName;
+                    console.log(`Intentando ruta alternativa ${attemptIndex + 1}: ${alternativePath}`);
+                    img.src = alternativePath;
+                    attemptIndex++;
+                } else {
+                    console.error(`Todas las rutas fallaron para: ${imgSrc}`);
+                    // Crear un placeholder si todas las rutas fallan
+                    img.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNjY2MiLz4KPHRleHQgeD0iNTAiIHk9IjUwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5JbWFnZW4gTm8gRW5jb250cmFkYTwvdGV4dD4KPC9zdmc+';
+                }
+            }
+            
+            // Agregar manejo de errores
+            img.onerror = function() {
+                console.error(`Error cargando imagen secundaria: ${this.src}`);
+                tryAlternativePath();
+            };
+            
+            img.onload = function() {
+                console.log(`Imagen secundaria cargada exitosamente: ${this.src}`);
+            };
+            
+            slide.appendChild(img);
+            inner.appendChild(slide);
+        });
+
+        // Verificar si se crearon slides
+        if (inner.children.length === 0) {
+            console.error('No se pudieron crear slides para el carrusel secundario');
+            return;
+        }
+
+        // Clonar para efecto infinito
+        const firstClone = inner.firstElementChild.cloneNode(true);
+        const lastClone = inner.lastElementChild.cloneNode(true);
+        inner.insertBefore(lastClone, inner.firstElementChild);
+        inner.appendChild(firstClone);
+
+        currentIndex = 1;
+        updateCarousel();
+        startAutoplay();
+        
+        console.log(`Carrusel secundario inicializado con ${images.length} imágenes`);
+    }
+
+    // Actualizar posición
+    function updateCarousel() {
+        inner.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    // Siguiente slide
+    function nextSlide() {
+        currentIndex++;
+        inner.style.transition = 'transform 0.5s ease';
+        updateCarousel();
+    }
+
+    // Autoplay
+    function startAutoplay() {
+        interval = setInterval(() => {
+            nextSlide();
+        }, slideDuration);
+    }
+
+    // Reiniciar al final
+    inner.addEventListener('transitionend', () => {
+        if (currentIndex === 0) {
+            inner.style.transition = 'none';
+            currentIndex = images.length;
+            updateCarousel();
+        } else if (currentIndex === images.length + 1) {
+            inner.style.transition = 'none';
+            currentIndex = 1;
+            updateCarousel();
+        }
+    });
+
+    // Pausar al interactuar
+    carousel.addEventListener('mouseenter', () => clearInterval(interval));
+    carousel.addEventListener('mouseleave', startAutoplay);
+
+    // Inicialización con precarga de imágenes
+    console.log('🎠 Componente Secondary Carousel cargado');
+    
+    // Precargar todas las imágenes antes de inicializar
+    preloadImages(images).then(() => {
+        console.log('✅ Todas las imágenes secundarias precargadas, inicializando carrusel...');
+        initCarousel();
+    }).catch(error => {
+        console.error('❌ Error precargando imágenes secundarias:', error);
+        // Inicializar de todos modos
+        initCarousel();
+    });
+    
+    // Recargar periódicamente las imágenes para evitar problemas de cache
+    setInterval(() => {
+        console.log('🔄 Recarga periódica de imágenes secundarias...');
+        preloadImages(images);
+    }, 7 * 60 * 1000); // Cada 7 minutos (ligeramente diferente al principal)
+    
+    console.log('🎠 Secondary Carousel moderno responsivo inicializado');
+}
+</script>

@@ -1,0 +1,40 @@
+<!-- Sección Prevención Trata y Tráfico -->
+<div class="prevencion-section">
+    <div class="container">
+        <div class="prevencion-header">
+            <h2 class="section-title">Infórmate, Actúa y Previene: Alto a la Trata y Tráfico</h2>
+        </div>
+        
+        <div class="prevencion-content">
+            <div class="prevencion-image-container">
+                <img src="https://via.placeholder.com/800x400/2563eb/ffffff?text=Alto+a+la+Trata+y+Tr%C3%A1fico" 
+                     alt="Campaña Alto a la Trata y Tráfico" 
+                     class="prevencion-image">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Script específico del componente Prevención Trata
+document.addEventListener('componentLoaded', function(e) {
+    if (e.detail.element.id === 'prevencion-trata-component') {
+        initPrevencionTrata();
+    }
+});
+
+function initPrevencionTrata() {
+    // Animaciones de entrada
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-in');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.prevencion-image-container').forEach(el => {
+        observer.observe(el);
+    });
+}
+</script>

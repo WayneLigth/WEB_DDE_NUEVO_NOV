@@ -1,0 +1,60 @@
+<!-- Sección Rendición de Cuentas Públicas -->
+<div class="rendicion-section">
+    <div class="container">
+        <div class="rendicion-header">
+            <h2 class="section-title">Rendición de Cuentas Públicas Gestión 2025</h2>
+            <p class="section-subtitle">Transparencia y compromiso con la educación de Cochabamba</p>
+        </div>
+        
+        <div class="rendicion-content">
+            <div class="video-container-centered">
+                <div class="video-wrapper">
+                    <!-- Video de YouTube - Rendición de Cuentas -->
+                    <iframe 
+                        src="https://www.youtube.com/embed/0YZB79qPf6I" 
+                        title="Rendición de Cuentas Públicas Gestión 2025"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Script específico del componente Rendición de Cuentas
+document.addEventListener('componentLoaded', function(e) {
+    if (e.detail.element.id === 'rendicion-cuentas-component') {
+        initRendicionCuentas();
+    }
+});
+
+function initRendicionCuentas() {
+    // Animaciones de entrada para el video
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-in');
+            }
+        });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.video-container-centered').forEach(el => {
+        observer.observe(el);
+    });
+}
+
+// Manejo del redimensionamiento del video
+window.addEventListener('resize', function() {
+    adjustVideoContainer();
+});
+
+function adjustVideoContainer() {
+    const videoWrapper = document.querySelector('.video-wrapper');
+    if (videoWrapper) {
+        // El CSS ya maneja la responsividad, pero aquí se pueden hacer ajustes adicionales si es necesario
+    }
+}
+</script>
